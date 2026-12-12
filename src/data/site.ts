@@ -27,9 +27,10 @@ export const STATS = [
 
 export const NAV_ITEMS = [
   { index: '01', label: 'HOME', href: '/' },
-  { index: '02', label: 'WORKS', href: '/selected-works/' },
-  { index: '03', label: 'ABOUT', href: '/about/' },
-  { index: '04', label: 'ARCHIVE', href: '/#archive' },
+  { index: '02', label: 'CODING', href: '/coding/' },
+  { index: '03', label: 'DESIGN', href: '/design/' },
+  { index: '04', label: 'ABOUT', href: '/about/' },
+  { index: '05', label: 'ARCHIVE', href: '/#archive' },
 ];
 
 export const SOCIAL_LINKS = [

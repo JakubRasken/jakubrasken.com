@@ -23,12 +23,12 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
 
   <!-- Recent Works -->
   <section class="recent-wrap">
-    <div class="recent">
+    <div class="recent" data-nav-surface="orange">
       <div class="recent__header">
         <div class="recent__heading-col">
           <h2 class="recent__heading display-h1">RECENT WORKS</h2>
           <div class="recent__cta">
-            <PillButton href="/selected-works/" label="See All Projects" variant="dark" />
+            <PillButton href="/design/" label="See All Projects" variant="dark" />
           </div>
         </div>
 
@@ -63,16 +63,20 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
                 class="recent-card__media media-frame media-zoom"
                 aria-label={`View ${project.title} project`}
               >
-                <Picture
-                  src={project.cover.src}
-                  alt={project.cover.alt}
-                  formats={['avif', 'webp']}
-                  widths={[480, 800, 1200, 1600]}
-                  sizes="(max-width: 809px) 100vw, 50vw"
-                  loading={index < 2 ? 'eager' : 'lazy'}
-                  fetchpriority={index === 0 ? 'high' : 'auto'}
-                  decoding="async"
-                />
+                {
+                  project.cover && (
+                    <Picture
+                      src={project.cover.src}
+                      alt={project.cover.alt}
+                      formats={['avif', 'webp']}
+                      widths={[480, 800, 1200, 1600]}
+                      sizes="(max-width: 809px) 100vw, 50vw"
+                      loading={index < 2 ? 'eager' : 'lazy'}
+                      fetchpriority={index === 0 ? 'high' : 'auto'}
+                      decoding="async"
+                    />
+                  )
+                }
               </a>
             </article>
           ))

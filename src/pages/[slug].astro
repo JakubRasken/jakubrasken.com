@@ -40,31 +40,35 @@ const { project } = Astro.props;
     </header>
 
     <!-- Row 1: Two-column gallery (780fr / 580fr) -->
-    <div class="case-row-two">
-      <div class="case-row-two__left media-frame">
-        <Picture
-          src={project.cover.src}
-          alt={project.cover.alt}
-          formats={['avif', 'webp']}
-          widths={[480, 800, 1200, 1600]}
-          sizes="(max-width: 809px) 100vw, 57vw"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </div>
-      <div class="case-row-two__right media-frame">
-        <Picture
-          src={project.topRight.src}
-          alt={project.topRight.alt}
-          formats={['avif', 'webp']}
-          widths={[480, 800, 1200]}
-          sizes="(max-width: 809px) 100vw, 42vw"
-          loading="eager"
-          decoding="async"
-        />
-      </div>
-    </div>
+    {
+      project.cover && project.topRight && (
+        <div class="case-row-two">
+          <div class="case-row-two__left media-frame">
+            <Picture
+              src={project.cover.src}
+              alt={project.cover.alt}
+              formats={['avif', 'webp']}
+              widths={[480, 800, 1200, 1600]}
+              sizes="(max-width: 809px) 100vw, 57vw"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <div class="case-row-two__right media-frame">
+            <Picture
+              src={project.topRight.src}
+              alt={project.topRight.alt}
+              formats={['avif', 'webp']}
+              widths={[480, 800, 1200]}
+              sizes="(max-width: 809px) 100vw, 42vw"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        </div>
+      )
+    }
 
     <!-- Project Info -->
     <section class="case-info">
@@ -73,17 +77,21 @@ const { project } = Astro.props;
     </section>
 
     <!-- Row 2: Full-width hero image -->
-    <div class="case-full media-frame">
-      <Picture
-        src={project.fullWidth.src}
-        alt={project.fullWidth.alt}
-        formats={['avif', 'webp']}
-        widths={[640, 1024, 1440, 1920]}
-        sizes="100vw"
-        loading="lazy"
-        decoding="async"
-      />
-    </div>
+    {
+      project.fullWidth && (
+        <div class="case-full media-frame">
+          <Picture
+            src={project.fullWidth.src}
+            alt={project.fullWidth.alt}
+            formats={['avif', 'webp']}
+            widths={[640, 1024, 1440, 1920]}
+            sizes="100vw"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      )
+    }
 
     <!-- Optional Row 3: Two-column gallery (780fr / 580fr) -->
     {

@@ -3,7 +3,7 @@ import PillButton from './PillButton.astro';
 import { SITE } from '../data/site';
 ---
 
-<footer class="footer">
+<footer class="footer" data-nav-surface="orange">
   <div class="footer__inner container">
     <div class="footer__left">
       <PillButton href="/form/" label="Get in Touch" variant="dark" />
@@ -11,7 +11,8 @@ import { SITE } from '../data/site';
 
     <nav class="footer__nav" aria-label="Footer navigation">
       <PillButton href="/" label="Home" variant="white" />
-      <PillButton href="/selected-works/" label="Works" variant="white" />
+      <PillButton href="/coding/" label="Coding" variant="white" />
+      <PillButton href="/design/" label="Design" variant="white" />
       <PillButton href="/about/" label="About" variant="white" />
     </nav>
 

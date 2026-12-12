@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title={`Coding - ${SITE.title}`} description={SITE.description}>
+  <section class="coding container">
+    <h1 class="coding__heading display-h1">CODING</h1>
+  </section>
+</BaseLayout>
+
+<style>
+  .coding {
+    padding-top: 104px;
+    padding-bottom: 96px;
+    flex: 1 0 auto;
+  }
+
+  .coding__heading {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 809px) {
+    .coding {
+      padding-top: 88px;
+      padding-bottom: 56px;
+    }
+  }
+</style>

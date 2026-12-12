@@ -39,9 +39,9 @@ export interface Project {
   featuredOnHome: boolean;
   featuredOnMobileOnly?: boolean;
   nextSlug: string;
-  cover: ProjectImage;
-  topRight: ProjectImage;
-  fullWidth: ProjectImage;
+  cover?: ProjectImage;
+  topRight?: ProjectImage;
+  fullWidth?: ProjectImage;
   bottomRow?: [ProjectImage, ProjectImage];
 }
 
@@ -114,7 +114,7 @@ export const PROJECTS: Project[] = [
       "H23 emerges in the digital realm as a cutting-edge Web3 agency, characterized by its minimalist, modern, and high-tech ethos. This fictional branding project encapsulates H23's mission to revolutionize the Web3 space with innovative solutions, sleek designs, and futuristic technology.",
     info: "The H23 project was embarked upon to establish a distinctive brand presence in the burgeoning Web3 industry. With a focus on blockchain technology, cryptocurrency, and NFTs, H23 positions itself as a leader in delivering next-generation digital experiences. The brand identity mirrors the agency's forward-thinking approach, incorporating clean lines, a monochromatic color scheme, and high-tech imagery to convey sophistication and innovation",
     featuredOnHome: false,
-    nextSlug: 'ikaros',
+    nextSlug: 'adamax',
     cover: { src: h23_01, alt: 'H23 laptop mockup on matte black hardware with orange screen' },
     topRight: { src: h23_02, alt: 'H23 custom orange pixel glyphs on dark charcoal' },
     fullWidth: { src: h23_03, alt: 'H23 wide brand presentation' },
@@ -122,5 +122,17 @@ export const PROJECTS: Project[] = [
       { src: h23_04, alt: 'H23 visual identity system graphic' },
       { src: h23_05, alt: 'H23 digital application showcase' },
     ],
+  },
+  {
+    slug: 'adamax',
+    title: 'ADAMAX',
+    pageTitle: 'ADAMAX - Jakub "Rasken" Raška',
+    category: 'Logo Design',
+    year: '2026',
+    services: 'Logo Design',
+    intro: 'Visual identity and logo design for ADAMAX. Full case study coming soon.',
+    info: 'Project details and showcase visuals for ADAMAX are being prepared.',
+    featuredOnHome: false,
+    nextSlug: 'ikaros',
   },
 ];
