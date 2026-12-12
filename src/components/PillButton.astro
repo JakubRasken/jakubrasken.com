@@ -19,8 +19,13 @@ const {
   ariaLabel,
 } = Astro.props;
 
-// Backward-compatible mapping: 'outlined' renders as Minimalist Editorial white-underline link
+// Backward-compatible mapping: 'outlined' renders as Minimalist Editorial underline link
 const resolvedVariant = variant === 'outlined' ? 'link' : variant;
+const isBlock =
+  resolvedVariant === 'orange' ||
+  resolvedVariant === 'orange-light' ||
+  resolvedVariant === 'dark' ||
+  resolvedVariant === 'white';
 const resolvedArrow = arrow ?? (external ? '↗' : '→');
 ---
 
@@ -28,12 +33,13 @@ const resolvedArrow = arrow ?? (external ? '↗' : '→');
   href={href}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}
-  class:list={['ui-btn', `ui-btn--${resolvedVariant}`, className]}
+  class:list={['ui-btn', `ui-btn--${resolvedVariant}`, { 'ui-btn--block': isBlock }, className]}
   aria-label={ariaLabel}
 >
+  {isBlock && <span class="ui-btn__sq" aria-hidden="true" />}
   <span class="ui-btn__label">{label}</span>
   {
-    resolvedArrow !== 'none' && (
+    !isBlock && resolvedArrow !== 'none' && (
       <span
         class:list={[
           'ui-btn__arrow',
@@ -54,81 +60,71 @@ const resolvedArrow = arrow ?? (external ? '↗' : '→');
   .ui-btn {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-family: var(--font-ui);
-    line-height: 1.1;
     white-space: nowrap;
     width: fit-content;
     cursor: pointer;
     user-select: none;
   }
 
-  /* Primary pill buttons */
-  .ui-btn--orange,
-  .ui-btn--orange-light,
-  .ui-btn--dark,
-  .ui-btn--white {
-    height: 40px;
+  /* Signature Architectural Block Buttons (matching the vertical menu CTA) */
+  .ui-btn--block {
+    gap: 10px;
+    height: 44px;
     padding: 0 20px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    border-radius: var(--radius);
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
     transition:
-      background-color 0.22s ease,
-      color 0.22s ease,
-      transform 0.22s ease;
+      background-color 0.24s ease,
+      color 0.24s ease;
   }
 
-  .ui-btn--orange:hover,
-  .ui-btn--orange-light:hover,
+  .ui-btn__sq {
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-accent);
+    flex-shrink: 0;
+    transition:
+      transform 0.24s ease,
+      background-color 0.24s ease;
+  }
+
+  .ui-btn--block:hover .ui-btn__sq,
+  .ui-btn--block:focus-visible .ui-btn__sq {
+    transform: rotate(45deg);
+  }
+
+  /* On orange surfaces (Home Recent Works, Footer): white -> dark invert */
   .ui-btn--dark:hover,
-  .ui-btn--white:hover {
-    transform: translateY(-1px);
-  }
-
-  .ui-btn--orange {
-    background-color: var(--color-accent);
-    color: var(--color-bg);
-  }
-
-  .ui-btn--orange:hover,
-  .ui-btn--orange:focus-visible {
-    background-color: var(--color-text);
-    color: var(--color-bg);
-  }
-
-  .ui-btn--orange-light {
-    background-color: var(--color-accent);
-    color: var(--color-text);
-  }
-
-  .ui-btn--orange-light:hover,
-  .ui-btn--orange-light:focus-visible {
-    background-color: var(--color-text);
-    color: var(--color-bg);
-  }
-
-  .ui-btn--dark {
+  .ui-btn--dark:focus-visible {
     background-color: var(--color-bg);
     color: var(--color-text);
   }
 
-  .ui-btn--dark:hover,
-  .ui-btn--dark:focus-visible {
-    background-color: var(--color-text);
-    color: var(--color-bg);
-  }
-
-  .ui-btn--white {
-    background-color: var(--color-text);
-    color: var(--color-bg);
-  }
-
+  /* On dark surfaces (About, Case Study Next Project, 404): white -> orange invert */
+  .ui-btn--orange:hover,
+  .ui-btn--orange:focus-visible,
+  .ui-btn--orange-light:hover,
+  .ui-btn--orange-light:focus-visible,
   .ui-btn--white:hover,
   .ui-btn--white:focus-visible {
     background-color: var(--color-accent);
     color: var(--color-bg);
+  }
+
+  .ui-btn--orange:hover .ui-btn__sq,
+  .ui-btn--orange:focus-visible .ui-btn__sq,
+  .ui-btn--orange-light:hover .ui-btn__sq,
+  .ui-btn--orange-light:focus-visible .ui-btn__sq,
+  .ui-btn--white:hover .ui-btn__sq,
+  .ui-btn--white:focus-visible .ui-btn__sq {
+    background-color: var(--color-bg);
   }
 
   /* Minimalist Editorial borderless underline links */
@@ -137,9 +133,11 @@ const resolvedArrow = arrow ?? (external ? '↗' : '→');
     position: relative;
     gap: 6px;
     padding: 6px 2px;
+    font-family: var(--font-ui);
     font-size: 14px;
     font-weight: 500;
-    transition: color 0.2s ease, opacity 0.2s ease;
+    line-height: 1.1;
+    transition: color 0.22s ease;
   }
 
   .ui-btn--link::after,
@@ -152,9 +150,12 @@ const resolvedArrow = arrow ?? (external ? '↗' : '→');
     height: 1.5px;
     transform: scaleX(0.38);
     transform-origin: left;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.22s ease;
   }
 
+  /* Dark surface editorial link: white at rest -> full orange accent (text + line) on hover */
   .ui-btn--link {
     color: var(--color-text);
   }
@@ -163,16 +164,18 @@ const resolvedArrow = arrow ?? (external ? '↗' : '→');
     background-color: var(--color-text);
   }
 
-  .ui-btn--link:hover::after,
-  .ui-btn--link:focus-visible::after {
-    transform: scaleX(1);
-  }
-
-  .ui-btn--link:hover .ui-btn__arrow,
-  .ui-btn--link:focus-visible .ui-btn__arrow {
+  .ui-btn--link:hover,
+  .ui-btn--link:focus-visible {
     color: var(--color-accent);
   }
 
+  .ui-btn--link:hover::after,
+  .ui-btn--link:focus-visible::after {
+    transform: scaleX(1);
+    background-color: var(--color-accent);
+  }
+
+  /* Orange surface editorial link: dark at rest -> full white (text + line) on hover */
   .ui-btn--link-dark {
     color: var(--color-bg);
   }
@@ -195,9 +198,7 @@ const resolvedArrow = arrow ?? (external ? '↗' : '→');
   /* Arrow micro-motion */
   .ui-btn__arrow {
     display: inline-block;
-    transition:
-      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-      color 0.2s ease;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .ui-btn:hover .ui-btn__arrow,
@@ -218,10 +219,11 @@ const resolvedArrow = arrow ?? (external ? '↗' : '→');
   @media (prefers-reduced-motion: reduce) {
     .ui-btn,
     .ui-btn::after,
+    .ui-btn__sq,
     .ui-btn__arrow {
       transition: none;
     }
-    .ui-btn:hover,
+    .ui-btn:hover .ui-btn__sq,
     .ui-btn:hover .ui-btn__arrow {
       transform: none;
     }

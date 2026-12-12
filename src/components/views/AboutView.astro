@@ -489,12 +489,15 @@ const a = t.about;
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-color: rgba(255, 80, 0, 0.45);
-    transition: text-decoration-color 0.2s ease, opacity 0.2s ease;
+    transition:
+      color 0.2s ease,
+      text-decoration-color 0.2s ease;
   }
 
-  .exp-item__source--link:hover {
-    text-decoration-color: var(--color-accent);
-    opacity: 0.85;
+  .exp-item__source--link:hover,
+  .exp-item__source--link:focus-visible {
+    color: var(--color-text);
+    text-decoration-color: var(--color-text);
   }
 
   .exp-item__title {
