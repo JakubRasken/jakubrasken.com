@@ -45,11 +45,17 @@ const { vignette = false } = Astro.props;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const SPACING = 39;
-    const BASE_SIZE = 2.1;
-    const MAX_SIZE = 15;
-    const RADIUS = 250;
     const COLOR = '#ff5000';
+    // Match original Framer Interactive_Grid parameters:
+    // Desktop: pitch 39px (1px base + 38px gap), 35px max square, exponential decay = 100 * 2.6 = 260px
+    // Mobile:  pitch 20px (1px base + 19px gap), 12px max square, proportional decay
+    const DECAY_DESKTOP = 260;
+    const DECAY_MOBILE = 150;
+
+    let spacing = 39;
+    let baseSize = 1.5;
+    let maxSize = 35;
+    let decay = DECAY_DESKTOP;
 
     let width = 0;
     let height = 0;
@@ -75,34 +81,40 @@ const { vignette = false } = Astro.props;
       canvas.height = Math.max(1, Math.round(height * dpr));
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      cols = Math.max(1, Math.floor((width - 20) / SPACING) + 1);
-      rows = Math.max(1, Math.floor((height - 20) / SPACING) + 1);
-      offsetX = (width - (cols - 1) * SPACING) / 2;
-      offsetY = (height - (rows - 1) * SPACING) / 2;
-      sizes = new Float32Array(cols * rows).fill(BASE_SIZE);
+      const isMobile = window.innerWidth <= 809;
+      spacing = isMobile ? 20 : 39;
+      baseSize = isMobile ? 1.2 : 1.5;
+      maxSize = isMobile ? 12 : 35;
+      decay = isMobile ? DECAY_MOBILE : DECAY_DESKTOP;
+
+      cols = Math.max(1, Math.floor((width - maxSize) / spacing) + 1);
+      rows = Math.max(1, Math.floor((height - maxSize) / spacing) + 1);
+      offsetX = (width - (cols - 1) * spacing) / 2;
+      offsetY = (height - (rows - 1) * spacing) / 2;
+      sizes = new Float32Array(cols * rows).fill(baseSize);
       drawFrame(true);
     }
 
     function drawFrame(immediate = false) {
       ctx!.clearRect(0, 0, width, height);
+      ctx!.fillStyle = COLOR;
       let needsMore = false;
-      const rSq = RADIUS * RADIUS;
+      const invDecay = 1 / decay;
 
       for (let r = 0; r < rows; r++) {
-        const y = offsetY + r * SPACING;
+        const y = offsetY + r * spacing;
+        const dy = y - pointerY;
+        const dySq = dy * dy;
+
         for (let c = 0; c < cols; c++) {
-          const x = offsetX + c * SPACING;
+          const x = offsetX + c * spacing;
           const idx = r * cols + c;
 
-          let target = BASE_SIZE;
+          let target = baseSize;
           if (!reducedMotion && pointerActive) {
             const dx = x - pointerX;
-            const dy = y - pointerY;
-            const dSq = dx * dx + dy * dy;
-            if (dSq < rSq) {
-              const t = 1 - Math.sqrt(dSq) / RADIUS;
-              target = BASE_SIZE + (MAX_SIZE - BASE_SIZE) * t * t;
-            }
+            const dist = Math.sqrt(dx * dx + dySq);
+            target = baseSize + (maxSize - baseSize) * Math.exp(-dist * invDecay);
           }
 
           let cur = sizes[idx];
@@ -110,8 +122,8 @@ const { vignette = false } = Astro.props;
             cur = target;
           } else {
             const diff = target - cur;
-            if (Math.abs(diff) > 0.04) {
-              cur += diff * 0.16;
+            if (Math.abs(diff) > 0.05) {
+              cur += diff * 0.28;
               needsMore = true;
             } else {
               cur = target;
@@ -119,9 +131,6 @@ const { vignette = false } = Astro.props;
           }
           sizes[idx] = cur;
 
-          const norm = (cur - BASE_SIZE) / (MAX_SIZE - BASE_SIZE);
-          ctx!.globalAlpha = 0.45 + norm * 0.55;
-          ctx!.fillStyle = COLOR;
           const half = cur * 0.5;
           ctx!.fillRect(x - half, y - half, cur, cur);
         }
@@ -160,7 +169,8 @@ const { vignette = false } = Astro.props;
           const rect = canvas.getBoundingClientRect();
           const x = e.clientX - rect.left;
           const y = e.clientY - rect.top;
-          if (x >= -RADIUS && x <= width + RADIUS && y >= -RADIUS && y <= height + RADIUS) {
+          const reach = decay * 3.2;
+          if (x >= -reach && x <= width + reach && y >= -reach && y <= height + reach) {
             pointerX = x;
             pointerY = y;
             pointerActive = true;

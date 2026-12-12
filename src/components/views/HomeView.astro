@@ -20,10 +20,14 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
 <BaseLayout lang={lang} title={t.siteTitle} description={t.siteDescription}>
   <!-- Hero -->
   <section class="hero">
-    <DotGrid />
     <div class="hero__inner container">
       <div class="hero__title-wrap">
         <h1 class="hero__title">{SITE.heroHeading}</h1>
+      </div>
+    </div>
+    <div class="hero__grid container">
+      <div class="hero__grid-frame">
+        <DotGrid />
       </div>
     </div>
   </section>
@@ -156,6 +160,8 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     width: 100%;
     height: 100vh;
     min-height: 540px;
+    display: flex;
+    flex-direction: column;
     background-color: var(--color-bg);
     overflow: hidden;
   }
@@ -164,6 +170,21 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     position: relative;
     z-index: 1;
     padding-top: 74px;
+    flex-shrink: 0;
+  }
+
+  .hero__grid {
+    flex: 1 1 auto;
+    display: flex;
+    padding-top: 12px;
+    padding-bottom: 24px;
+    min-height: 0;
+  }
+
+  .hero__grid-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
   }
 
   .hero__title-wrap {
