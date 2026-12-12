@@ -154,7 +154,9 @@ const czHref = getAlternatePath(Astro.url.pathname, 'cz');
     will-change: transform, opacity;
   }
 
-  .navbar.is-on-orange {
+  .navbar.is-on-orange,
+  .navbar__logo.is-on-orange,
+  .navbar__actions.is-on-orange {
     --nav-fg: var(--color-bg);
     --nav-bg: var(--color-accent);
   }
@@ -201,23 +203,15 @@ const czHref = getAlternatePath(Astro.url.pathname, 'cz');
   .lang-switch {
     display: inline-flex;
     align-items: center;
-    padding: 3px;
-    border-radius: 100px;
-    border: 1px solid color-mix(in srgb, var(--nav-fg) 45%, transparent);
-    background-color: color-mix(in srgb, var(--nav-bg) 55%, transparent);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    transition:
-      border-color 0.22s ease,
-      background-color 0.22s ease;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    background-color: transparent;
   }
 
   .lang-switch--drawer {
     --nav-fg: var(--color-bg);
     --nav-bg: var(--color-accent);
-    background-color: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
 
   .lang-switch__item {
@@ -478,6 +472,8 @@ const czHref = getAlternatePath(Astro.url.pathname, 'cz');
   // Scroll hide/reveal + dynamic contrast color over orange sections
   if (navbar) {
     const NAV_MID_Y = 39; // Fixed top (20px) + half height (19px)
+    const logoEl = navbar.querySelector<HTMLElement>('.navbar__logo');
+    const actionsEl = navbar.querySelector<HTMLElement>('.navbar__actions');
     const orangeSurfaces = Array.from(
       document.querySelectorAll<HTMLElement>('[data-nav-surface="orange"]')
     );
@@ -486,21 +482,30 @@ const czHref = getAlternatePath(Astro.url.pathname, 'cz');
     let upAccum = 0;
     let ticking = false;
 
+    function isPointOverOrange(x: number, y: number): boolean {
+      for (const el of orangeSurfaces) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= y && rect.bottom >= y && rect.left <= x && rect.right >= x) {
+          return true;
+        }
+      }
+      return false;
+    }
+
     function updateNavbar() {
       ticking = false;
       const y = Math.max(0, window.scrollY);
       const delta = y - lastY;
 
-      // 1. Dynamic surface color: dark grey on orange, orange on dark grey
-      let onOrange = false;
-      for (const el of orangeSurfaces) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= NAV_MID_Y && rect.bottom >= NAV_MID_Y) {
-          onOrange = true;
-          break;
-        }
+      // 1. Dynamic surface color per navbar side: dark grey on orange, orange on dark grey
+      if (logoEl) {
+        const r = logoEl.getBoundingClientRect();
+        logoEl.classList.toggle('is-on-orange', isPointOverOrange(r.left + r.width * 0.5, NAV_MID_Y));
       }
-      navbar!.classList.toggle('is-on-orange', onOrange);
+      if (actionsEl) {
+        const r = actionsEl.getBoundingClientRect();
+        actionsEl.classList.toggle('is-on-orange', isPointOverOrange(r.left + r.width * 0.5, NAV_MID_Y));
+      }
 
       // 2. Framer-style scroll hide/show animation
       if (menuOpen || y <= 4) {

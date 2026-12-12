@@ -34,6 +34,43 @@ export function getAlternatePath(pathname: string, targetLang: Lang): string {
   return localizePath(base, targetLang);
 }
 
+export interface ExperienceBullet {
+  lead: string;
+  body: string;
+}
+
+export interface ExperienceEntry {
+  title: string;
+  stack: string;
+  period: string;
+  sourceLabel: string;
+  sourceHref?: string;
+  bullets: ExperienceBullet[];
+}
+
+export interface SkillPill {
+  label: string;
+  variant: 'orange' | 'light' | 'dark';
+}
+
+export interface SkillGroup {
+  code: string;
+  title: string;
+  pills: SkillPill[];
+}
+
+export interface EducationEntry {
+  school: string;
+  detail: string;
+  period: string;
+}
+
+export interface BeyondEntry {
+  title: string;
+  meta: string;
+  description: string;
+}
+
 export interface UIStrings {
   siteTitle: string;
   siteDescription: string;
@@ -85,14 +122,33 @@ export interface UIStrings {
   };
   about: {
     pageTitle: string;
-    periodEnd: string;
-    bio: string;
-    servicesHeading: string;
+    statusLocation: string;
+    periodLabel: string;
+    availability: string;
+    heroLine1: string;
+    heroAccent: string;
+    heroLine2: string;
+    portraitCaption: string;
+    portraitSub: string;
+    manifesto: string;
     getInTouch: string;
-    services: Array<{ index: string; title: string; description: string }>;
-    experiencesHeading: string;
-    experiencesSubtitle: string;
-    experiences: Array<{ year: string; title: string; description: string }>;
+    highlights: Array<{ value: string; label: string }>;
+    experienceIndex: string;
+    experienceHeading: string;
+    experienceNote: string;
+    experiences: ExperienceEntry[];
+    skillsIndex: string;
+    skillsHeading: string;
+    skillsNote: string;
+    skillGroups: SkillGroup[];
+    educationIndex: string;
+    educationHeading: string;
+    education: EducationEntry[];
+    languagesNative: string;
+    languagesEnglish: string;
+    beyondIndex: string;
+    beyondHeading: string;
+    beyond: BeyondEntry[];
   };
   form: {
     pageTitle: string;
@@ -129,7 +185,6 @@ export const UI: Record<Lang, UIStrings> = {
         { index: '02', label: 'CODING', href: '/coding/' },
         { index: '03', label: 'DESIGN', href: '/design/' },
         { index: '04', label: 'ABOUT', href: '/about/' },
-        { index: '05', label: 'ARCHIVE', href: '/#archive' },
       ],
     },
     footer: {
@@ -174,51 +229,187 @@ export const UI: Record<Lang, UIStrings> = {
       projectInfo: 'PROJECT INFO',
     },
     about: {
-      pageTitle: 'About - Jakub "Rasken" Raška - Logo Designer',
-      periodEnd: 'Present',
-      bio: "Interfaces designer, Creative Director at Company.co (16'—present). Co-founder of 1988, a hardware art focused company.",
-      servicesHeading: 'SERVICES',
+      pageTitle: 'About - Jakub "Rasken" Raška',
+      statusLocation: 'BRNO / KOPŘIVNICE, CZECHIA',
+      periodLabel: '2007 — PRESENT',
+      availability: 'REMOTE & HYBRID',
+      heroLine1: 'DESIGNING IDENTITIES.',
+      heroAccent: 'AI-FIRST',
+      heroLine2: 'ENGINEERING.',
+      portraitCaption: 'JAKUB "RASKEN" RAŠKA',
+      portraitSub: 'BSc. Computer Science · FI MUNI · Born 31. 3. 2007',
+      manifesto:
+        'Programming & Application Development student at FI MUNI combining AI-first engineering with a sharp eye for UI, web, and logo design. Instead of waiting for off-the-shelf solutions, I build custom tooling around coding agents, automate complex workflows, and ship products from first sketch all the way into production.',
       getInTouch: 'Get in Touch',
-      services: [
-        {
-          index: '[01]',
-          title: 'Logo Design',
-          description:
-            'I specialize in creating visually striking logo designs that bring your ideas to life.',
-        },
-        {
-          index: '[02]',
-          title: 'Logo Design',
-          description:
-            'I specialize in creating visually striking logo designs that bring your ideas to life.',
-        },
+      highlights: [
+        { value: '2nd', label: 'in Czechia · ESA CanSat 2026' },
+        { value: '4×', label: 'MCP servers & AI dev tooling' },
+        { value: '3×', label: 'Conference talks' },
       ],
-      experiencesHeading: 'EXPERIENCES',
-      experiencesSubtitle: 'since 2020.',
+      experienceIndex: '[01]',
+      experienceHeading: 'SELECTED BUILDS & EXPERIENCE',
+      experienceNote: 'Engineering systems, custom developer tools, hardware flight stacks, and visual identities shipped into real use.',
       experiences: [
         {
-          year: '2019',
-          title: 'Logo Design',
-          description:
-            'I specialize in creating visually striking logo designs that bring your ideas to life.',
+          title: 'Custom AI Coding Tooling & MCP Servers',
+          stack: 'TypeScript · Python · Swift · Node.js',
+          period: '2026',
+          sourceLabel: 'GitHub',
+          sourceHref: 'https://github.com/JakubRasken',
+          bullets: [
+            {
+              lead: 'Agentic dev tooling:',
+              body: 'cmdkite (Electron + SolidJS + Node daemon/SSE desktop GUI over Command Code CLI), opencmdc (OpenCode provider plugin with CI), cmdc-island (native macOS Swift Dynamic Island monitor for agent sessions), and cmdcs (CLI for GitHub Codespaces).',
+            },
+            {
+              lead: 'MCP servers:',
+              body: 'qblade-mcp-server (automated builds, headless wind-turbine simulations in QBlade engineering SW, and log parsing for AI agents), is-muni-mcp (XML schedule parsing incl. odd/even weeks & iCal deadlines from IS MUNI), and rea-details-mcp (design MCP reconstruction).',
+            },
+          ],
         },
         {
-          year: '2021',
-          title: 'Logo Design',
-          description:
-            'I specialize in creating visually striking logo designs that bring your ideas to life.',
+          title: 'IKAROS — ESA CanSat (4 seasons · 2nd in Czechia 2026)',
+          stack: 'Software Commander · C++ · Web & Identity',
+          period: '2022–2026',
+          sourceLabel: 'ikaroscansat.cz',
+          sourceHref: 'https://ikaroscansat.cz',
+          bullets: [
+            {
+              lead: 'Custom ArduPilot fork (C++):',
+              body: 'Used AI-assisted development to add missing I²C support for the 16-bit ADS1115 ADC on the Flywoo GOKU H743 Pro + 55A AM32 flight stack — verified on real hardware and flown on an autonomously landing VTOL drone (featured on Czech Television).',
+            },
+            {
+              lead: 'Web & flight simulator:',
+              body: 'Built the web platform, visual identity, and flight simulator for ikaroscansat.cz (131 commits — leaderboard, anti-cheat, admin panel, and timing bug fixes).',
+            },
+          ],
         },
         {
-          year: '2022',
-          title: 'Logo Design',
-          description:
-            'I specialize in creating visually striking logo designs that bring your ideas to life.',
+          title: 'AI Pipelines, Systems Research & Product Design',
+          stack: 'Python · Swift · Kotlin · TypeScript',
+          period: '2025–2026',
+          sourceLabel: 'Independent Projects',
+          bullets: [
+            {
+              lead: 'pdf-translator (Python + PyMuPDF + Gemini API):',
+              body: 'Layout-preserving translation of technical manuals — table and graphic detection, byte-level redaction, binary-search font sizing, and API request batching.',
+            },
+            {
+              lead: 'openairdrop (Swift + Android):',
+              body: 'AirDrop transport and BLE wake-probe research; working Mac ↔ unrooted Android bridge directly inside macOS’s native AirDrop picker with SHA-256 transfer verification.',
+            },
+            {
+              lead: 'Creative apps & brand craft:',
+              body: 'Scarecrow (Tauri 2 + React + TS + SQLite creative canvas), LOGOJAM. (real-time logo sprint platform, TS + Supabase), openblockit (Kotlin Android app blocker), alongside original logos and brand identities.',
+            },
+          ],
         },
         {
-          year: '2024',
-          title: 'Logo Design',
+          title: 'Gypri Dílna — Internal SW, Branding & Workshop Leadership',
+          stack: 'Kotlin · Jetpack Compose · Hardware',
+          period: '2023–2026',
+          sourceLabel: 'gypridilna.cz',
+          sourceHref: 'https://gypridilna.cz',
+          bullets: [
+            {
+              lead: 'Production Android app Gypri-Dilna:',
+              body: 'Built with Kotlin, Jetpack Compose, MVVM, CameraX + ML Kit barcode scanner, RFID access control, and Google Sheets API, plus contributions to v2.0, full brand identity, and the workshop website.',
+            },
+            {
+              lead: 'Technical club leadership (2 years):',
+              body: 'Led peer-to-peer workshops (“students teaching students”) covering 3D printing, electronics, programming, and building custom Raspberry Pi 5B game consoles.',
+            },
+          ],
+        },
+      ],
+      skillsIndex: '[02]',
+      skillsHeading: 'TOOLKIT & CRAFT',
+      skillsNote: 'The daily stack spanning agentic AI systems, native & web engineering, embedded hardware, and brand design.',
+      skillGroups: [
+        {
+          code: '01 // CORE',
+          title: 'AI-First & Agents',
+          pills: [
+            { label: 'MCP', variant: 'orange' },
+            { label: 'Claude Code', variant: 'orange' },
+            { label: 'ChatGPT Codex', variant: 'orange' },
+            { label: 'Command Code', variant: 'light' },
+            { label: 'Antigravity', variant: 'light' },
+            { label: 'Agentic Coding', variant: 'dark' },
+            { label: 'Context Engineering', variant: 'dark' },
+            { label: 'Gemini / OpenAI API', variant: 'dark' },
+            { label: 'DeepSeek & GLM', variant: 'dark' },
+          ],
+        },
+        {
+          code: '02 // CODE',
+          title: 'Languages & Stack',
+          pills: [
+            { label: 'TypeScript', variant: 'light' },
+            { label: 'Python', variant: 'light' },
+            { label: 'Kotlin', variant: 'light' },
+            { label: 'Swift', variant: 'light' },
+            { label: 'C++', variant: 'dark' },
+            { label: 'Java', variant: 'dark' },
+            { label: 'SQL', variant: 'dark' },
+            { label: 'React', variant: 'dark' },
+            { label: 'Node.js', variant: 'dark' },
+            { label: 'Electron', variant: 'dark' },
+            { label: 'Tauri', variant: 'dark' },
+            { label: 'Jetpack Compose', variant: 'dark' },
+            { label: 'SQLite / Supabase', variant: 'dark' },
+            { label: 'REST / SSE', variant: 'dark' },
+          ],
+        },
+        {
+          code: '03 // CRAFT',
+          title: 'DevOps, HW & Design',
+          pills: [
+            { label: 'Logo & Brand Design', variant: 'orange' },
+            { label: 'Web / UI Design', variant: 'light' },
+            { label: 'Git & CI/CD', variant: 'dark' },
+            { label: 'Docker', variant: 'dark' },
+            { label: 'Linux CLI', variant: 'dark' },
+            { label: 'ArduPilot / I²C', variant: 'dark' },
+            { label: 'Raspberry Pi', variant: 'dark' },
+            { label: '3D Printing (CAD)', variant: 'dark' },
+          ],
+        },
+      ],
+      educationIndex: '[03]',
+      educationHeading: 'EDUCATION & LANGUAGES',
+      education: [
+        {
+          school: 'Faculty of Informatics, Masaryk University (FI MUNI)',
+          detail: 'BSc. Programming and Application Development · Brno',
+          period: '2026 — Present',
+        },
+        {
+          school: 'Masarykovo gymnázium, Příbor',
+          detail: '8-year grammar school · Maturita 2026',
+          period: '2018 — 2026',
+        },
+      ],
+      languagesNative: 'Czech · Native',
+      languagesEnglish: 'EN · Cambridge CAE C1 (192 pts)',
+      beyondIndex: '[04]',
+      beyondHeading: 'TALKS, LEADERSHIP & SPORT',
+      beyond: [
+        {
+          title: 'Klima školy Conference, Ostrava',
+          meta: '02/2026',
+          description: 'Talk delivered in front of primary and secondary school principals.',
+        },
+        {
+          title: 'GypriTech Conference',
+          meta: '2× Speaker',
+          description: 'Presenting original technology and student engineering projects.',
+        },
+        {
+          title: 'Badminton — BK Kopřivnice',
+          meta: '1st National League',
           description:
-            'I specialize in creating visually striking logo designs that bring your ideas to life.',
+            '1st National Adult League player, multiple Czech Junior Championship medalist, and Moravian-Silesian Region representative at the Czech Youth Olympics (ODM).',
         },
       ],
     },
@@ -255,7 +446,6 @@ export const UI: Record<Lang, UIStrings> = {
         { index: '02', label: 'KÓDOVÁNÍ', href: '/cz/coding/' },
         { index: '03', label: 'DESIGN', href: '/cz/design/' },
         { index: '04', label: 'O MNĚ', href: '/cz/about/' },
-        { index: '05', label: 'ARCHIV', href: '/cz/#archive' },
       ],
     },
     footer: {
@@ -300,51 +490,187 @@ export const UI: Record<Lang, UIStrings> = {
       projectInfo: 'O PROJEKTU',
     },
     about: {
-      pageTitle: 'O mně - Jakub "Rasken" Raška - Logo Designer',
-      periodEnd: 'Současnost',
-      bio: 'Designér rozhraní a kreativní ředitel. Spoluzakladatel 1988, studia zaměřeného na hardwarový design a vizuální identitu.',
-      servicesHeading: 'SLUŽBY',
+      pageTitle: 'O mně - Jakub "Rasken" Raška',
+      statusLocation: 'BRNO / KOPŘIVNICE',
+      periodLabel: '2007 — SOUČASNOST',
+      availability: 'REMOTE & HYBRID',
+      heroLine1: 'TVOŘÍM IDENTITY.',
+      heroAccent: 'AI-FIRST',
+      heroLine2: 'VÝVOJ.',
+      portraitCaption: 'JAKUB "RASKEN" RAŠKA',
+      portraitSub: 'Bc. Programování a vývoj aplikací · FI MUNI · nar. 31. 3. 2007',
+      manifesto:
+        'Student Programování a vývoje aplikací na FI MUNI, který propojuje AI-first vývoj se silným citem pro UI, web & logo design. Místo čekání na hotová řešení stavím vlastní nástroje kolem coding agentů, automatizuji složité workflow a dotahuji produkty od nápadu až do reálného provozu.',
       getInTouch: 'Napište mi',
-      services: [
-        {
-          index: '[01]',
-          title: 'Tvorba loga',
-          description:
-            'Specializuji se na tvorbu vizuálně výrazných log, která přivedou vaše nápady k životu.',
-        },
-        {
-          index: '[02]',
-          title: 'Vizuální identita',
-          description:
-            'Specializuji se na tvorbu vizuálně výrazných log a značek, které přivedou vaše nápady k životu.',
-        },
+      highlights: [
+        { value: '2.', label: 'místo v ČR · ESA CanSat 2026' },
+        { value: '4×', label: 'MCP servery & AI dev tooling' },
+        { value: '3×', label: 'přednášky na konferencích' },
       ],
-      experiencesHeading: 'ZKUŠENOSTI',
-      experiencesSubtitle: 'od roku 2020.',
+      experienceIndex: '[01]',
+      experienceHeading: 'VYBRANÉ PROJEKTY A ZKUŠENOSTI',
+      experienceNote: 'Vlastní AI nástroje, systémy, hardware i vizuální identity dotažené od nápadu až do produkce.',
       experiences: [
         {
-          year: '2019',
-          title: 'Tvorba loga',
-          description:
-            'Specializuji se na tvorbu vizuálně výrazných log, která přivedou vaše nápady k životu.',
+          title: 'Vlastní AI Coding Tooling & MCP servery',
+          stack: 'TypeScript · Python · Swift · Node.js',
+          period: '2026',
+          sourceLabel: 'GitHub',
+          sourceHref: 'https://github.com/JakubRasken',
+          bullets: [
+            {
+              lead: 'Agentic dev tooling:',
+              body: 'cmdkite (Electron + SolidJS + Node daemon/SSE desktop GUI nad Command Code CLI), opencmdc (OpenCode provider plugin s CI), cmdc-island (nativní macOS Swift Dynamic Island monitor agent sessions) a cmdcs (CLI pro GitHub Codespaces).',
+            },
+            {
+              lead: 'MCP servery:',
+              body: 'qblade-mcp-server (automatická kompilace, headless simulace větrných turbín v inženýrském SW QBlade a parsování logů pro AI agenty), is-muni-mcp (parsování XML rozvrhu vč. sudých/lichých týdnů a iCal deadlinů z IS MUNI) a rea-details-mcp (rekonstrukce design MCP).',
+            },
+          ],
         },
         {
-          year: '2021',
-          title: 'Tvorba loga',
-          description:
-            'Specializuji se na tvorbu vizuálně výrazných log, která přivedou vaše nápady k životu.',
+          title: 'IKAROS — ESA CanSat (4 ročníky · 2. místo v ČR 2026)',
+          stack: 'Software Commander · C++ · Web & identita',
+          period: '2022–2026',
+          sourceLabel: 'ikaroscansat.cz',
+          sourceHref: 'https://ikaroscansat.cz',
+          bullets: [
+            {
+              lead: 'Custom fork ArduPilotu (C++):',
+              body: 'S pomocí AI doplněna chybějící I²C podpora pro 16-bit ADC převodník ADS1115 na flightstacku Flywoo GOKU H743 Pro + 55A AM32; ověřeno na reálném hardwaru a nasazeno v ostrém letu autonomně přistávajícího VTOL dronu (reportáž ČT).',
+            },
+            {
+              lead: 'Web a letový simulátor:',
+              body: 'Vývoj a vizuální identita webu i letového simulátoru ikaroscansat.cz (131 commitů — leaderboard, anti-cheat, admin panel, opravy timing bugů).',
+            },
+          ],
         },
         {
-          year: '2022',
-          title: 'Tvorba loga',
-          description:
-            'Specializuji se na tvorbu vizuálně výrazných log, která přivedou vaše nápady k životu.',
+          title: 'AI pipeline, systémový výzkum & produktový design',
+          stack: 'Python · Swift · Kotlin · TypeScript',
+          period: '2025–2026',
+          sourceLabel: 'Vlastní projekty',
+          bullets: [
+            {
+              lead: 'pdf-translator (Python + PyMuPDF + Gemini API):',
+              body: 'Překlad technických manuálů se zachováním layoutu — detekce tabulek/grafiky, byte-level redakce, binární vyhledávání velikosti fontu a batching API volání.',
+            },
+            {
+              lead: 'openairdrop (Swift + Android):',
+              body: 'Výzkum AirDrop transportu a BLE wake probe; funkční Mac ↔ unrooted Android bridge přímo v nativním AirDrop pickeru macOS s SHA-256 verifikací přenosu.',
+            },
+            {
+              lead: 'Kreativní aplikace & brand design:',
+              body: 'Scarecrow (Tauri 2 + React + TS + SQLite kreativní canvas), LOGOJAM. (real-time platforma pro logo sprinty, TS + Supabase), openblockit (Kotlin Android app blocker) a vlastní logo design i grafické identity.',
+            },
+          ],
         },
         {
-          year: '2024',
-          title: 'Tvorba loga',
+          title: 'Gypri Dílna — interní SW, branding & vedení kroužku',
+          stack: 'Kotlin · Jetpack Compose · Hardware',
+          period: '2023–2026',
+          sourceLabel: 'gypridilna.cz',
+          sourceHref: 'https://gypridilna.cz',
+          bullets: [
+            {
+              lead: 'Produkční Android aplikace Gypri-Dilna:',
+              body: 'Kotlin, Jetpack Compose, MVVM, CameraX + ML Kit barcode scanner, RFID přístupový systém, Google Sheets API + podíl na v2.0 a vizuální identitě & webu dílny.',
+            },
+            {
+              lead: '2 roky vedení technického kroužku:',
+              body: 'Koncept „žáci učí žáky“ — 3D tisk, elektronika, programování a stavba herních konzolí s Raspberry Pi 5B.',
+            },
+          ],
+        },
+      ],
+      skillsIndex: '[02]',
+      skillsHeading: 'TECHNICKÉ DOVEDNOSTI',
+      skillsNote: 'Denní stack propojující AI-first agentní vývoj, nativní a webové aplikace, hardware i brand design.',
+      skillGroups: [
+        {
+          code: '01 // CORE',
+          title: 'AI-First & agenti',
+          pills: [
+            { label: 'MCP', variant: 'orange' },
+            { label: 'Claude Code', variant: 'orange' },
+            { label: 'ChatGPT Codex', variant: 'orange' },
+            { label: 'Command Code', variant: 'light' },
+            { label: 'Antigravity', variant: 'light' },
+            { label: 'Agentic Coding', variant: 'dark' },
+            { label: 'Context Engineering', variant: 'dark' },
+            { label: 'Gemini / OpenAI API', variant: 'dark' },
+            { label: 'DeepSeek & GLM', variant: 'dark' },
+          ],
+        },
+        {
+          code: '02 // CODE',
+          title: 'Jazyky & stack',
+          pills: [
+            { label: 'TypeScript', variant: 'light' },
+            { label: 'Python', variant: 'light' },
+            { label: 'Kotlin', variant: 'light' },
+            { label: 'Swift', variant: 'light' },
+            { label: 'C++', variant: 'dark' },
+            { label: 'Java', variant: 'dark' },
+            { label: 'SQL', variant: 'dark' },
+            { label: 'React', variant: 'dark' },
+            { label: 'Node.js', variant: 'dark' },
+            { label: 'Electron', variant: 'dark' },
+            { label: 'Tauri', variant: 'dark' },
+            { label: 'Jetpack Compose', variant: 'dark' },
+            { label: 'SQLite / Supabase', variant: 'dark' },
+            { label: 'REST / SSE', variant: 'dark' },
+          ],
+        },
+        {
+          code: '03 // CRAFT',
+          title: 'DevOps, HW & design',
+          pills: [
+            { label: 'Logo & Brand Design', variant: 'orange' },
+            { label: 'Web / UI Design', variant: 'light' },
+            { label: 'Git & CI/CD', variant: 'dark' },
+            { label: 'Docker', variant: 'dark' },
+            { label: 'Linux CLI', variant: 'dark' },
+            { label: 'ArduPilot / I²C', variant: 'dark' },
+            { label: 'Raspberry Pi', variant: 'dark' },
+            { label: '3D tisk (CAD)', variant: 'dark' },
+          ],
+        },
+      ],
+      educationIndex: '[03]',
+      educationHeading: 'VZDĚLÁNÍ A JAZYKY',
+      education: [
+        {
+          school: 'FI Masarykovy univerzity (FI MUNI)',
+          detail: 'Bc. Programování a vývoj aplikací · Brno',
+          period: '2026 — současnost',
+        },
+        {
+          school: 'Masarykovo gymnázium, Příbor',
+          detail: 'Osmileté gymnázium · Maturita 2026',
+          period: '2018 — 2026',
+        },
+      ],
+      languagesNative: 'Čeština · rodilý',
+      languagesEnglish: 'AJ · Cambridge CAE C1 (192 b.)',
+      beyondIndex: '[04]',
+      beyondHeading: 'PŘEDNÁŠKY, VEDENÍ A SPORT',
+      beyond: [
+        {
+          title: 'Konference Klima školy, Ostrava',
+          meta: '02/2026',
+          description: 'Přednáška před řediteli základních a středních škol.',
+        },
+        {
+          title: 'GypriTech konference',
+          meta: '2× řečník',
+          description: 'Prezentace technologických a studentských projektů.',
+        },
+        {
+          title: 'Badminton — BK Kopřivnice',
+          meta: '1. celostátní liga',
           description:
-            'Specializuji se na tvorbu vizuálně výrazných log, která přivedou vaše nápady k životu.',
+            '1. celostátní liga dospělých, několikanásobný medailista z MČR v juniorských kategoriích, reprezentace MSK na ODM.',
         },
       ],
     },

@@ -14,7 +14,10 @@ export const SITE = {
     'But I’ll know. - I build logos and that isn’t a fucking group project — it’s about connecting the dots looking backwards and having the guts to trust them. Drama belongs to the project; quality belongs to the work. Less is more.',
   url: 'https://jakubrasken.com',
   ogImage: '/og-image.png',
-  email: 'info@fisga.store',
+  email: 'jakub.rasken@gmail.com',
+  phone: '+420 607 490 785',
+  linkedin: 'https://www.linkedin.com/in/jakub-raska',
+  github: 'https://github.com/JakubRasken',
   location: 'Brno, Czechia',
   timezone: 'Europe/Prague',
 };
@@ -30,7 +33,6 @@ export const NAV_ITEMS = [
   { index: '02', label: 'CODING', href: '/coding/' },
   { index: '03', label: 'DESIGN', href: '/design/' },
   { index: '04', label: 'ABOUT', href: '/about/' },
-  { index: '05', label: 'ARCHIVE', href: '/#archive' },
 ];
 
 export const SOCIAL_LINKS = [

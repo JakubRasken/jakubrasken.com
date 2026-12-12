@@ -3,7 +3,8 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PillButton from '../PillButton.astro';
 import SocialIcons from '../SocialIcons.astro';
-import { ABOUT } from '../../data/site';
+import PreFooter from '../PreFooter.astro';
+import { ABOUT, SITE } from '../../data/site';
 import { UI, localizePath, type Lang } from '../../data/i18n';
 
 export interface Props {
@@ -12,232 +13,917 @@ export interface Props {
 
 const { lang = 'en' } = Astro.props;
 const t = UI[lang];
+const a = t.about;
 ---
 
-<BaseLayout lang={lang} title={t.about.pageTitle} description={t.siteDescription}>
+<BaseLayout lang={lang} title={a.pageTitle} description={t.siteDescription}>
   <div class="about container">
-    <!-- Top Bio Band -->
-    <section class="about-top">
-      <div class="about-top__period body-text">
-        <span>{ABOUT.periodStart}</span>
-        <span class="about-top__line" aria-hidden="true"></span>
-        <span>{t.about.periodEnd}</span>
+    <!-- Top Editorial Metadata Strip -->
+    <div class="about-meta">
+      <div class="about-meta__left">
+        <span class="about-meta__dot" aria-hidden="true"></span>
+        <span>{a.statusLocation}</span>
+        <span class="about-meta__sep" aria-hidden="true">/</span>
+        <span>{a.periodLabel}</span>
       </div>
+      <div class="about-meta__right">
+        <span>{a.availability}</span>
+        <span class="about-meta__sep" aria-hidden="true">/</span>
+        <a href={`mailto:${SITE.email}`} class="about-meta__email">{SITE.email}</a>
+      </div>
+    </div>
 
-      <div class="about-top__profile">
-        <div class="about-top__portrait media-frame">
-          <Picture
-            src={ABOUT.portrait}
-            alt={ABOUT.portraitAlt}
-            formats={['avif', 'webp']}
-            widths={[134, 268, 402]}
-            sizes="134px"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-          />
+    <!-- Band 1: Artist / Engineer Hero & Spread -->
+    <section class="about-hero">
+      <h1 class="about-hero__headline">
+        <span class="about-hero__line">{a.heroLine1}</span>
+        <span class="about-hero__line">
+          <span class="about-hero__accent">{a.heroAccent}</span>{' '}{a.heroLine2}
+        </span>
+      </h1>
+
+      <div class="about-spread">
+        <!-- Left: Portrait Dossier -->
+        <aside class="about-portrait-col">
+          <div class="about-portrait media-frame">
+            <Picture
+              src={ABOUT.portrait}
+              alt={ABOUT.portraitAlt}
+              formats={['avif', 'webp']}
+              widths={[320, 480, 640]}
+              sizes="(max-width: 809px) 100vw, 360px"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+          <div class="about-portrait__caption">
+            <div class="about-portrait__id">
+              <span class="about-portrait__name">{a.portraitCaption}</span>
+              <span class="about-portrait__sub">{a.portraitSub}</span>
+            </div>
+            <div class="about-portrait__social">
+              <SocialIcons tone="light" size={20} gap="16px" />
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right: Manifesto + Orange Impact Strip + Direct CTAs -->
+        <div class="about-manifesto-col">
+          <p class="about-manifesto">{a.manifesto}</p>
+
+          <div class="about-impact" data-nav-surface="orange">
+            {
+              a.highlights.map((item) => (
+                <div class="about-impact__item">
+                  <span class="about-impact__value">{item.value}</span>
+                  <span class="about-impact__label">{item.label}</span>
+                </div>
+              ))
+            }
+          </div>
+
+          <div class="about-actions">
+            <PillButton href={localizePath('/form/', lang)} label={a.getInTouch} variant="orange" />
+            <a
+              href={SITE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="about-link-pill"
+            >
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={SITE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="about-link-pill"
+            >
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
-        <p class="about-top__bio lead-text">{t.about.bio}</p>
-      </div>
-
-      <div class="about-top__social">
-        <SocialIcons tone="light" size={26} gap="18px" />
       </div>
     </section>
 
-    <!-- Services -->
-    <section class="about-section">
-      <div class="about-section__aside">
-        <h1 class="about-section__heading display-h1">{t.about.servicesHeading}</h1>
-        <div class="about-section__sub">
-          <PillButton
-            href={localizePath('/form/', lang)}
-            label={t.about.getInTouch}
-            variant="outlined"
-          />
-        </div>
+    <!-- Band 2: [01] Selected Builds & Experience -->
+    <section class="about-section about-section--split">
+      <div class="about-section__aside about-section__aside--sticky">
+        <span class="about-index">{a.experienceIndex}</span>
+        <h2 class="about-section__heading">{a.experienceHeading}</h2>
+        <p class="about-section__note">{a.experienceNote}</p>
       </div>
 
-      <div class="about-cards">
+      <div class="exp-list">
         {
-          t.about.services.map((service) => (
-            <article class="about-card">
-              <span class="about-card__tag body-text">{service.index}</span>
-              <h2 class="about-card__title card-heading">{service.title}</h2>
-              <p class="about-card__desc body-text">{service.description}</p>
+          a.experiences.map((exp) => (
+            <article class="exp-item">
+              <div class="exp-item__top">
+                <span class="exp-item__stack">{exp.stack}</span>
+                <div class="exp-item__right">
+                  <span class="exp-item__period">{exp.period}</span>
+                  <span class="exp-item__dot" aria-hidden="true">·</span>
+                  {exp.sourceHref ? (
+                    <a
+                      href={exp.sourceHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="exp-item__source exp-item__source--link"
+                    >
+                      {exp.sourceLabel} <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    <span class="exp-item__source">{exp.sourceLabel}</span>
+                  )}
+                </div>
+              </div>
+
+              <h3 class="exp-item__title">{exp.title}</h3>
+
+              <ul class="exp-item__bullets">
+                {exp.bullets.map((b) => (
+                  <li class="exp-item__bullet">
+                    <span class="exp-item__sq" aria-hidden="true" />
+                    <p>
+                      <strong class="exp-item__lead">{b.lead}</strong> {b.body}
+                    </p>
+                  </li>
+                ))}
+              </ul>
             </article>
           ))
         }
       </div>
     </section>
 
-    <!-- Experiences -->
+    <!-- Band 3: [02] Toolkit & Craft Matrix -->
     <section class="about-section">
-      <div class="about-section__aside">
-        <h2 class="about-section__heading display-h1">{t.about.experiencesHeading}</h2>
-        <p class="about-section__sub body-text">{t.about.experiencesSubtitle}</p>
+      <div class="about-section__header">
+        <div>
+          <span class="about-index">{a.skillsIndex}</span>
+          <h2 class="about-section__heading">{a.skillsHeading}</h2>
+        </div>
+        <p class="about-section__note about-section__note--wide">{a.skillsNote}</p>
       </div>
 
-      <div class="about-cards">
+      <div class="skills-grid">
         {
-          t.about.experiences.map((exp) => (
-            <article class="about-card">
-              <span class="about-card__tag body-text">{exp.year}</span>
-              <h3 class="about-card__title card-heading">{exp.title}</h3>
-              <p class="about-card__desc body-text">{exp.description}</p>
+          a.skillGroups.map((group) => (
+            <article class="skill-card">
+              <div class="skill-card__head">
+                <h3 class="skill-card__title">{group.title}</h3>
+                <span class="skill-card__code">{group.code}</span>
+              </div>
+              <ul class="skill-pills">
+                {group.pills.map((pill) => (
+                  <li class:list={['skill-pill', `skill-pill--${pill.variant}`]}>{pill.label}</li>
+                ))}
+              </ul>
             </article>
           ))
         }
+      </div>
+    </section>
+
+    <!-- Band 4: [03] Education & Languages + [04] Talks, Leadership & Sport -->
+    <section class="about-dual">
+      <!-- [03] Education -->
+      <div class="dual-col">
+        <span class="about-index">{a.educationIndex}</span>
+        <h2 class="about-section__heading">{a.educationHeading}</h2>
+
+        <div class="edu-list">
+          {
+            a.education.map((edu) => (
+              <article class="edu-item">
+                <div class="edu-item__main">
+                  <h3 class="edu-item__school">{edu.school}</h3>
+                  <p class="edu-item__detail">{edu.detail}</p>
+                </div>
+                <span class="edu-item__period">{edu.period}</span>
+              </article>
+            ))
+          }
+        </div>
+
+        <div class="lang-badges">
+          <span class="lang-badge lang-badge--dark">{a.languagesNative}</span>
+          <span class="lang-badge lang-badge--light">
+            {a.languagesEnglish}
+            <span class="lang-badge__dot" aria-hidden="true"></span>
+          </span>
+        </div>
+      </div>
+
+      <!-- [04] Talks, Leadership & Sport -->
+      <div class="dual-col">
+        <span class="about-index">{a.beyondIndex}</span>
+        <h2 class="about-section__heading">{a.beyondHeading}</h2>
+
+        <div class="beyond-list">
+          {
+            a.beyond.map((item) => (
+              <article class="beyond-item">
+                <div class="beyond-item__head">
+                  <span class="beyond-item__sq" aria-hidden="true" />
+                  <h3 class="beyond-item__title">{item.title}</h3>
+                  <span class="beyond-item__meta">{item.meta}</span>
+                </div>
+                <p class="beyond-item__desc">{item.description}</p>
+              </article>
+            ))
+          }
+        </div>
       </div>
     </section>
   </div>
+
+  <PreFooter variant="home" lang={lang} />
 </BaseLayout>
 
 <style>
   .about {
-    padding-top: 108px;
-    padding-bottom: 96px;
+    padding-top: 96px;
+    padding-bottom: 24px;
     display: flex;
     flex-direction: column;
-    gap: 72px;
+    gap: 88px;
   }
 
-  /* Top Bio Band */
-  .about-top {
-    display: grid;
-    grid-template-columns: 1fr 1.45fr 0.75fr;
-    gap: 28px;
-    align-items: end;
+  /* Top Metadata Strip */
+  .about-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #262626;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
   }
 
-  .about-top__period {
+  .about-meta__left,
+  .about-meta__right {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
-    justify-self: center;
-    color: var(--color-text);
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
-  .about-top__line {
-    display: inline-block;
-    width: 36px;
-    height: 1px;
-    background-color: #555;
-  }
-
-  .about-top__profile {
-    display: flex;
-    align-items: flex-start;
-    gap: 28px;
-  }
-
-  .about-top__portrait {
-    width: 134px;
-    height: 134px;
+  .about-meta__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 100px;
+    background-color: var(--color-accent);
     flex-shrink: 0;
   }
 
-  .about-top__bio {
+  .about-meta__sep {
+    color: #444;
+  }
+
+  .about-meta__email {
     color: var(--color-text);
-    max-width: 360px;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s ease;
   }
 
-  .about-top__social {
-    justify-self: end;
+  .about-meta__email:hover {
+    color: var(--color-accent);
   }
 
-  /* Services & Experiences rows */
-  .about-section {
+  /* Band 1: Hero & Spread */
+  .about-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    margin-top: -40px;
+  }
+
+  .about-hero__headline {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(54px, 7.6vw, 118px);
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+
+  .about-hero__line {
+    display: block;
+  }
+
+  .about-hero__accent {
+    color: var(--color-accent);
+  }
+
+  .about-spread {
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: var(--gap);
+    grid-template-columns: minmax(270px, 0.72fr) minmax(0, 1.28fr);
+    gap: 44px;
     align-items: start;
   }
 
-  .about-section__heading {
-    color: var(--color-accent);
+  .about-portrait-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
-  .about-section__sub {
-    margin-top: 16px;
+  .about-portrait {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border: 1px solid #262626;
+  }
+
+  .about-portrait :global(img) {
+    filter: grayscale(100%) contrast(1.04);
+    transition:
+      filter 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: filter, transform;
+  }
+
+  .about-portrait:hover :global(img) {
+    filter: grayscale(0%) contrast(1);
+    transform: scale(1.03);
+  }
+
+  .about-portrait__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #262626;
+  }
+
+  .about-portrait__id {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .about-portrait__name {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     color: var(--color-text);
   }
 
-  .about-cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gap);
+  .about-portrait__sub {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--color-muted);
+    line-height: 1.35;
   }
 
-  .about-card {
-    border: 1px solid #2a2a2a;
-    border-radius: var(--radius);
-    padding: 28px;
-    min-height: 226px;
+  .about-manifesto-col {
     display: flex;
     flex-direction: column;
+    gap: 32px;
+  }
+
+  .about-manifesto {
+    font-family: var(--font-body);
+    font-size: clamp(21px, 2vw, 28px);
+    line-height: 1.34;
+    color: var(--color-text);
+    max-width: 780px;
+  }
+
+  /* Orange Impact Strip */
+  .about-impact {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 26px 28px;
+    background-color: var(--color-accent);
+    border-radius: var(--radius);
+  }
+
+  .about-impact__item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .about-impact__value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(44px, 4.4vw, 64px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--color-bg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .about-impact__label {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-bg);
+  }
+
+  .about-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .about-link-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 15px;
+    border-radius: var(--radius);
+    border: 1px solid #333;
+    font-family: var(--font-ui);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text);
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .about-link-pill:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    transform: translateY(-1px);
+  }
+
+  /* Shared Section Typography */
+  .about-index {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+    margin-bottom: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .about-section {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .about-section--split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: 44px;
+    align-items: start;
+  }
+
+  .about-section__aside--sticky {
+    position: sticky;
+    top: 96px;
+  }
+
+  .about-section__header {
+    display: flex;
     justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+  }
+
+  .about-section__heading {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(44px, 4.6vw, 68px);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+
+  .about-section__note {
+    margin-top: 16px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--color-muted);
+    max-width: 340px;
+  }
+
+  .about-section__note--wide {
+    margin-top: 0;
+    max-width: 420px;
+  }
+
+  /* Band 2: Experience Rows */
+  .exp-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .exp-item {
+    position: relative;
+    padding: 28px 0 32px;
+    border-top: 1px solid #262626;
     transition: border-color 0.25s ease;
   }
 
-  .about-card:hover {
-    border-color: #444;
+  .exp-item:last-child {
+    border-bottom: 1px solid #262626;
   }
 
-  .about-card__tag {
+  .exp-item:hover {
+    border-top-color: #4a4a4a;
+  }
+
+  .exp-item__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-bottom: 10px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .exp-item__stack {
+    color: var(--color-muted);
+  }
+
+  .exp-item__right {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: var(--color-accent);
+    font-weight: 500;
   }
 
-  .about-card__title {
+  .exp-item__dot {
+    opacity: 0.6;
+  }
+
+  .exp-item__source--link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(255, 80, 0, 0.45);
+    transition: text-decoration-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .exp-item__source--link:hover {
+    text-decoration-color: var(--color-accent);
+    opacity: 0.85;
+  }
+
+  .exp-item__title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.2;
     color: var(--color-text);
-    margin: 28px 0 18px;
+    margin-bottom: 16px;
   }
 
-  .about-card__desc {
+  .exp-item__bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .exp-item__bullet {
+    display: grid;
+    grid-template-columns: 7px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    color: #cfcfcf;
+  }
+
+  .exp-item__sq {
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-accent);
+    margin-top: 9px;
+  }
+
+  .exp-item__lead {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  /* Band 3: Toolkit & Craft Matrix */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  .skill-card {
+    background-color: #161616;
+    border: 1px solid #262626;
+    border-radius: var(--radius);
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: border-color 0.25s ease;
+  }
+
+  .skill-card:hover {
+    border-color: #3d3d3d;
+  }
+
+  .skill-card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #242424;
+  }
+
+  .skill-card__title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--color-text);
+  }
+
+  .skill-card__code {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     color: var(--color-accent);
-    line-height: 1.3;
+    white-space: nowrap;
   }
 
+  .skill-pills {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 4px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.1;
+    transition:
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .skill-pill--orange {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    font-weight: 600;
+  }
+
+  .skill-pill--light {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    font-weight: 600;
+  }
+
+  .skill-pill--dark {
+    background-color: #1d1d1d;
+    border: 1px solid #303030;
+    color: #e2e2e2;
+  }
+
+  .skill-pill--dark:hover {
+    border-color: var(--color-accent);
+  }
+
+  /* Band 4: Dual Education + Talks/Sport */
+  .about-dual {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 44px;
+    align-items: start;
+  }
+
+  .dual-col {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .edu-list,
+  .beyond-list {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .edu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    padding: 20px 0;
+    border-top: 1px solid #262626;
+  }
+
+  .edu-item:last-child {
+    border-bottom: 1px solid #262626;
+  }
+
+  .edu-item__school {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.25;
+    color: var(--color-text);
+    margin-bottom: 4px;
+  }
+
+  .edu-item__detail {
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--color-muted);
+  }
+
+  .edu-item__period {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-accent);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lang-badges {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .lang-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: var(--radius);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .lang-badge--dark {
+    background-color: #181818;
+    border: 1px solid #2e2e2e;
+    color: var(--color-text);
+  }
+
+  .lang-badge--light {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .lang-badge__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 100px;
+    background-color: var(--color-accent);
+  }
+
+  .beyond-item {
+    padding: 20px 0;
+    border-top: 1px solid #262626;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .beyond-item:last-child {
+    border-bottom: 1px solid #262626;
+  }
+
+  .beyond-item__head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .beyond-item__sq {
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .beyond-item__title {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.25;
+    color: var(--color-text);
+  }
+
+  .beyond-item__meta {
+    margin-left: auto;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .beyond-item__desc {
+    padding-left: 16px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.48;
+    color: #cfcfcf;
+  }
+
+  /* Responsive */
   @media (max-width: 1199px) {
-    .about-top {
+    .about-spread,
+    .about-section--split,
+    .about-dual {
       grid-template-columns: 1fr;
-      align-items: start;
-      gap: 24px;
+      gap: 36px;
     }
 
-    .about-top__period {
-      justify-self: start;
+    .about-section__aside--sticky {
+      position: static;
     }
 
-    .about-top__social {
-      justify-self: start;
+    .about-portrait-col {
+      max-width: 380px;
     }
 
-    .about-section {
+    .skills-grid {
       grid-template-columns: 1fr;
-      gap: 24px;
     }
   }
 
   @media (max-width: 809px) {
     .about {
-      padding-top: 88px;
-      padding-bottom: 56px;
-      gap: 52px;
+      padding-top: 84px;
+      gap: 60px;
     }
 
-    .about-top__profile {
-      flex-direction: column;
-      gap: 18px;
+    .about-hero {
+      margin-top: -28px;
+      gap: 28px;
     }
 
-    .about-cards {
+    .about-portrait-col {
+      max-width: none;
+    }
+
+    .about-portrait {
+      aspect-ratio: 1 / 1;
+    }
+
+    .about-impact {
       grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 22px 20px;
     }
 
-    .about-card {
-      min-height: 180px;
-      padding: 22px;
+    .edu-item {
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .beyond-item__meta {
+      margin-left: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-portrait :global(img),
+    .about-link-pill,
+    .skill-pill {
+      transition: none;
     }
   }
 </style>
