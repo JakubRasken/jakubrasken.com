@@ -22,6 +22,12 @@ import h23_03 from '../assets/images/projects/h23/03-wide.png';
 import h23_04 from '../assets/images/projects/h23/04-detail-a.png';
 import h23_05 from '../assets/images/projects/h23/05-detail-b.jpg';
 
+import adamax01 from '../assets/images/projects/adamax/01-cover.png';
+import adamax02 from '../assets/images/projects/adamax/02-mark-reverse.png';
+import adamax03 from '../assets/images/projects/adamax/03-meaning-wide.png';
+import adamax04 from '../assets/images/projects/adamax/04-palette.png';
+import adamax05 from '../assets/images/projects/adamax/05-typography.png';
+
 export interface ProjectImage {
   src: ImageMetadata;
   alt: string;
@@ -127,12 +133,26 @@ export const PROJECTS: Project[] = [
     slug: 'adamax',
     title: 'ADAMAX',
     pageTitle: 'ADAMAX - Jakub "Rasken" Raška',
-    category: 'Logo Design',
+    category: 'Branding',
     year: '2026',
-    services: 'Logo Design',
-    intro: 'Visual identity and logo design for ADAMAX. Full case study coming soon.',
-    info: 'Project details and showcase visuals for ADAMAX are being prepared.',
+    services: 'Branding/Logo Design',
+    intro:
+      'A bold logo and complete brand identity system designed to give ADAMAX an unmistakable visual presence from day one.',
+    info: 'For ADAMAX, I built an abstract geometric mark from triangles and 30° angles that subtly conceals every letter of A\u2011D\u2011A\u2011M\u2011A\u2011X while evoking both a mountain peak (ambition) and a forward arrow (progress). Avoiding an overly glossy look, the identity pairs Cosmic Octo Bold for the wordmark with Commissioner for editorial typography and a high-contrast deep navy and electric mint palette.',
     featuredOnHome: false,
     nextSlug: 'ikaros',
+    cover: { src: adamax01, alt: 'ADAMAX primary logo lockup in deep navy on electric mint background' },
+    topRight: { src: adamax02, alt: 'ADAMAX reverse geometric icon mark in electric mint on deep navy' },
+    fullWidth: {
+      src: adamax03,
+      alt: 'ADAMAX logo meaning dissection showing hidden A, D, A, M, A, and X letterforms inside the mark',
+    },
+    bottomRow: [
+      {
+        src: adamax04,
+        alt: 'ADAMAX brand color palette featuring deep navy #12172B, electric mint #65E7DE, and secondary tones',
+      },
+      { src: adamax05, alt: 'Cosmic Octo Bold logo typography specimen for ADAMAX' },
+    ],
   },
 ];
