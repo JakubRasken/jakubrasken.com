@@ -8,9 +8,9 @@
   --color-border: #333333;
 
   --font-display: 'Big Shoulders', sans-serif;
-  --font-heading: 'Inter Tight', 'Inter', sans-serif;
-  --font-body: 'Inter Display', 'Inter', sans-serif;
-  --font-ui: 'Inter', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Space Grotesk', sans-serif;
+  --font-ui: 'JetBrains Mono', monospace;
 
   --radius: 6px;
   --max-width: 2000px;

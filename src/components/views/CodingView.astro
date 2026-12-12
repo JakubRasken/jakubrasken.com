@@ -1,6 +1,11 @@
 ---
+import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { UI, type Lang } from '../../data/i18n';
+import PillButton from '../PillButton.astro';
+import { UI, localizePath, type Lang } from '../../data/i18n';
+import { CODING_COPY } from '../../data/coding';
+import ikarosField from '../../assets/images/projects/ikaros/03-cansat-field.jpg';
+import gypriDashboard from '../../assets/images/projects/gypri-dilna/03-wide.png';
 
 export interface Props {
   lang?: Lang;
@@ -8,29 +13,1519 @@ export interface Props {
 
 const { lang = 'en' } = Astro.props;
 const t = UI[lang];
+const c = CODING_COPY[lang];
 ---
 
 <BaseLayout lang={lang} title={t.coding.pageTitle} description={t.siteDescription}>
-  <section class="coding container">
-    <h1 class="coding__heading display-h1">{t.coding.heading}</h1>
-  </section>
+  <div class="coding container">
+    <!-- ============================================================
+         CHAPTER 01 — AI-FIRST [INLINE TILE] / DEV TOOLING
+         Scattered editorial header + asymmetric staggered cluster
+         ============================================================ -->
+    <section class="band-tooling">
+      <!-- Split Headline Row 1: AI-FIRST + inline Dynamic Island tile + mono blurb -->
+      <div class="tooling-head">
+        <div class="tooling-head__row1">
+          <h1 class="tooling-head__word tooling-head__word--first">
+            <span class="band-index">01</span>
+            <span>{c.heroLine1}</span>
+          </h1>
+
+          <!-- Inline visual tile: cmdc-island macOS Dynamic Island HUD -->
+          <a
+            href={c.islandHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tile-island"
+            aria-label={`${c.islandTitle} — ${c.islandDesc}`}
+          >
+            <div class="tile-island__bar">
+              <span class="tile-island__time">22:41</span>
+              <div class="tile-island__pill">
+                <span class="tile-island__pulse"></span>
+                <span class="tile-island__status">cmdc · streaming</span>
+                <span class="tile-island__rate">42 t/s</span>
+              </div>
+              <span class="tile-island__bat">98%</span>
+            </div>
+            <div class="tile-island__foot">
+              <span class="tile-island__name">{c.islandTitle}</span>
+              <span class="tile-island__arrow">↗</span>
+            </div>
+          </a>
+
+          <p class="mono-blurb tooling-head__blurb">{c.heroBlurb}</p>
+        </div>
+
+        <!-- Split Headline Row 2: indented DEV TOOLING -->
+        <div class="tooling-head__row2">
+          <span class="tooling-head__word tooling-head__word--second">{c.heroLine2}</span>
+        </div>
+      </div>
+
+      <!-- Asymmetric Scattered Cluster below headline -->
+      <div class="tooling-scatter">
+        <!-- Left offset card: cmdkite visual + description -->
+        <article class="scatter-card scatter-card--cmdkite">
+          <a
+            href={c.cmdkiteHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ui-frame ui-frame--cmdkite"
+            aria-label={c.cmdkiteTitle}
+          >
+            <div class="mock-chrome">
+              <span class="mock-dot mock-dot--accent"></span>
+              <span class="mock-dot"></span>
+              <span class="mock-dot"></span>
+              <span class="mock-title">cmdkite // sse-daemon</span>
+            </div>
+            <div class="mock-cmdkite-body">
+              <div class="mock-sidebar">
+                <span class="mock-bar mock-bar--accent"></span>
+                <span class="mock-bar"></span>
+                <span class="mock-bar"></span>
+                <span class="mock-bar mock-bar--short"></span>
+              </div>
+              <div class="mock-stream">
+                <span class="mock-line mock-line--muted">$ cmdc session --attach</span>
+                <span class="mock-line"><span class="t-orange">▸</span> tool: edit_file</span>
+                <span class="mock-line t-white">+ src/daemon/sse.ts</span>
+                <span class="mock-line mock-line--ok">✓ 0 errors · 142ms</span>
+              </div>
+            </div>
+          </a>
+
+          <div class="scatter-meta">
+            <span class="scatter-tag">{c.cmdkiteMeta}</span>
+            <h2 class="scatter-title">{c.cmdkiteTitle}</h2>
+            <p class="scatter-desc">{c.cmdkiteDesc}</p>
+            <div class="scatter-action">
+              <PillButton href={c.cmdkiteHref} label={c.githubLabel} variant="link" external />
+            </div>
+          </div>
+        </article>
+
+        <!-- Center-right larger scattered card: MCP Servers schematic + description -->
+        <article class="scatter-card scatter-card--mcp">
+          <a
+            href={c.mcpHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ui-frame ui-frame--mcp"
+            aria-label={c.mcpTitle}
+          >
+            <div class="mcp-hub">
+              <div class="mcp-node mcp-node--core">
+                <span class="mcp-sq"></span>
+                <span>AI AGENT</span>
+              </div>
+              <div class="mcp-lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="mcp-targets">
+                <div class="mcp-node">
+                  <span class="mcp-node__name">qblade-mcp</span>
+                  <span class="mcp-node__op">simulate()</span>
+                </div>
+                <div class="mcp-node">
+                  <span class="mcp-node__name">is-muni-mcp</span>
+                  <span class="mcp-node__op">parse_ical()</span>
+                </div>
+                <div class="mcp-node">
+                  <span class="mcp-node__name">rea-details</span>
+                  <span class="mcp-node__op">inspect()</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <div class="scatter-meta scatter-meta--side">
+            <span class="scatter-tag">{c.mcpMeta}</span>
+            <h2 class="scatter-title">{c.mcpTitle}</h2>
+            <p class="scatter-desc">{c.mcpDesc}</p>
+            <div class="scatter-action">
+              <PillButton href={c.mcpHref} label={c.githubLabel} variant="link" external />
+            </div>
+
+            <div class="companions">
+              <span class="companions__label">{c.companionsLabel}</span>
+              <div class="companions__row">
+                {
+                  c.companions.map((item) => (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="companion-chip"
+                    >
+                      <span class="companion-chip__name">{item.name} ↗</span>
+                      <span class="companion-chip__note">{item.note}</span>
+                    </a>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 02 — SYSTEMS & HARDWARE (WORKSTATION-STYLE POSTER BAND)
+         Monumental headline centered with 4 scattered overlapping visuals
+         ============================================================ -->
+    <section class="band-systems">
+      <div class="systems-stage">
+        <!-- Top corner annotations + top 2 scattered visual frames -->
+        <p class="mono-blurb systems-note systems-note--tl">{c.systemsNoteLeft}</p>
+
+        <article class="sys-tile sys-tile--ikaros">
+          <a
+            href={c.ikarosHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sys-photo media-frame media-zoom"
+            aria-label={c.ikarosTitle}
+          >
+            <Picture
+              src={ikarosField}
+              alt="IKAROS CanSat satellite parachute tested in the field"
+              formats={['avif', 'webp']}
+              widths={[400, 680, 960]}
+              sizes="(max-width: 1023px) 100vw, 340px"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <div class="sys-caption">
+            <span class="scatter-tag">{c.ikarosMeta}</span>
+            <h3 class="sys-title">{c.ikarosTitle}</h3>
+            <p class="sys-desc">{c.ikarosDesc}</p>
+            <PillButton href={c.ikarosHref} label={c.ikarosLinkLabel} variant="link" external />
+          </div>
+        </article>
+
+        <p class="mono-blurb systems-note systems-note--tr">{c.systemsNoteRight}</p>
+
+        <article class="sys-tile sys-tile--gypri">
+          <a
+            href={c.gypriHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sys-photo sys-photo--wide media-frame media-zoom"
+            aria-label={c.gypriTitle}
+          >
+            <Picture
+              src={gypriDashboard}
+              alt="Gypri Dílna RFID door access and chip management dashboard"
+              formats={['avif', 'webp']}
+              widths={[400, 720, 1080]}
+              sizes="(max-width: 1023px) 100vw, 380px"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <div class="sys-caption">
+            <span class="scatter-tag">{c.gypriMeta}</span>
+            <h3 class="sys-title">{c.gypriTitle}</h3>
+            <p class="sys-desc">{c.gypriDesc}</p>
+            <PillButton href={c.gypriHref} label={c.githubLabel} variant="link" external />
+          </div>
+        </article>
+
+        <!-- Monumental Center Anchor Headline -->
+        <div class="systems-banner">
+          <span class="band-index band-index--banner">02</span>
+          <h2 class="systems-banner__title">{c.systemsHeading}</h2>
+        </div>
+
+        <!-- Bottom 2 scattered visual frames -->
+        <article class="sys-tile sys-tile--airdrop">
+          <div class="ui-frame ui-frame--airdrop">
+            <div class="airdrop-visual">
+              <div class="airdrop-device">MACOS</div>
+              <div class="airdrop-bridge">
+                <span class="airdrop-ring"></span>
+                <span class="airdrop-tag">BLE · AWDL</span>
+              </div>
+              <div class="airdrop-device airdrop-device--accent">ANDROID</div>
+            </div>
+            <div class="airdrop-hash">SHA-256 ✓ VERIFIED</div>
+          </div>
+          <div class="sys-caption">
+            <span class="scatter-tag">{c.airdropMeta}</span>
+            <h3 class="sys-title">{c.airdropTitle}</h3>
+            <p class="sys-desc">{c.airdropDesc}</p>
+          </div>
+        </article>
+
+        <article class="sys-tile sys-tile--pdf">
+          <a
+            href={c.pdfHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ui-frame ui-frame--pdf"
+            aria-label={c.pdfTitle}
+          >
+            <div class="pdf-pages">
+              <div class="pdf-sheet">
+                <span class="pdf-badge">SRC</span>
+                <span class="pdf-line pdf-line--h"></span>
+                <span class="pdf-line"></span>
+                <span class="pdf-grid-box"></span>
+                <span class="pdf-line pdf-line--s"></span>
+              </div>
+              <span class="pdf-arrow">→</span>
+              <div class="pdf-sheet pdf-sheet--out">
+                <span class="pdf-badge pdf-badge--accent">OUT</span>
+                <span class="pdf-line pdf-line--h pdf-line--accent"></span>
+                <span class="pdf-line"></span>
+                <span class="pdf-grid-box pdf-grid-box--accent"></span>
+                <span class="pdf-line pdf-line--s"></span>
+              </div>
+            </div>
+          </a>
+          <div class="sys-caption">
+            <span class="scatter-tag">{c.pdfMeta}</span>
+            <h3 class="sys-title">{c.pdfTitle}</h3>
+            <p class="sys-desc">{c.pdfDesc}</p>
+            <PillButton href={c.pdfHref} label={c.githubLabel} variant="link" external />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 03 — CREATIVE APPS (SCATTERED EDITORIAL TRIO)
+         ============================================================ -->
+    <section class="band-apps">
+      <div class="apps-head">
+        <div class="apps-head__title-wrap">
+          <span class="band-index">03</span>
+          <h2 class="apps-head__title">{c.appsHeading}</h2>
+        </div>
+        <p class="mono-blurb apps-head__blurb">{c.appsBlurb}</p>
+      </div>
+
+      <div class="apps-scatter">
+        <!-- Scarecrow -->
+        <article class="app-card app-card--scarecrow">
+          <a
+            href={c.scarecrowHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ui-frame ui-frame--scarecrow"
+            aria-label={c.scarecrowTitle}
+          >
+            <div class="canvas-board">
+              <div class="canvas-note canvas-note--a">PDF // SPEC</div>
+              <div class="canvas-note canvas-note--b">NOTE // IDEA</div>
+              <div class="canvas-note canvas-note--c">SQLITE · LOCAL</div>
+            </div>
+          </a>
+          <div class="app-meta">
+            <span class="scatter-tag">{c.scarecrowMeta}</span>
+            <h3 class="scatter-title">{c.scarecrowTitle}</h3>
+            <p class="scatter-desc">{c.scarecrowDesc}</p>
+            <PillButton href={c.scarecrowHref} label={c.githubLabel} variant="link" external />
+          </div>
+        </article>
+
+        <!-- LOGOJAM. -->
+        <article class="app-card app-card--logojam">
+          <a
+            href={c.logojamHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ui-frame ui-frame--logojam"
+            aria-label={c.logojamTitle}
+          >
+            <div class="jam-stage">
+              <span class="jam-live"><span class="jam-dot"></span> LIVE SPRINT</span>
+              <span class="jam-timer">04:59</span>
+              <div class="jam-shapes" aria-hidden="true">
+                <span class="jam-shape jam-shape--a"></span>
+                <span class="jam-shape jam-shape--b"></span>
+                <span class="jam-shape jam-shape--c"></span>
+              </div>
+            </div>
+          </a>
+          <div class="app-meta">
+            <span class="scatter-tag">{c.logojamMeta}</span>
+            <h3 class="scatter-title">{c.logojamTitle}</h3>
+            <p class="scatter-desc">{c.logojamDesc}</p>
+            <PillButton href={c.logojamHref} label={c.githubLabel} variant="link" external />
+          </div>
+        </article>
+
+        <!-- openblockit -->
+        <article class="app-card app-card--blockit">
+          <a
+            href={c.blockitHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ui-frame ui-frame--blockit"
+            aria-label={c.blockitTitle}
+          >
+            <div class="block-widget">
+              <span class="block-widget__eyebrow">FOCUS STREAK</span>
+              <span class="block-widget__num">14<span class="t-orange">D</span></span>
+              <div class="block-widget__bars" aria-hidden="true">
+                <span class="is-on"></span>
+                <span class="is-on"></span>
+                <span class="is-on"></span>
+                <span class="is-on"></span>
+                <span class="is-on"></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </a>
+          <div class="app-meta">
+            <span class="scatter-tag">{c.blockitMeta}</span>
+            <h3 class="scatter-title">{c.blockitTitle}</h3>
+            <p class="scatter-desc">{c.blockitDesc}</p>
+            <PillButton href={c.blockitHref} label={c.githubLabel} variant="link" external />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CHAPTER 04 — SPLIT CLOSING CTA (HAVE AN IDEA? / LET'S BUILD IT.)
+         ============================================================ -->
+    <section class="band-cta">
+      <div class="cta-row cta-row--top">
+        <h2 class="cta-word">{c.ctaLine1}</h2>
+        <p class="mono-blurb cta-blurb">{c.ctaBlurb}</p>
+      </div>
+      <div class="cta-row cta-row--bottom">
+        <div class="cta-btn-wrap">
+          <PillButton href={localizePath('/form/', lang)} label={c.ctaButton} variant="orange" />
+        </div>
+        <span class="cta-word cta-word--accent">{c.ctaLine2}</span>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
   .coding {
-    padding-top: 104px;
+    padding-top: 108px;
     padding-bottom: 96px;
-    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 112px;
   }
 
-  .coding__heading {
+  /* Shared typography primitives */
+  .band-index {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
     color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+    padding-top: 10px;
+    flex-shrink: 0;
+  }
+
+  .mono-blurb {
+    font-family: var(--font-ui);
+    font-size: 11.5px;
+    line-height: 1.55;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+    text-transform: uppercase;
+  }
+
+  .scatter-tag {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .scatter-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.15;
+    color: var(--color-text);
+    margin-bottom: 8px;
+  }
+
+  .scatter-desc {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    color: #c9c9c9;
+    margin-bottom: 12px;
+  }
+
+  .t-orange {
+    color: var(--color-accent);
+  }
+
+  .t-white {
+    color: var(--color-text);
+  }
+
+  /* Reusable bespoke UI visual frame */
+  .ui-frame {
+    display: block;
+    background-color: #171717;
+    border: 1px solid #2a2a2a;
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition:
+      border-color 0.28s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  a.ui-frame:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-3px);
+  }
+
+  /* ============================================================
+     CHAPTER 01 — AI-FIRST [ISLAND TILE] / DEV TOOLING
+     ============================================================ */
+  .band-tooling {
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  .tooling-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .tooling-head__row1 {
+    display: grid;
+    grid-template-columns: auto minmax(220px, 310px) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px 32px;
+  }
+
+  .tooling-head__row2 {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: clamp(0px, 6vw, 96px);
+  }
+
+  .tooling-head__word {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(64px, 9.2vw, 138px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+
+  .tooling-head__word--second {
+    color: var(--color-accent);
+  }
+
+  .tooling-head__blurb {
+    max-width: 310px;
+    justify-self: end;
+  }
+
+  /* Inline Dynamic Island visual tile */
+  .tile-island {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 14px 16px;
+    background: linear-gradient(155deg, #1b1b1b 0%, #121212 100%);
+    border: 1px solid #2e2e2e;
+    border-radius: var(--radius);
+    transition:
+      border-color 0.25s ease,
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tile-island:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+  }
+
+  .tile-island__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    color: #888;
+  }
+
+  .tile-island__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background-color: #080808;
+    border: 1px solid #333;
+    color: var(--color-text);
+    font-size: 10.5px;
+  }
+
+  .tile-island__pulse {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    box-shadow: 0 0 8px var(--color-accent);
+  }
+
+  .tile-island__rate {
+    color: var(--color-accent);
+  }
+
+  .tile-island__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .tile-island__arrow {
+    color: var(--color-accent);
+  }
+
+  /* Asymmetric Scattered Cluster */
+  .tooling-scatter {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 28px;
+    align-items: start;
+  }
+
+  .scatter-card--cmdkite {
+    grid-column: 1 / 6;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .scatter-card--mcp {
+    grid-column: 7 / 13;
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* cmdkite visual mock */
+  .ui-frame--cmdkite {
+    padding: 0;
+  }
+
+  .mock-chrome {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+    background-color: #121212;
+    border-bottom: 1px solid #262626;
+  }
+
+  .mock-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: #343434;
+  }
+
+  .mock-dot--accent {
+    background-color: var(--color-accent);
+  }
+
+  .mock-title {
+    margin-left: 6px;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    color: #888;
+  }
+
+  .mock-cmdkite-body {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    min-height: 170px;
+  }
+
+  .mock-sidebar {
+    padding: 14px 10px;
+    background-color: #141414;
+    border-right: 1px solid #242424;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mock-bar {
+    display: block;
+    height: 6px;
+    width: 100%;
+    border-radius: 2px;
+    background-color: #2c2c2c;
+  }
+
+  .mock-bar--accent {
+    background-color: var(--color-accent);
+  }
+
+  .mock-bar--short {
+    width: 65%;
+  }
+
+  .mock-stream {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    line-height: 1.4;
+    color: #bdbdbd;
+  }
+
+  .mock-line--muted {
+    color: #6f6f6f;
+  }
+
+  .mock-line--ok {
+    margin-top: auto;
+    color: var(--color-accent);
+  }
+
+  /* MCP schematic visual */
+  .ui-frame--mcp {
+    padding: 22px 18px;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(255, 80, 0, 0.14), transparent 60%),
+      #161616;
+  }
+
+  .mcp-hub {
+    display: grid;
+    grid-template-columns: auto 24px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mcp-node {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 11px;
+    border-radius: 4px;
+    background-color: #111;
+    border: 1px solid #2b2b2b;
+    font-family: var(--font-ui);
+    font-size: 11px;
+  }
+
+  .mcp-node--core {
+    flex-direction: row;
+    align-items: center;
+    gap: 7px;
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg);
+    font-weight: 600;
+    font-size: 10.5px;
+    padding: 10px 11px;
+  }
+
+  .mcp-sq {
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-bg);
+  }
+
+  .mcp-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .mcp-lines span {
+    display: block;
+    height: 1px;
+    width: 100%;
+    border-top: 1px dashed rgba(255, 80, 0, 0.65);
+  }
+
+  .mcp-targets {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mcp-node__name {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .mcp-node__op {
+    font-size: 10px;
+    color: var(--color-accent);
+  }
+
+  /* Companion repos */
+  .companions {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid #262626;
+  }
+
+  .companions__label {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: #777;
+    margin-bottom: 10px;
+  }
+
+  .companions__row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .companion-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    background-color: #171717;
+    border: 1px solid #262626;
+    transition: border-color 0.2s ease;
+  }
+
+  .companion-chip:hover {
+    border-color: var(--color-accent);
+  }
+
+  .companion-chip__name {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .companion-chip:hover .companion-chip__name {
+    color: var(--color-accent);
+  }
+
+  .companion-chip__note {
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    color: var(--color-muted);
+  }
+
+  /* ============================================================
+     CHAPTER 02 — SYSTEMS & HARDWARE (WORKSTATION-STYLE POSTER BAND)
+     ============================================================ */
+  .band-systems {
+    background-color: #171717;
+    border: 1px solid #262626;
+    border-radius: var(--radius);
+    padding: 52px clamp(20px, 3.6vw, 52px);
+  }
+
+  .systems-stage {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    gap: 28px 24px;
+    align-items: start;
+  }
+
+  .systems-note--tl {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    padding-top: 12px;
+  }
+
+  .sys-tile--ikaros {
+    grid-column: 4 / 8;
+    grid-row: 1;
+    z-index: 2;
+  }
+
+  .systems-note--tr {
+    grid-column: 8 / 10;
+    grid-row: 1;
+    padding-top: 12px;
+  }
+
+  .sys-tile--gypri {
+    grid-column: 10 / 13;
+    grid-row: 1;
+    margin-top: 28px;
+    z-index: 2;
+  }
+
+  /* Monumental center display headline tucked cleanly between upper & lower scattered tiles */
+  .systems-banner {
+    grid-column: 1 / 13;
+    grid-row: 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 12px;
+    margin-block: -18px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .systems-banner__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(62px, 10.6vw, 158px);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--color-accent);
+  }
+
+  .sys-tile--airdrop {
+    grid-column: 2 / 6;
+    grid-row: 3;
+    margin-top: -12px;
+    z-index: 2;
+  }
+
+  .sys-tile--pdf {
+    grid-column: 8 / 12;
+    grid-row: 3;
+    margin-top: 18px;
+    z-index: 2;
+  }
+
+  .sys-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sys-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid #2e2e2e;
+  }
+
+  .sys-photo--wide {
+    aspect-ratio: 16 / 10;
+  }
+
+  .sys-photo :global(img) {
+    filter: grayscale(100%);
+    transition:
+      filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sys-photo:hover :global(img) {
+    filter: grayscale(0%);
+    transform: scale(1.03);
+  }
+
+  .sys-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sys-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--color-text);
+  }
+
+  .sys-desc {
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.48;
+    color: #c2c2c2;
+    margin-bottom: 6px;
+  }
+
+  /* openairdrop bespoke frame */
+  .ui-frame--airdrop {
+    padding: 26px 20px 18px;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255, 80, 0, 0.16), transparent 62%),
+      #121212;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .airdrop-visual {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .airdrop-device {
+    padding: 10px 12px;
+    border-radius: 4px;
+    background-color: #1c1c1c;
+    border: 1px solid #333;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .airdrop-device--accent {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  .airdrop-bridge {
+    position: relative;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px dashed rgba(255, 80, 0, 0.7);
+  }
+
+  .airdrop-tag {
+    position: relative;
+    top: -1px;
+    padding: 2px 7px;
+    background-color: #121212;
+    font-family: var(--font-ui);
+    font-size: 9.5px;
+    color: var(--color-accent);
+  }
+
+  .airdrop-hash {
+    font-family: var(--font-ui);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: #888;
+    text-align: center;
+    padding-top: 10px;
+    border-top: 1px solid #222;
+  }
+
+  /* pdf-translator bespoke frame */
+  .ui-frame--pdf {
+    padding: 24px 20px;
+    background-color: #121212;
+  }
+
+  .pdf-pages {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px;
+  }
+
+  .pdf-sheet {
+    padding: 14px 12px;
+    border-radius: 4px;
+    background-color: #1a1a1a;
+    border: 1px solid #2d2d2d;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pdf-sheet--out {
+    border-color: rgba(255, 80, 0, 0.55);
+  }
+
+  .pdf-badge {
+    font-family: var(--font-ui);
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #888;
+  }
+
+  .pdf-badge--accent {
+    color: var(--color-accent);
+  }
+
+  .pdf-line {
+    display: block;
+    height: 5px;
+    width: 100%;
+    border-radius: 2px;
+    background-color: #353535;
+  }
+
+  .pdf-line--h {
+    height: 7px;
+    width: 72%;
+    background-color: #666;
+  }
+
+  .pdf-line--accent {
+    background-color: var(--color-accent);
+  }
+
+  .pdf-line--s {
+    width: 58%;
+  }
+
+  .pdf-grid-box {
+    display: block;
+    height: 36px;
+    border-radius: 3px;
+    border: 1px solid #353535;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 16px,
+      #2a2a2a 16px,
+      #2a2a2a 17px
+    );
+  }
+
+  .pdf-grid-box--accent {
+    border-color: rgba(255, 80, 0, 0.45);
+  }
+
+  .pdf-arrow {
+    font-family: var(--font-ui);
+    font-size: 16px;
+    color: var(--color-accent);
+  }
+
+  /* ============================================================
+     CHAPTER 03 — CREATIVE APPS (SCATTERED TRIO)
+     ============================================================ */
+  .band-apps {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+  }
+
+  .apps-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 18px 32px;
+  }
+
+  .apps-head__title-wrap {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .apps-head__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(56px, 7.6vw, 112px);
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+
+  .apps-head__blurb {
+    max-width: 360px;
+  }
+
+  .apps-scatter {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 28px;
+    align-items: start;
+  }
+
+  .app-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .app-card--scarecrow {
+    grid-column: 1 / 5;
+  }
+
+  .app-card--logojam {
+    grid-column: 5 / 9;
+    margin-top: 56px;
+  }
+
+  .app-card--blockit {
+    grid-column: 9 / 13;
+    margin-top: 16px;
+  }
+
+  /* Scarecrow infinite canvas mock */
+  .ui-frame--scarecrow {
+    height: 210px;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 18px 18px;
+    background-color: #161616;
+    position: relative;
+  }
+
+  .canvas-board {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .canvas-note {
+    position: absolute;
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-family: var(--font-ui);
+    font-size: 10.5px;
+    font-weight: 600;
+    border: 1px solid #333;
+    background-color: #111;
+    color: var(--color-text);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .canvas-note--a {
+    top: 26px;
+    left: 22px;
+    transform: rotate(-2deg);
+  }
+
+  .canvas-note--b {
+    top: 84px;
+    right: 24px;
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    transform: rotate(1.5deg);
+  }
+
+  .canvas-note--c {
+    bottom: 24px;
+    left: 48px;
+    background-color: var(--color-text);
+    border-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  /* LOGOJAM sprint arena mock */
+  .ui-frame--logojam {
+    height: 210px;
+    padding: 20px;
+    background: linear-gradient(155deg, #1b1b1b 0%, #111 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .jam-stage {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .jam-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--color-muted);
+  }
+
+  .jam-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+  }
+
+  .jam-timer {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 72px;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .jam-shapes {
+    display: flex;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .jam-shape {
+    width: 24px;
+    height: 24px;
+    background-color: #262626;
+    border: 1px solid #3b3b3b;
+  }
+
+  .jam-shape--a {
+    border-radius: 999px;
+  }
+
+  .jam-shape--b {
+    transform: rotate(45deg) scale(0.8);
+    border-color: var(--color-accent);
+  }
+
+  .jam-shape--c {
+    border-radius: 4px;
+    background-color: var(--color-text);
+    border-color: var(--color-text);
+  }
+
+  /* openblockit focus widget mock */
+  .ui-frame--blockit {
+    height: 210px;
+    padding: 22px;
+    background-color: #161616;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .block-widget {
+    width: 100%;
+    max-width: 220px;
+    padding: 18px;
+    border-radius: 12px;
+    background-color: #0e0e0e;
+    border: 1px solid #2b2b2b;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .block-widget__eyebrow {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: #888;
+  }
+
+  .block-widget__num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 0.9;
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .block-widget__bars {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin-top: 4px;
+  }
+
+  .block-widget__bars span {
+    display: block;
+    height: 8px;
+    border-radius: 2px;
+    background-color: #242424;
+  }
+
+  .block-widget__bars span.is-on {
+    background-color: var(--color-accent);
+  }
+
+  /* ============================================================
+     CHAPTER 04 — SPLIT CLOSING CTA
+     ============================================================ */
+  .band-cta {
+    padding-top: 32px;
+    border-top: 1px solid #262626;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+  }
+
+  .cta-row--bottom {
+    justify-content: flex-end;
+    gap: 28px 40px;
+  }
+
+  .cta-word {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(54px, 8.2vw, 124px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--color-text);
+  }
+
+  .cta-word--accent {
+    color: var(--color-accent);
+  }
+
+  .cta-blurb {
+    max-width: 340px;
+  }
+
+  /* ============================================================
+     RESPONSIVE BREAKPOINTS
+     ============================================================ */
+  @media (max-width: 1199px) {
+    .tooling-head__row1 {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .tooling-head__blurb {
+      justify-self: start;
+      max-width: 480px;
+    }
+
+    .tooling-head__row2 {
+      justify-content: flex-start;
+      padding-right: 0;
+    }
+
+    .tooling-scatter {
+      grid-template-columns: 1fr;
+      gap: 44px;
+    }
+
+    .scatter-card--cmdkite,
+    .scatter-card--mcp {
+      grid-column: auto;
+      margin-top: 0;
+    }
+
+    .systems-stage {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto;
+      gap: 28px 20px;
+    }
+
+    .systems-banner {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      margin-block: 0 8px;
+      justify-content: flex-start;
+    }
+
+    .systems-note--tl,
+    .systems-note--tr {
+      grid-column: auto;
+      grid-row: auto;
+      padding-top: 0;
+    }
+
+    .sys-tile--ikaros,
+    .sys-tile--gypri,
+    .sys-tile--airdrop,
+    .sys-tile--pdf {
+      grid-column: auto;
+      grid-row: auto;
+      margin-top: 0;
+    }
+
+    .apps-scatter {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .app-card--scarecrow,
+    .app-card--logojam,
+    .app-card--blockit {
+      grid-column: auto;
+      margin-top: 0;
+    }
   }
 
   @media (max-width: 809px) {
     .coding {
       padding-top: 88px;
-      padding-bottom: 56px;
+      padding-bottom: 64px;
+      gap: 72px;
+    }
+
+    .scatter-card--cmdkite,
+    .scatter-card--mcp {
+      grid-template-columns: 1fr;
+    }
+
+    .band-systems {
+      padding: 32px 18px;
+    }
+
+    .systems-stage,
+    .apps-scatter {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-row--bottom {
+      justify-content: flex-start;
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-frame,
+    .tile-island,
+    .sys-photo :global(img),
+    .companion-chip {
+      transition: none;
+    }
+    a.ui-frame:hover,
+    .tile-island:hover,
+    .sys-photo:hover :global(img) {
+      transform: none;
     }
   }
 </style>

@@ -155,13 +155,13 @@ const resolvedArrow = arrow ?? (external ? '↗' : '→');
       background-color 0.22s ease;
   }
 
-  /* Dark surface editorial link: white at rest -> full orange accent (text + line) on hover */
+  /* Dark surface editorial link: always orange accent line, elongates + text turns orange on hover */
   .ui-btn--link {
     color: var(--color-text);
   }
 
   .ui-btn--link::after {
-    background-color: var(--color-text);
+    background-color: var(--color-accent);
   }
 
   .ui-btn--link:hover,
@@ -172,16 +172,15 @@ const resolvedArrow = arrow ?? (external ? '↗' : '→');
   .ui-btn--link:hover::after,
   .ui-btn--link:focus-visible::after {
     transform: scaleX(1);
-    background-color: var(--color-accent);
   }
 
-  /* Orange surface editorial link: dark at rest -> full white (text + line) on hover */
+  /* Orange surface editorial link: always white line, elongates + text turns white on hover */
   .ui-btn--link-dark {
     color: var(--color-bg);
   }
 
   .ui-btn--link-dark::after {
-    background-color: var(--color-bg);
+    background-color: var(--color-text);
   }
 
   .ui-btn--link-dark:hover,
@@ -192,7 +191,6 @@ const resolvedArrow = arrow ?? (external ? '↗' : '→');
   .ui-btn--link-dark:hover::after,
   .ui-btn--link-dark:focus-visible::after {
     transform: scaleX(1);
-    background-color: var(--color-text);
   }
 
   /* Arrow micro-motion */
