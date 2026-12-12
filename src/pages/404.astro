@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DotGrid from '../components/DotGrid.astro';
+import PillButton from '../components/PillButton.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout title={SITE.title} description={SITE.description} showFooter={false} noindex={true}>
+  <section class="not-found">
+    <DotGrid vignette />
+
+    <div class="not-found__content">
+      <p class="not-found__code display-h1">404</p>
+      <h1 class="not-found__title display-h1">
+        THIS PAGE<br />DOESN'T EXIST
+      </h1>
+      <div class="not-found__cta">
+        <PillButton href="/" label="Back to home" variant="orange-light" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 96px var(--gutter) 48px;
+    background-color: var(--color-bg);
+    overflow: hidden;
+  }
+
+  .not-found__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .not-found__code {
+    color: var(--color-accent);
+    margin-bottom: 12px;
+  }
+
+  .not-found__title {
+    color: var(--color-text);
+    line-height: 1.02;
+  }
+
+  .not-found__cta {
+    margin-top: 32px;
+  }
+</style>

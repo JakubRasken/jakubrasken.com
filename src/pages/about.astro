@@ -1,0 +1,231 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PillButton from '../components/PillButton.astro';
+import SocialIcons from '../components/SocialIcons.astro';
+import { SITE, ABOUT } from '../data/site';
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <div class="about container">
+    <!-- Top Bio Band -->
+    <section class="about-top">
+      <div class="about-top__period body-text">
+        <span>{ABOUT.periodStart}</span>
+        <span class="about-top__line" aria-hidden="true"></span>
+        <span>{ABOUT.periodEnd}</span>
+      </div>
+
+      <div class="about-top__profile">
+        <div class="about-top__portrait media-frame">
+          <Picture
+            src={ABOUT.portrait}
+            alt={ABOUT.portraitAlt}
+            formats={['avif', 'webp']}
+            widths={[134, 268, 402]}
+            sizes="134px"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <p class="about-top__bio lead-text">{ABOUT.bio}</p>
+      </div>
+
+      <div class="about-top__social">
+        <SocialIcons tone="light" size={26} gap="18px" />
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="about-section">
+      <div class="about-section__aside">
+        <h1 class="about-section__heading display-h1">SERVICES</h1>
+        <div class="about-section__sub">
+          <PillButton href="/form/" label="Get in Touch" variant="outlined" />
+        </div>
+      </div>
+
+      <div class="about-cards">
+        {
+          ABOUT.services.map((service) => (
+            <article class="about-card">
+              <span class="about-card__tag body-text">{service.index}</span>
+              <h2 class="about-card__title card-heading">{service.title}</h2>
+              <p class="about-card__desc body-text">{service.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Experiences -->
+    <section class="about-section">
+      <div class="about-section__aside">
+        <h2 class="about-section__heading display-h1">EXPERIENCES</h2>
+        <p class="about-section__sub body-text">{ABOUT.experiencesSubtitle}</p>
+      </div>
+
+      <div class="about-cards">
+        {
+          ABOUT.experiences.map((exp) => (
+            <article class="about-card">
+              <span class="about-card__tag body-text">{exp.year}</span>
+              <h3 class="about-card__title card-heading">{exp.title}</h3>
+              <p class="about-card__desc body-text">{exp.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .about {
+    padding-top: 108px;
+    padding-bottom: 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+  }
+
+  /* Top Bio Band */
+  .about-top {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr 0.75fr;
+    gap: 28px;
+    align-items: end;
+  }
+
+  .about-top__period {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    justify-self: center;
+    color: var(--color-text);
+  }
+
+  .about-top__line {
+    display: inline-block;
+    width: 36px;
+    height: 1px;
+    background-color: #555;
+  }
+
+  .about-top__profile {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .about-top__portrait {
+    width: 134px;
+    height: 134px;
+    flex-shrink: 0;
+  }
+
+  .about-top__bio {
+    color: var(--color-text);
+    max-width: 360px;
+  }
+
+  .about-top__social {
+    justify-self: end;
+  }
+
+  /* Services & Experiences rows */
+  .about-section {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--gap);
+    align-items: start;
+  }
+
+  .about-section__heading {
+    color: var(--color-accent);
+  }
+
+  .about-section__sub {
+    margin-top: 16px;
+    color: var(--color-text);
+  }
+
+  .about-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  .about-card {
+    border: 1px solid #2a2a2a;
+    border-radius: var(--radius);
+    padding: 28px;
+    min-height: 226px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.25s ease;
+  }
+
+  .about-card:hover {
+    border-color: #444;
+  }
+
+  .about-card__tag {
+    color: var(--color-accent);
+  }
+
+  .about-card__title {
+    color: var(--color-text);
+    margin: 28px 0 18px;
+  }
+
+  .about-card__desc {
+    color: var(--color-accent);
+    line-height: 1.3;
+  }
+
+  @media (max-width: 1199px) {
+    .about-top {
+      grid-template-columns: 1fr;
+      align-items: start;
+      gap: 24px;
+    }
+
+    .about-top__period {
+      justify-self: start;
+    }
+
+    .about-top__social {
+      justify-self: start;
+    }
+
+    .about-section {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+
+  @media (max-width: 809px) {
+    .about {
+      padding-top: 88px;
+      padding-bottom: 56px;
+      gap: 52px;
+    }
+
+    .about-top__profile {
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .about-cards {
+      grid-template-columns: 1fr;
+    }
+
+    .about-card {
+      min-height: 180px;
+      padding: 22px;
+    }
+  }
+</style>

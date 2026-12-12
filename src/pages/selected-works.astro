@@ -1,0 +1,119 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PillButton from '../components/PillButton.astro';
+import { SITE } from '../data/site';
+import { PROJECTS } from '../data/projects';
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <section class="works container">
+    <h1 class="works__heading display-h1">SELECTED WORKS</h1>
+
+    <div class="works__grid">
+      {
+        PROJECTS.map((project, index) => (
+          <article class="work-card">
+            <h2 class="work-card__title">{project.title}</h2>
+            <div class="work-card__meta">
+              <span class="body-text">{project.category}</span>
+              <span class="body-text">{project.year}</span>
+              <PillButton href={`/${project.slug}/`} label="See Project" variant="outlined" />
+            </div>
+            <a
+              href={`/${project.slug}/`}
+              class="work-card__media media-frame media-zoom"
+              aria-label={`See ${project.title} project`}
+            >
+              <Picture
+                src={project.cover.src}
+                alt={project.cover.alt}
+                formats={['avif', 'webp']}
+                widths={[480, 768, 1200]}
+                sizes="(max-width: 809px) 100vw, (max-width: 1199px) 50vw, 33vw"
+                loading={index < 3 ? 'eager' : 'lazy'}
+                fetchpriority={index === 0 ? 'high' : 'auto'}
+                decoding="async"
+              />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .works {
+    padding-top: 104px;
+    padding-bottom: 96px;
+  }
+
+  .works__heading {
+    color: var(--color-accent);
+    margin-bottom: 36px;
+  }
+
+  .works__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gap);
+    row-gap: 48px;
+  }
+
+  .work-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .work-card__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin-bottom: 12px;
+  }
+
+  .work-card__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 14px;
+    color: var(--color-text);
+  }
+
+  .work-card__media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+  }
+
+  @media (max-width: 1199px) {
+    .works__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 809px) {
+    .works {
+      padding-top: 88px;
+      padding-bottom: 56px;
+    }
+
+    .works__heading {
+      margin-bottom: 28px;
+    }
+
+    .works__grid {
+      grid-template-columns: 1fr;
+      row-gap: 36px;
+    }
+
+    .work-card__title {
+      font-size: 30px;
+    }
+  }
+</style>

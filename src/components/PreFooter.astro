@@ -1,0 +1,136 @@
+---
+import PillButton from './PillButton.astro';
+import SocialIcons from './SocialIcons.astro';
+
+export interface Props {
+  variant?: 'home' | 'project';
+  nextProjectHref?: string;
+}
+
+const { variant = 'home', nextProjectHref } = Astro.props;
+---
+
+<section class:list={['prefooter container', `prefooter--${variant}`]}>
+  {
+    variant === 'project' && (
+      <div class="prefooter__social">
+        <SocialIcons tone="light" size={24} gap="18px" />
+      </div>
+    )
+  }
+
+  <div class="prefooter__row">
+    {
+      variant === 'project' && (
+        <div class="prefooter__left">
+          <PillButton href="#top" label="Back to Top" variant="white" />
+        </div>
+      )
+    }
+
+    <p class="prefooter__quote display-h1">
+      <span class="prefooter__quote-white">STAY HUNGRY, </span>
+      <span class="prefooter__quote-orange">STAY FOOLISH.</span>
+    </p>
+
+    {
+      variant === 'project' && nextProjectHref && (
+        <div class="prefooter__right">
+          <PillButton href={nextProjectHref} label="Next Project" variant="orange" />
+        </div>
+      )
+    }
+  </div>
+
+  {
+    variant === 'home' && (
+      <div class="prefooter__mobile-social">
+        <SocialIcons tone="light" size={28} gap="48px" />
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .prefooter {
+    padding-top: 72px;
+    padding-bottom: 40px;
+  }
+
+  .prefooter--project {
+    padding-top: 56px;
+    padding-bottom: 44px;
+  }
+
+  .prefooter__social {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .prefooter__row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .prefooter--home .prefooter__row {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .prefooter__left {
+    justify-self: start;
+  }
+
+  .prefooter__right {
+    justify-self: end;
+  }
+
+  .prefooter__quote {
+    text-align: center;
+    line-height: 1.05;
+  }
+
+  .prefooter__quote-white {
+    color: var(--color-text);
+  }
+
+  .prefooter__quote-orange {
+    color: var(--color-accent);
+  }
+
+  .prefooter__mobile-social {
+    display: none;
+  }
+
+  @media (max-width: 809px) {
+    .prefooter {
+      padding-top: 48px;
+      padding-bottom: 32px;
+    }
+
+    .prefooter__row {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 20px;
+    }
+
+    .prefooter__left,
+    .prefooter__right {
+      justify-self: center;
+    }
+
+    .prefooter__quote-white,
+    .prefooter__quote-orange {
+      display: block;
+    }
+
+    .prefooter__mobile-social {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+    }
+  }
+</style>

@@ -1,0 +1,107 @@
+import archive01 from '../assets/images/archive/archive-01-try-it.jpg';
+import archive02 from '../assets/images/archive/archive-02-radial.jpg';
+import archive03 from '../assets/images/archive/archive-03-eye-glyphs.jpg';
+import archive04 from '../assets/images/archive/archive-04-tape.jpg';
+import archive05 from '../assets/images/archive/archive-05-casa-minimalista.png';
+import archive06 from '../assets/images/archive/archive-06-bossa-nova.jpg';
+import portrait from '../assets/images/about/portrait.jpg';
+import type { ImageMetadata } from 'astro';
+
+export const SITE = {
+  title: 'Jakub "Rasken" Raška - Logo Designer',
+  heroHeading: 'JAKUB "RASKEN" RAŠKA',
+  description:
+    'But I’ll know. - I build logos and that isn’t a fucking group project — it’s about connecting the dots looking backwards and having the guts to trust them. Drama belongs to the project; quality belongs to the work. Less is more.',
+  url: 'https://jakubrasken.com',
+  ogImage: '/og-image.png',
+  email: 'info@fisga.store',
+  location: 'Brno, Czechia',
+  timezone: 'Europe/Prague',
+};
+
+export const STATS = [
+  { value: '07', label: '+Projects' },
+  { value: '06', label: '+Years' },
+  { value: '05', label: '+Clients' },
+];
+
+export const NAV_ITEMS = [
+  { index: '01', label: 'HOME', href: '/' },
+  { index: '02', label: 'WORKS', href: '/selected-works/' },
+  { index: '03', label: 'ABOUT', href: '/about/' },
+  { index: '04', label: 'ARCHIVE', href: '/#archive' },
+];
+
+export const SOCIAL_LINKS = [
+  { name: 'Instagram', icon: 'instagram' as const, href: 'https://www.instagram.com/fisga_studio/' },
+  { name: 'Twitter', icon: 'twitter' as const, href: 'https://twitter.com/jota_fisga' },
+  { name: 'Behance', icon: 'behance' as const, href: 'https://www.behance.net/joaoalano' },
+  { name: 'Dribbble', icon: 'dribbble' as const, href: 'https://dribbble.com/fisgastudio' },
+];
+
+export interface ArchiveItem {
+  image: ImageMetadata;
+  alt: string;
+  aspect?: string;
+}
+
+export const ARCHIVE_LEFT: ArchiveItem[] = [
+  { image: archive01, alt: 'TRY IT typographic motion experiment', aspect: '16 / 10' },
+  { image: archive02, alt: 'Radial geometric pattern study', aspect: '1 / 1' },
+  { image: archive03, alt: 'Monochrome portrait with orange pixel glyphs', aspect: '4 / 5' },
+];
+
+export const ARCHIVE_RIGHT: ArchiveItem[] = [
+  { image: archive04, alt: 'Minimal industrial audio hardware concept', aspect: '1 / 1' },
+  { image: archive05, alt: 'Casa Minimalista tablet interface mockup', aspect: '4 / 3' },
+  { image: archive06, alt: 'Bossa Nova 70 Classic Hits editorial cover', aspect: '1664 / 1489' },
+];
+
+export const ABOUT = {
+  periodStart: '2007',
+  periodEnd: 'Present',
+  portrait,
+  portraitAlt: 'Jakub "Rasken" Raška portrait',
+  bio: "Interfaces designer, Creative Director at Company.co (16'—present). Co-founder of 1988, a hardware art focused company.",
+  services: [
+    {
+      index: '[01]',
+      title: 'Logo Design',
+      description:
+        'I specialize in creating visually striking logo designs that bring your ideas to life.',
+    },
+    {
+      index: '[02]',
+      title: 'Logo Design',
+      description:
+        'I specialize in creating visually striking logo designs that bring your ideas to life.',
+    },
+  ],
+  experiencesSubtitle: 'since 2020.',
+  experiences: [
+    {
+      year: '2019',
+      title: 'Logo Design',
+      description:
+        'I specialize in creating visually striking logo designs that bring your ideas to life.',
+    },
+    {
+      year: '2021',
+      title: 'Logo Design',
+      description:
+        'I specialize in creating visually striking logo designs that bring your ideas to life.',
+    },
+    {
+      year: '2022',
+      title: 'Logo Design',
+      description:
+        'I specialize in creating visually striking logo designs that bring your ideas to life.',
+    },
+    {
+      year: '2024',
+      title: 'Logo Design',
+      description:
+        'I specialize in creating visually striking logo designs that bring your ideas to life.',
+    },
+  ],
+};

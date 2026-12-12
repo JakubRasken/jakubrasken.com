@@ -1,0 +1,126 @@
+import type { ImageMetadata } from 'astro';
+
+import ikaros01 from '../assets/images/projects/ikaros/01-cover.png';
+import ikaros02 from '../assets/images/projects/ikaros/02-team.jpg';
+import ikaros03 from '../assets/images/projects/ikaros/03-cansat-field.jpg';
+import ikaros04 from '../assets/images/projects/ikaros/04-cansat-26.png';
+import ikaros05 from '../assets/images/projects/ikaros/05-tshirt-back.jpg';
+
+import gypri01 from '../assets/images/projects/gypri-dilna/01-cover.png';
+import gypri02 from '../assets/images/projects/gypri-dilna/02-poster.png';
+import gypri03 from '../assets/images/projects/gypri-dilna/03-wide.png';
+import gypri04 from '../assets/images/projects/gypri-dilna/04-square-a.png';
+import gypri05 from '../assets/images/projects/gypri-dilna/05-square-b.png';
+
+import geschieden01 from '../assets/images/projects/geschieden/01-cover.jpg';
+import geschieden02 from '../assets/images/projects/geschieden/02-spread.jpg';
+import geschieden03 from '../assets/images/projects/geschieden/03-wide.jpg';
+
+import h23_01 from '../assets/images/projects/h23/01-cover.png';
+import h23_02 from '../assets/images/projects/h23/02-glyphs.png';
+import h23_03 from '../assets/images/projects/h23/03-wide.png';
+import h23_04 from '../assets/images/projects/h23/04-detail-a.png';
+import h23_05 from '../assets/images/projects/h23/05-detail-b.jpg';
+
+export interface ProjectImage {
+  src: ImageMetadata;
+  alt: string;
+}
+
+export interface Project {
+  slug: string;
+  title: string;
+  pageTitle: string;
+  category: string;
+  year: string;
+  services: string;
+  intro: string;
+  info: string;
+  featuredOnHome: boolean;
+  featuredOnMobileOnly?: boolean;
+  nextSlug: string;
+  cover: ProjectImage;
+  topRight: ProjectImage;
+  fullWidth: ProjectImage;
+  bottomRow?: [ProjectImage, ProjectImage];
+}
+
+export const PROJECTS: Project[] = [
+  {
+    slug: 'ikaros',
+    title: 'IKAROS CANSAT',
+    pageTitle: 'IKAROS CANSAT - Jakub "Rasken" Raška',
+    category: 'Logo Design',
+    year: '2024',
+    services: 'Logo Design',
+    intro:
+      "For this project, I've worked closely with the team to deliver a creative solution that aligned with their vison.",
+    info: 'In this logo design project, we explored a range of concepts to capture the essence of the brand. The goal was to create a versatile and modern identity that would resonate with them while maintaining a consistent look across various applications such as those cool t-shirts.',
+    featuredOnHome: true,
+    nextSlug: 'gypri-dilna',
+    cover: { src: ikaros01, alt: 'IKAROS CanSat logo on dark blue gradient background' },
+    topRight: { src: ikaros02, alt: 'IKAROS team wearing branded navy t-shirts' },
+    fullWidth: { src: ikaros03, alt: 'IKAROS CanSat team member holding satellite parachute on field' },
+    bottomRow: [
+      { src: ikaros04, alt: 'IKAROS Cansat 26 wordmark presentation' },
+      { src: ikaros05, alt: 'Back print of IKAROS logo on navy team t-shirt' },
+    ],
+  },
+  {
+    slug: 'gypri-dilna',
+    title: 'GYPRI DÍLNA',
+    pageTitle: 'GYPRI DÍLNA - Jakub "Rasken" Raška',
+    category: 'Branding',
+    year: '2026',
+    services: 'Branding/Logo Design',
+    intro:
+      'This project involved developing a thoughtful and engaging branding to move the worshop to their new chapter.',
+    info: 'For the Gypri Dílna branding project, I took a holistic approach to exhibition curation and art direction. By carefully selecting and arranging the artworks, we aimed to create a balanced and immersive environment.',
+    featuredOnHome: true,
+    nextSlug: 'geschieden',
+    cover: { src: gypri01, alt: 'GYPRI DÍLNA logo identity in white and teal on dark charcoal' },
+    topRight: { src: gypri02, alt: 'GYPRI DÍLNA workshop promotional flyer layout' },
+    fullWidth: { src: gypri03, alt: 'GYPRI DÍLNA brand identity presentation' },
+    bottomRow: [
+      { src: gypri04, alt: 'GYPRI DÍLNA square brand graphic' },
+      { src: gypri05, alt: 'GYPRI DÍLNA secondary visual system graphic' },
+    ],
+  },
+  {
+    slug: 'geschieden',
+    title: 'Geschieden',
+    pageTitle: 'Geschieden - Jakub "Rasken" Raška',
+    category: 'Editorial',
+    year: '2021',
+    services: 'Editorial/Type Design',
+    intro:
+      'In this project, we aimed to blend visual aesthetics with clear, impactful communication',
+    info: 'Geschieden was a project centered on editorial design, paired with custom typeface creation. The challenge was to design a cohesive reading experience while pushing the boundaries of typographic expression. Each design decision was made to support the content while delivering a bold, contemporary look. The result was an editorial piece that seamlessly integrated form and function, showcasing the power of type in conveying the narrative’s tone and message.',
+    featuredOnHome: false,
+    featuredOnMobileOnly: true,
+    nextSlug: 'h23',
+    cover: { src: geschieden01, alt: 'Geschieden open editorial publication spread with bold typography' },
+    topRight: { src: geschieden02, alt: 'Geschieden typographic specimen open book spread' },
+    fullWidth: { src: geschieden03, alt: 'Geschieden editorial publication detail view' },
+  },
+  {
+    slug: 'h23',
+    title: 'H23',
+    pageTitle: 'H23 - Jakub "Rasken" Raška',
+    category: 'Branding',
+    year: '2023',
+    services: 'Branding/Motion',
+    intro:
+      "H23 emerges in the digital realm as a cutting-edge Web3 agency, characterized by its minimalist, modern, and high-tech ethos. This fictional branding project encapsulates H23's mission to revolutionize the Web3 space with innovative solutions, sleek designs, and futuristic technology.",
+    info: "The H23 project was embarked upon to establish a distinctive brand presence in the burgeoning Web3 industry. With a focus on blockchain technology, cryptocurrency, and NFTs, H23 positions itself as a leader in delivering next-generation digital experiences. The brand identity mirrors the agency's forward-thinking approach, incorporating clean lines, a monochromatic color scheme, and high-tech imagery to convey sophistication and innovation",
+    featuredOnHome: false,
+    nextSlug: 'ikaros',
+    cover: { src: h23_01, alt: 'H23 laptop mockup on matte black hardware with orange screen' },
+    topRight: { src: h23_02, alt: 'H23 custom orange pixel glyphs on dark charcoal' },
+    fullWidth: { src: h23_03, alt: 'H23 wide brand presentation' },
+    bottomRow: [
+      { src: h23_04, alt: 'H23 visual identity system graphic' },
+      { src: h23_05, alt: 'H23 digital application showcase' },
+    ],
+  },
+];

@@ -1,0 +1,186 @@
+---
+export interface Props {
+  vignette?: boolean;
+}
+
+const { vignette = false } = Astro.props;
+---
+
+<div class:list={['dot-grid', { 'dot-grid--vignette': vignette }]} aria-hidden="true">
+  <canvas class="dot-grid__canvas" data-dot-grid></canvas>
+</div>
+
+<style>
+  .dot-grid {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .dot-grid__canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .dot-grid--vignette::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 50% 50%,
+      rgba(18, 18, 18, 0.88) 0%,
+      rgba(18, 18, 18, 0.52) 32%,
+      rgba(18, 18, 18, 0) 64%
+    );
+  }
+</style>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLCanvasElement>('[data-dot-grid]').forEach((canvas) => {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const SPACING = 39;
+    const BASE_SIZE = 2.1;
+    const MAX_SIZE = 15;
+    const RADIUS = 250;
+    const COLOR = '#ff5000';
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let cols = 0;
+    let rows = 0;
+    let offsetX = 0;
+    let offsetY = 0;
+    let sizes = new Float32Array(0);
+
+    let pointerX = -9999;
+    let pointerY = -9999;
+    let pointerActive = false;
+    let rafId = 0;
+    let visible = true;
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      cols = Math.max(1, Math.floor((width - 20) / SPACING) + 1);
+      rows = Math.max(1, Math.floor((height - 20) / SPACING) + 1);
+      offsetX = (width - (cols - 1) * SPACING) / 2;
+      offsetY = (height - (rows - 1) * SPACING) / 2;
+      sizes = new Float32Array(cols * rows).fill(BASE_SIZE);
+      drawFrame(true);
+    }
+
+    function drawFrame(immediate = false) {
+      ctx!.clearRect(0, 0, width, height);
+      let needsMore = false;
+      const rSq = RADIUS * RADIUS;
+
+      for (let r = 0; r < rows; r++) {
+        const y = offsetY + r * SPACING;
+        for (let c = 0; c < cols; c++) {
+          const x = offsetX + c * SPACING;
+          const idx = r * cols + c;
+
+          let target = BASE_SIZE;
+          if (!reducedMotion && pointerActive) {
+            const dx = x - pointerX;
+            const dy = y - pointerY;
+            const dSq = dx * dx + dy * dy;
+            if (dSq < rSq) {
+              const t = 1 - Math.sqrt(dSq) / RADIUS;
+              target = BASE_SIZE + (MAX_SIZE - BASE_SIZE) * t * t;
+            }
+          }
+
+          let cur = sizes[idx];
+          if (immediate || reducedMotion) {
+            cur = target;
+          } else {
+            const diff = target - cur;
+            if (Math.abs(diff) > 0.04) {
+              cur += diff * 0.16;
+              needsMore = true;
+            } else {
+              cur = target;
+            }
+          }
+          sizes[idx] = cur;
+
+          const norm = (cur - BASE_SIZE) / (MAX_SIZE - BASE_SIZE);
+          ctx!.globalAlpha = 0.45 + norm * 0.55;
+          ctx!.fillStyle = COLOR;
+          const half = cur * 0.5;
+          ctx!.fillRect(x - half, y - half, cur, cur);
+        }
+      }
+
+      if (needsMore && visible) {
+        rafId = requestAnimationFrame(() => drawFrame(false));
+      } else {
+        rafId = 0;
+      }
+    }
+
+    function schedule() {
+      if (!rafId && visible) {
+        rafId = requestAnimationFrame(() => drawFrame(false));
+      }
+    }
+
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? true;
+        if (visible) schedule();
+      },
+      { threshold: 0 }
+    );
+    io.observe(canvas);
+
+    if (!reducedMotion) {
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          if (!visible) return;
+          const rect = canvas.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          if (x >= -RADIUS && x <= width + RADIUS && y >= -RADIUS && y <= height + RADIUS) {
+            pointerX = x;
+            pointerY = y;
+            pointerActive = true;
+            schedule();
+          } else if (pointerActive) {
+            pointerActive = false;
+            schedule();
+          }
+        },
+        { passive: true }
+      );
+
+      document.addEventListener('pointerleave', () => {
+        if (pointerActive) {
+          pointerActive = false;
+          schedule();
+        }
+      });
+    }
+
+    resize();
+  });
+</script>

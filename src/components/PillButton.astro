@@ -1,0 +1,133 @@
+---
+export interface Props {
+  href: string;
+  label: string;
+  variant?: 'orange' | 'orange-light' | 'dark' | 'white' | 'outlined';
+  class?: string;
+  ariaLabel?: string;
+}
+
+const { href, label, variant = 'dark', class: className = '', ariaLabel } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['pill-btn', `pill-btn--${variant}`, className]}
+  aria-label={ariaLabel}
+>
+  <span class="pill-btn__track" aria-hidden="true">
+    <span class="pill-btn__text">{label}</span>
+    <span class="pill-btn__text pill-btn__text--clone">{label}</span>
+  </span>
+  <span class="sr-only">{label}</span>
+  <span class="pill-btn__dot" aria-hidden="true"></span>
+</a>
+
+<style>
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+    width: fit-content;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .pill-btn--orange {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  .pill-btn--orange-light {
+    background-color: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  .pill-btn--dark {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .pill-btn--white {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .pill-btn--outlined {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+  }
+
+  .pill-btn--outlined:hover {
+    border-color: var(--color-accent);
+  }
+
+  .pill-btn__track {
+    position: relative;
+    display: inline-grid;
+    overflow: hidden;
+    height: 1.2em;
+    line-height: 1.2;
+  }
+
+  .pill-btn__text {
+    grid-area: 1 / 1;
+    display: block;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .pill-btn__text--clone {
+    transform: translateY(115%);
+  }
+
+  .pill-btn:hover .pill-btn__text:not(.pill-btn__text--clone),
+  .pill-btn:focus-visible .pill-btn__text:not(.pill-btn__text--clone) {
+    transform: translateY(-115%);
+  }
+
+  .pill-btn:hover .pill-btn__text--clone,
+  .pill-btn:focus-visible .pill-btn__text--clone {
+    transform: translateY(0);
+  }
+
+  .pill-btn__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 100px;
+    background-color: currentColor;
+    flex-shrink: 0;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill-btn__text {
+      transition: none;
+    }
+    .pill-btn:hover .pill-btn__text:not(.pill-btn__text--clone) {
+      transform: none;
+    }
+    .pill-btn:hover .pill-btn__text--clone {
+      transform: translateY(115%);
+    }
+  }
+</style>
