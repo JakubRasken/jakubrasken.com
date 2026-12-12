@@ -18,21 +18,6 @@ const a = t.about;
 
 <BaseLayout lang={lang} title={a.pageTitle} description={t.siteDescription}>
   <div class="about container">
-    <!-- Top Editorial Metadata Strip -->
-    <div class="about-meta">
-      <div class="about-meta__left">
-        <span class="about-meta__dot" aria-hidden="true"></span>
-        <span>{a.statusLocation}</span>
-        <span class="about-meta__sep" aria-hidden="true">/</span>
-        <span>{a.periodLabel}</span>
-      </div>
-      <div class="about-meta__right">
-        <span>{a.availability}</span>
-        <span class="about-meta__sep" aria-hidden="true">/</span>
-        <a href={`mailto:${SITE.email}`} class="about-meta__email">{SITE.email}</a>
-      </div>
-    </div>
-
     <!-- Band 1: Artist / Engineer Hero & Spread -->
     <section class="about-hero">
       <h1 class="about-hero__headline">
@@ -85,32 +70,20 @@ const a = t.about;
 
           <div class="about-actions">
             <PillButton href={localizePath('/form/', lang)} label={a.getInTouch} variant="orange" />
-            <a
-              href={SITE.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="about-link-pill"
-            >
-              GitHub <span aria-hidden="true">↗</span>
-            </a>
-            <a
-              href={SITE.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="about-link-pill"
-            >
-              LinkedIn <span aria-hidden="true">↗</span>
-            </a>
+            <PillButton href={SITE.github} label="GitHub" variant="link" external />
+            <PillButton href={SITE.linkedin} label="LinkedIn" variant="link" external />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Band 2: [01] Selected Builds & Experience -->
+    <!-- Band 2: 01 Selected Builds & Experience -->
     <section class="about-section about-section--split">
       <div class="about-section__aside about-section__aside--sticky">
-        <span class="about-index">{a.experienceIndex}</span>
-        <h2 class="about-section__heading">{a.experienceHeading}</h2>
+        <div class="about-title-row">
+          <span class="about-index">{a.experienceIndex}</span>
+          <h2 class="about-section__heading">{a.experienceHeading}</h2>
+        </div>
         <p class="about-section__note">{a.experienceNote}</p>
       </div>
 
@@ -156,10 +129,10 @@ const a = t.about;
       </div>
     </section>
 
-    <!-- Band 3: [02] Toolkit & Craft Matrix -->
+    <!-- Band 3: 02 Toolkit & Craft Matrix -->
     <section class="about-section">
       <div class="about-section__header">
-        <div>
+        <div class="about-title-row">
           <span class="about-index">{a.skillsIndex}</span>
           <h2 class="about-section__heading">{a.skillsHeading}</h2>
         </div>
@@ -171,8 +144,8 @@ const a = t.about;
           a.skillGroups.map((group) => (
             <article class="skill-card">
               <div class="skill-card__head">
-                <h3 class="skill-card__title">{group.title}</h3>
                 <span class="skill-card__code">{group.code}</span>
+                <h3 class="skill-card__title">{group.title}</h3>
               </div>
               <ul class="skill-pills">
                 {group.pills.map((pill) => (
@@ -185,12 +158,14 @@ const a = t.about;
       </div>
     </section>
 
-    <!-- Band 4: [03] Education & Languages + [04] Talks, Leadership & Sport -->
+    <!-- Band 4: 03 Education & Languages + 04 Talks, Leadership & Sport -->
     <section class="about-dual">
-      <!-- [03] Education -->
+      <!-- 03 Education -->
       <div class="dual-col">
-        <span class="about-index">{a.educationIndex}</span>
-        <h2 class="about-section__heading">{a.educationHeading}</h2>
+        <div class="about-title-row">
+          <span class="about-index">{a.educationIndex}</span>
+          <h2 class="about-section__heading">{a.educationHeading}</h2>
+        </div>
 
         <div class="edu-list">
           {
@@ -215,10 +190,12 @@ const a = t.about;
         </div>
       </div>
 
-      <!-- [04] Talks, Leadership & Sport -->
+      <!-- 04 Talks, Leadership & Sport -->
       <div class="dual-col">
-        <span class="about-index">{a.beyondIndex}</span>
-        <h2 class="about-section__heading">{a.beyondHeading}</h2>
+        <div class="about-title-row">
+          <span class="about-index">{a.beyondIndex}</span>
+          <h2 class="about-section__heading">{a.beyondHeading}</h2>
+        </div>
 
         <div class="beyond-list">
           {
@@ -243,60 +220,11 @@ const a = t.about;
 
 <style>
   .about {
-    padding-top: 96px;
+    padding-top: 108px;
     padding-bottom: 24px;
     display: flex;
     flex-direction: column;
     gap: 88px;
-  }
-
-  /* Top Metadata Strip */
-  .about-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid #262626;
-    font-family: var(--font-ui);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .about-meta__left,
-  .about-meta__right {
-    display: inline-flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .about-meta__dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 100px;
-    background-color: var(--color-accent);
-    flex-shrink: 0;
-  }
-
-  .about-meta__sep {
-    color: #444;
-  }
-
-  .about-meta__email {
-    color: var(--color-text);
-    text-transform: none;
-    letter-spacing: 0.01em;
-    transition: color 0.2s ease;
-  }
-
-  .about-meta__email:hover {
-    color: var(--color-accent);
   }
 
   /* Band 1: Hero & Spread */
@@ -304,7 +232,6 @@ const a = t.about;
     display: flex;
     flex-direction: column;
     gap: 44px;
-    margin-top: -40px;
   }
 
   .about-hero__headline {
@@ -438,43 +365,25 @@ const a = t.about;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  .about-link-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    height: 36px;
-    padding: 0 15px;
-    border-radius: var(--radius);
-    border: 1px solid #333;
-    font-family: var(--font-ui);
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--color-text);
-    transition:
-      border-color 0.2s ease,
-      color 0.2s ease,
-      transform 0.2s ease;
-  }
-
-  .about-link-pill:hover {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-    transform: translateY(-1px);
+    gap: 20px;
   }
 
   /* Shared Section Typography */
+  .about-title-row {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
   .about-index {
-    display: block;
     font-family: var(--font-ui);
     font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    font-weight: 500;
+    line-height: 1;
+    padding-top: 8px;
     color: var(--color-accent);
-    margin-bottom: 10px;
     font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
   }
 
   .about-section {
@@ -651,9 +560,8 @@ const a = t.about;
 
   .skill-card__head {
     display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
+    align-items: flex-start;
+    gap: 10px;
     padding-bottom: 14px;
     border-bottom: 1px solid #242424;
   }
@@ -662,16 +570,18 @@ const a = t.about;
     font-family: var(--font-heading);
     font-weight: 600;
     font-size: 20px;
+    line-height: 1.2;
     color: var(--color-text);
   }
 
   .skill-card__code {
     font-family: var(--font-ui);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    padding-top: 3px;
     color: var(--color-accent);
-    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
 
   .skill-pills {
@@ -886,12 +796,11 @@ const a = t.about;
 
   @media (max-width: 809px) {
     .about {
-      padding-top: 84px;
+      padding-top: 88px;
       gap: 60px;
     }
 
     .about-hero {
-      margin-top: -28px;
       gap: 28px;
     }
 
@@ -921,7 +830,6 @@ const a = t.about;
 
   @media (prefers-reduced-motion: reduce) {
     .about-portrait :global(img),
-    .about-link-pill,
     .skill-pill {
       transition: none;
     }

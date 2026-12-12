@@ -2,132 +2,228 @@
 export interface Props {
   href: string;
   label: string;
-  variant?: 'orange' | 'orange-light' | 'dark' | 'white' | 'outlined';
+  variant?: 'orange' | 'orange-light' | 'dark' | 'white' | 'link' | 'link-dark' | 'outlined';
+  arrow?: '→' | '↗' | '↑' | 'none';
+  external?: boolean;
   class?: string;
   ariaLabel?: string;
 }
 
-const { href, label, variant = 'dark', class: className = '', ariaLabel } = Astro.props;
+const {
+  href,
+  label,
+  variant = 'dark',
+  arrow,
+  external = false,
+  class: className = '',
+  ariaLabel,
+} = Astro.props;
+
+// Backward-compatible mapping: 'outlined' renders as Minimalist Editorial white-underline link
+const resolvedVariant = variant === 'outlined' ? 'link' : variant;
+const resolvedArrow = arrow ?? (external ? '↗' : '→');
 ---
 
 <a
   href={href}
-  class:list={['pill-btn', `pill-btn--${variant}`, className]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  class:list={['ui-btn', `ui-btn--${resolvedVariant}`, className]}
   aria-label={ariaLabel}
 >
-  <span class="pill-btn__track" aria-hidden="true">
-    <span class="pill-btn__text">{label}</span>
-    <span class="pill-btn__text pill-btn__text--clone">{label}</span>
-  </span>
-  <span class="sr-only">{label}</span>
-  <span class="pill-btn__dot" aria-hidden="true"></span>
+  <span class="ui-btn__label">{label}</span>
+  {
+    resolvedArrow !== 'none' && (
+      <span
+        class:list={[
+          'ui-btn__arrow',
+          {
+            'ui-btn__arrow--up-right': resolvedArrow === '↗',
+            'ui-btn__arrow--up': resolvedArrow === '↑',
+          },
+        ]}
+        aria-hidden="true"
+      >
+        {resolvedArrow}
+      </span>
+    )
+  }
 </a>
 
 <style>
-  .pill-btn {
+  .ui-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px 9px;
-    border-radius: 6px;
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 1.2;
+    gap: 8px;
+    font-family: var(--font-ui);
+    line-height: 1.1;
     white-space: nowrap;
     width: fit-content;
-    transition: opacity 0.2s ease, border-color 0.2s ease;
     cursor: pointer;
     user-select: none;
   }
 
-  .pill-btn--orange {
+  /* Primary pill buttons */
+  .ui-btn--orange,
+  .ui-btn--orange-light,
+  .ui-btn--dark,
+  .ui-btn--white {
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition:
+      background-color 0.22s ease,
+      color 0.22s ease,
+      transform 0.22s ease;
+  }
+
+  .ui-btn--orange:hover,
+  .ui-btn--orange-light:hover,
+  .ui-btn--dark:hover,
+  .ui-btn--white:hover {
+    transform: translateY(-1px);
+  }
+
+  .ui-btn--orange {
     background-color: var(--color-accent);
     color: var(--color-bg);
   }
 
-  .pill-btn--orange-light {
-    background-color: var(--color-accent);
-    color: var(--color-text);
-  }
-
-  .pill-btn--dark {
-    background-color: var(--color-bg);
-    color: var(--color-text);
-  }
-
-  .pill-btn--white {
+  .ui-btn--orange:hover,
+  .ui-btn--orange:focus-visible {
     background-color: var(--color-text);
     color: var(--color-bg);
   }
 
-  .pill-btn--outlined {
+  .ui-btn--orange-light {
+    background-color: var(--color-accent);
+    color: var(--color-text);
+  }
+
+  .ui-btn--orange-light:hover,
+  .ui-btn--orange-light:focus-visible {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .ui-btn--dark {
     background-color: var(--color-bg);
     color: var(--color-text);
-    border: 1px solid var(--color-border);
   }
 
-  .pill-btn--outlined:hover {
-    border-color: var(--color-accent);
+  .ui-btn--dark:hover,
+  .ui-btn--dark:focus-visible {
+    background-color: var(--color-text);
+    color: var(--color-bg);
   }
 
-  .pill-btn__track {
+  .ui-btn--white {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .ui-btn--white:hover,
+  .ui-btn--white:focus-visible {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  /* Minimalist Editorial borderless underline links */
+  .ui-btn--link,
+  .ui-btn--link-dark {
     position: relative;
-    display: inline-grid;
-    overflow: hidden;
-    height: 1.2em;
-    line-height: 1.2;
+    gap: 6px;
+    padding: 6px 2px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s ease, opacity 0.2s ease;
   }
 
-  .pill-btn__text {
-    grid-area: 1 / 1;
-    display: block;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .pill-btn__text--clone {
-    transform: translateY(115%);
-  }
-
-  .pill-btn:hover .pill-btn__text:not(.pill-btn__text--clone),
-  .pill-btn:focus-visible .pill-btn__text:not(.pill-btn__text--clone) {
-    transform: translateY(-115%);
-  }
-
-  .pill-btn:hover .pill-btn__text--clone,
-  .pill-btn:focus-visible .pill-btn__text--clone {
-    transform: translateY(0);
-  }
-
-  .pill-btn__dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 100px;
-    background-color: currentColor;
-    flex-shrink: 0;
-  }
-
-  .sr-only {
+  .ui-btn--link::after,
+  .ui-btn--link-dark::after {
+    content: '';
     position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+    left: 0;
+    right: 0;
+    bottom: 1px;
+    height: 1.5px;
+    transform: scaleX(0.38);
+    transform-origin: left;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+  }
+
+  .ui-btn--link {
+    color: var(--color-text);
+  }
+
+  .ui-btn--link::after {
+    background-color: var(--color-text);
+  }
+
+  .ui-btn--link:hover::after,
+  .ui-btn--link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .ui-btn--link:hover .ui-btn__arrow,
+  .ui-btn--link:focus-visible .ui-btn__arrow {
+    color: var(--color-accent);
+  }
+
+  .ui-btn--link-dark {
+    color: var(--color-bg);
+  }
+
+  .ui-btn--link-dark::after {
+    background-color: var(--color-bg);
+  }
+
+  .ui-btn--link-dark:hover,
+  .ui-btn--link-dark:focus-visible {
+    color: var(--color-text);
+  }
+
+  .ui-btn--link-dark:hover::after,
+  .ui-btn--link-dark:focus-visible::after {
+    transform: scaleX(1);
+    background-color: var(--color-text);
+  }
+
+  /* Arrow micro-motion */
+  .ui-btn__arrow {
+    display: inline-block;
+    transition:
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.2s ease;
+  }
+
+  .ui-btn:hover .ui-btn__arrow,
+  .ui-btn:focus-visible .ui-btn__arrow {
+    transform: translateX(3px);
+  }
+
+  .ui-btn:hover .ui-btn__arrow--up-right,
+  .ui-btn:focus-visible .ui-btn__arrow--up-right {
+    transform: translate(2px, -2px);
+  }
+
+  .ui-btn:hover .ui-btn__arrow--up,
+  .ui-btn:focus-visible .ui-btn__arrow--up {
+    transform: translateY(-2px);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pill-btn__text {
+    .ui-btn,
+    .ui-btn::after,
+    .ui-btn__arrow {
       transition: none;
     }
-    .pill-btn:hover .pill-btn__text:not(.pill-btn__text--clone) {
+    .ui-btn:hover,
+    .ui-btn:hover .ui-btn__arrow {
       transform: none;
-    }
-    .pill-btn:hover .pill-btn__text--clone {
-      transform: translateY(115%);
     }
   }
 </style>

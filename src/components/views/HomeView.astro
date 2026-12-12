@@ -75,7 +75,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
               >
                 <h3 class="recent-card__title card-heading">{project.title}</h3>
                 <div class="recent-card__meta">
-                  <PillButton href={projectHref} label={t.home.view} variant="dark" />
+                  <PillButton href={projectHref} label={t.home.view} variant="link-dark" />
                   <span class="recent-card__cat body-text">{copy.category}</span>
                 </div>
                 <a
@@ -110,7 +110,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
       <h2 class="archive__heading display-h1">{t.home.archiveHeading}</h2>
       <p class="archive__subtitle lead-text">{t.home.archiveSubtitle}</p>
       <div class="archive__top">
-        <PillButton href="#top" label={t.home.backToTop} variant="orange" />
+        <PillButton href="#top" label={t.home.backToTop} variant="link" arrow="↑" />
       </div>
     </div>
 

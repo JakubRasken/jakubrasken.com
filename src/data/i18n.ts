@@ -237,7 +237,7 @@ export const UI: Record<Lang, UIStrings> = {
       heroAccent: 'AI-FIRST',
       heroLine2: 'ENGINEERING.',
       portraitCaption: 'JAKUB "RASKEN" RAŠKA',
-      portraitSub: 'BSc. Computer Science · FI MUNI · Born 31. 3. 2007',
+      portraitSub: 'Computer Science · FI MUNI · Born 31. 3. 2007',
       manifesto:
         'Programming & Application Development student at FI MUNI combining AI-first engineering with a sharp eye for UI, web, and logo design. Instead of waiting for off-the-shelf solutions, I build custom tooling around coding agents, automate complex workflows, and ship products from first sketch all the way into production.',
       getInTouch: 'Get in Touch',
@@ -246,7 +246,7 @@ export const UI: Record<Lang, UIStrings> = {
         { value: '4×', label: 'MCP servers & AI dev tooling' },
         { value: '3×', label: 'Conference talks' },
       ],
-      experienceIndex: '[01]',
+      experienceIndex: '01',
       experienceHeading: 'SELECTED BUILDS & EXPERIENCE',
       experienceNote: 'Engineering systems, custom developer tools, hardware flight stacks, and visual identities shipped into real use.',
       experiences: [
@@ -322,12 +322,12 @@ export const UI: Record<Lang, UIStrings> = {
           ],
         },
       ],
-      skillsIndex: '[02]',
+      skillsIndex: '02',
       skillsHeading: 'TOOLKIT & CRAFT',
       skillsNote: 'The daily stack spanning agentic AI systems, native & web engineering, embedded hardware, and brand design.',
       skillGroups: [
         {
-          code: '01 // CORE',
+          code: '01',
           title: 'AI-First & Agents',
           pills: [
             { label: 'MCP', variant: 'orange' },
@@ -342,7 +342,7 @@ export const UI: Record<Lang, UIStrings> = {
           ],
         },
         {
-          code: '02 // CODE',
+          code: '02',
           title: 'Languages & Stack',
           pills: [
             { label: 'TypeScript', variant: 'light' },
@@ -362,7 +362,7 @@ export const UI: Record<Lang, UIStrings> = {
           ],
         },
         {
-          code: '03 // CRAFT',
+          code: '03',
           title: 'DevOps, HW & Design',
           pills: [
             { label: 'Logo & Brand Design', variant: 'orange' },
@@ -376,12 +376,12 @@ export const UI: Record<Lang, UIStrings> = {
           ],
         },
       ],
-      educationIndex: '[03]',
+      educationIndex: '03',
       educationHeading: 'EDUCATION & LANGUAGES',
       education: [
         {
           school: 'Faculty of Informatics, Masaryk University (FI MUNI)',
-          detail: 'BSc. Programming and Application Development · Brno',
+          detail: 'Programming and Application Development · Brno',
           period: '2026 — Present',
         },
         {
@@ -392,7 +392,7 @@ export const UI: Record<Lang, UIStrings> = {
       ],
       languagesNative: 'Czech · Native',
       languagesEnglish: 'EN · Cambridge CAE C1 (192 pts)',
-      beyondIndex: '[04]',
+      beyondIndex: '04',
       beyondHeading: 'TALKS, LEADERSHIP & SPORT',
       beyond: [
         {
@@ -498,7 +498,7 @@ export const UI: Record<Lang, UIStrings> = {
       heroAccent: 'AI-FIRST',
       heroLine2: 'VÝVOJ.',
       portraitCaption: 'JAKUB "RASKEN" RAŠKA',
-      portraitSub: 'Bc. Programování a vývoj aplikací · FI MUNI · nar. 31. 3. 2007',
+      portraitSub: 'Programování a vývoj aplikací · FI MUNI · nar. 31. 3. 2007',
       manifesto:
         'Student Programování a vývoje aplikací na FI MUNI, který propojuje AI-first vývoj se silným citem pro UI, web & logo design. Místo čekání na hotová řešení stavím vlastní nástroje kolem coding agentů, automatizuji složité workflow a dotahuji produkty od nápadu až do reálného provozu.',
       getInTouch: 'Napište mi',
@@ -507,7 +507,7 @@ export const UI: Record<Lang, UIStrings> = {
         { value: '4×', label: 'MCP servery & AI dev tooling' },
         { value: '3×', label: 'přednášky na konferencích' },
       ],
-      experienceIndex: '[01]',
+      experienceIndex: '01',
       experienceHeading: 'VYBRANÉ PROJEKTY A ZKUŠENOSTI',
       experienceNote: 'Vlastní AI nástroje, systémy, hardware i vizuální identity dotažené od nápadu až do produkce.',
       experiences: [
@@ -583,12 +583,12 @@ export const UI: Record<Lang, UIStrings> = {
           ],
         },
       ],
-      skillsIndex: '[02]',
+      skillsIndex: '02',
       skillsHeading: 'TECHNICKÉ DOVEDNOSTI',
       skillsNote: 'Denní stack propojující AI-first agentní vývoj, nativní a webové aplikace, hardware i brand design.',
       skillGroups: [
         {
-          code: '01 // CORE',
+          code: '01',
           title: 'AI-First & agenti',
           pills: [
             { label: 'MCP', variant: 'orange' },
@@ -603,7 +603,7 @@ export const UI: Record<Lang, UIStrings> = {
           ],
         },
         {
-          code: '02 // CODE',
+          code: '02',
           title: 'Jazyky & stack',
           pills: [
             { label: 'TypeScript', variant: 'light' },
@@ -623,7 +623,7 @@ export const UI: Record<Lang, UIStrings> = {
           ],
         },
         {
-          code: '03 // CRAFT',
+          code: '03',
           title: 'DevOps, HW & design',
           pills: [
             { label: 'Logo & Brand Design', variant: 'orange' },
@@ -637,12 +637,12 @@ export const UI: Record<Lang, UIStrings> = {
           ],
         },
       ],
-      educationIndex: '[03]',
+      educationIndex: '03',
       educationHeading: 'VZDĚLÁNÍ A JAZYKY',
       education: [
         {
           school: 'FI Masarykovy univerzity (FI MUNI)',
-          detail: 'Bc. Programování a vývoj aplikací · Brno',
+          detail: 'Programování a vývoj aplikací · Brno',
           period: '2026 — současnost',
         },
         {
@@ -653,7 +653,7 @@ export const UI: Record<Lang, UIStrings> = {
       ],
       languagesNative: 'Čeština · rodilý',
       languagesEnglish: 'AJ · Cambridge CAE C1 (192 b.)',
-      beyondIndex: '[04]',
+      beyondIndex: '04',
       beyondHeading: 'PŘEDNÁŠKY, VEDENÍ A SPORT',
       beyond: [
         {

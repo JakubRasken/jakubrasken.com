@@ -113,26 +113,37 @@ const czHref = getAlternatePath(Astro.url.pathname, 'cz');
     </button>
   </div>
 
-  <ul class="menu-drawer__list">
-    {
-      t.nav.items.map((item) => (
-        <li class="menu-drawer__item">
-          <a href={item.href} class="menu-drawer__link" data-menu-link>
-            <span class="menu-drawer__index">{item.index}</span>
-            <span class="menu-drawer__word-track">
-              <span class="menu-drawer__word">{item.label}</span>
-              <span class="menu-drawer__word menu-drawer__word--clone" aria-hidden="true">
-                {item.label}
+  <div class="menu-drawer__body">
+    <a href={localizePath('/form/', lang)} class="menu-drawer__cta" data-menu-link>
+      <span class="menu-drawer__cta-dot" aria-hidden="true"></span>
+      <span class="menu-drawer__cta-track" aria-hidden="true">
+        <span class="menu-drawer__cta-text">{t.footer.getInTouch}</span>
+        <span class="menu-drawer__cta-text menu-drawer__cta-text--clone">{t.footer.getInTouch}</span>
+      </span>
+      <span class="sr-only">{t.footer.getInTouch}</span>
+    </a>
+
+    <ul class="menu-drawer__list">
+      {
+        t.nav.items.map((item) => (
+          <li class="menu-drawer__item">
+            <a href={item.href} class="menu-drawer__link" data-menu-link>
+              <span class="menu-drawer__index">{item.index}</span>
+              <span class="menu-drawer__word-track">
+                <span class="menu-drawer__word">{item.label}</span>
+                <span class="menu-drawer__word menu-drawer__word--clone" aria-hidden="true">
+                  {item.label}
+                </span>
               </span>
-            </span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 
   <div class="menu-drawer__social">
-    <SocialIcons tone="dark" size={26} gap="32px" />
+    <SocialIcons tone="dark" size={24} gap="26px" />
   </div>
 </nav>
 
@@ -331,13 +342,102 @@ const czHref = getAlternatePath(Astro.url.pathname, 'cz');
     transform: rotate(90deg);
   }
 
+  .menu-drawer__body {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .menu-drawer__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 46px;
+    flex-shrink: 0;
+    padding: 18px 0;
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    border-radius: var(--radius);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .menu-drawer__cta:hover,
+  .menu-drawer__cta:focus-visible {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .menu-drawer__cta-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-accent);
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+  }
+
+  .menu-drawer__cta:hover .menu-drawer__cta-dot {
+    transform: rotate(45deg);
+  }
+
+  .menu-drawer__cta-track {
+    position: relative;
+    display: inline-grid;
+    overflow: hidden;
+    line-height: 1;
+  }
+
+  .menu-drawer__cta-text {
+    grid-area: 1 / 1;
+    display: block;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu-drawer__cta-text--clone {
+    transform: translateX(120%);
+  }
+
+  .menu-drawer__cta:hover .menu-drawer__cta-text:not(.menu-drawer__cta-text--clone),
+  .menu-drawer__cta:focus-visible .menu-drawer__cta-text:not(.menu-drawer__cta-text--clone) {
+    transform: translateX(-120%);
+  }
+
+  .menu-drawer__cta:hover .menu-drawer__cta-text--clone,
+  .menu-drawer__cta:focus-visible .menu-drawer__cta-text--clone {
+    transform: translateX(0);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .menu-drawer__list {
     list-style: none;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
+    justify-content: center;
     gap: 0;
-    margin-bottom: 36px;
+    flex: 1 1 auto;
   }
 
   .menu-drawer__item {
@@ -421,6 +521,9 @@ const czHref = getAlternatePath(Astro.url.pathname, 'cz');
     .lang-switch__item,
     .menu-drawer,
     .menu-backdrop,
+    .menu-drawer__cta,
+    .menu-drawer__cta-dot,
+    .menu-drawer__cta-text,
     .menu-drawer__word,
     .menu-drawer__close {
       transition: none;

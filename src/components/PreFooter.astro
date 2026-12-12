@@ -26,7 +26,7 @@ const t = UI[lang];
     {
       variant === 'project' && (
         <div class="prefooter__left">
-          <PillButton href="#top" label={t.prefooter.backToTop} variant="white" />
+          <PillButton href="#top" label={t.prefooter.backToTop} variant="link" arrow="↑" />
         </div>
       )
     }
@@ -48,7 +48,7 @@ const t = UI[lang];
   {
     variant === 'home' && (
       <div class="prefooter__mobile-social">
-        <SocialIcons tone="light" size={26} gap="40px" />
+        <SocialIcons tone="light" size={24} gap="30px" />
       </div>
     )
   }
