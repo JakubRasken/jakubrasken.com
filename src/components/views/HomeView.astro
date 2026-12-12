@@ -1,0 +1,430 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DotGrid from '../DotGrid.astro';
+import PillButton from '../PillButton.astro';
+import PreFooter from '../PreFooter.astro';
+import { SITE, ARCHIVE_LEFT, ARCHIVE_RIGHT } from '../../data/site';
+import { PROJECTS, getProjectCopy } from '../../data/projects';
+import { UI, localizePath, type Lang } from '../../data/i18n';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = UI[lang];
+const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobileOnly);
+---
+
+<BaseLayout lang={lang} title={t.siteTitle} description={t.siteDescription}>
+  <!-- Hero -->
+  <section class="hero">
+    <DotGrid />
+    <div class="hero__inner container">
+      <div class="hero__title-wrap">
+        <h1 class="hero__title">{SITE.heroHeading}</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Design Works -->
+  <section class="recent-wrap">
+    <div class="recent" data-nav-surface="orange">
+      <div class="recent__header">
+        <div class="recent__heading-col">
+          <h2 class="recent__heading display-h1">{t.home.recentHeading}</h2>
+          <div class="recent__cta">
+            <PillButton
+              href={localizePath('/design/', lang)}
+              label={t.home.seeAllProjects}
+              variant="dark"
+            />
+          </div>
+        </div>
+
+        <div class="recent__stats">
+          {
+            t.stats.map((stat) => (
+              <div class="recent__stat">
+                <span class="recent__stat-value display-h1">{stat.value}</span>
+                <span class="recent__stat-label lead-text">{stat.label}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="recent__grid">
+        {
+          homeProjects.map((project, index) => {
+            const copy = getProjectCopy(project, lang);
+            const projectHref = localizePath(`/${project.slug}/`, lang);
+            return (
+              <article
+                class:list={[
+                  'recent-card',
+                  { 'recent-card--mobile-only': project.featuredOnMobileOnly },
+                ]}
+              >
+                <h3 class="recent-card__title card-heading">{project.title}</h3>
+                <div class="recent-card__meta">
+                  <PillButton href={projectHref} label={t.home.view} variant="dark" />
+                  <span class="recent-card__cat body-text">{copy.category}</span>
+                </div>
+                <a
+                  href={projectHref}
+                  class="recent-card__media media-frame media-zoom"
+                  aria-label={t.home.viewProjectAria(project.title)}
+                >
+                  {project.cover && (
+                    <Picture
+                      src={project.cover.src}
+                      alt={project.cover.alt}
+                      formats={['avif', 'webp']}
+                      widths={[480, 800, 1200, 1600]}
+                      sizes="(max-width: 809px) 100vw, 50vw"
+                      loading={index < 2 ? 'eager' : 'lazy'}
+                      fetchpriority={index === 0 ? 'high' : 'auto'}
+                      decoding="async"
+                    />
+                  )}
+                </a>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Archive Work -->
+  <section class="archive container" id="archive">
+    <div class="archive__header">
+      <h2 class="archive__heading display-h1">{t.home.archiveHeading}</h2>
+      <p class="archive__subtitle lead-text">{t.home.archiveSubtitle}</p>
+      <div class="archive__top">
+        <PillButton href="#top" label={t.home.backToTop} variant="orange" />
+      </div>
+    </div>
+
+    <div class="archive__masonry">
+      <div class="archive__col">
+        {
+          ARCHIVE_LEFT.map((item) => (
+            <div class="archive__item media-frame" style={`aspect-ratio: ${item.aspect};`}>
+              <Picture
+                src={item.image}
+                alt={item.alt}
+                formats={['avif', 'webp']}
+                widths={[360, 640, 960, 1280]}
+                sizes="(max-width: 809px) 50vw, 48vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ))
+        }
+      </div>
+      <div class="archive__col">
+        {
+          ARCHIVE_RIGHT.map((item) => (
+            <div class="archive__item media-frame" style={`aspect-ratio: ${item.aspect};`}>
+              <Picture
+                src={item.image}
+                alt={item.alt}
+                formats={['avif', 'webp']}
+                widths={[360, 640, 960, 1280]}
+                sizes="(max-width: 809px) 50vw, 48vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <PreFooter variant="home" lang={lang} />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 540px;
+    background-color: var(--color-bg);
+    overflow: hidden;
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    padding-top: 74px;
+  }
+
+  .hero__title-wrap {
+    width: 100%;
+    container-type: inline-size;
+  }
+
+  .hero__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13.35cqw;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    white-space: nowrap;
+    text-align: center;
+    user-select: none;
+  }
+
+  @media (max-width: 1199px) {
+    .hero {
+      height: 70vh;
+      min-height: 420px;
+    }
+  }
+
+  @media (max-width: 809px) {
+    .hero {
+      height: 50vh;
+      min-height: 320px;
+    }
+
+    .hero__inner {
+      padding-top: 68px;
+    }
+  }
+
+  /* Recent Design Works */
+  .recent-wrap {
+    width: 100%;
+    max-width: var(--max-width);
+    margin-inline: auto;
+  }
+
+  .recent {
+    background-color: var(--color-accent);
+    border-radius: var(--radius);
+    padding: 36px var(--gutter) 44px;
+  }
+
+  .recent__header {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--gap);
+    padding-bottom: 72px;
+    align-items: start;
+  }
+
+  .recent__heading-col {
+    grid-column: 1 / 4;
+  }
+
+  .recent__heading {
+    color: var(--color-bg);
+  }
+
+  .recent__cta {
+    margin-top: 18px;
+  }
+
+  .recent__stats {
+    grid-column: 4 / 7;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  .recent__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .recent__stat-value {
+    color: var(--color-bg);
+  }
+
+  .recent__stat-label {
+    color: var(--color-text);
+  }
+
+  .recent__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  .recent-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .recent-card--mobile-only {
+    display: none;
+  }
+
+  .recent-card__title {
+    color: var(--color-text);
+    margin-bottom: 10px;
+  }
+
+  .recent-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .recent-card__cat {
+    color: var(--color-text);
+  }
+
+  .recent-card__media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .recent-card__media :global(img) {
+    filter: grayscale(100%);
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, filter;
+  }
+
+  .recent-card__media:hover :global(img),
+  .recent-card__media:focus-visible :global(img) {
+    filter: grayscale(0%);
+    transform: scale(1.03);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .recent-card__media :global(img) {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .recent__header {
+      padding-bottom: 52px;
+    }
+  }
+
+  @media (max-width: 809px) {
+    .recent {
+      padding: 40px var(--gutter) 32px;
+    }
+
+    .recent__header {
+      grid-template-columns: 1fr;
+      padding-bottom: 32px;
+      gap: 28px;
+    }
+
+    .recent__heading-col {
+      grid-column: auto;
+    }
+
+    .recent__stats {
+      grid-column: auto;
+      order: -1;
+    }
+
+    .recent__stat-value {
+      color: var(--color-text);
+    }
+
+    .recent__grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .recent-card--mobile-only {
+      display: flex;
+    }
+  }
+
+  /* Archive Work */
+  .archive {
+    padding-top: 40px;
+    padding-bottom: 20px;
+  }
+
+  .archive__header {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: start;
+    gap: var(--gap);
+    margin-bottom: 28px;
+  }
+
+  .archive__heading {
+    color: var(--color-accent);
+  }
+
+  .archive__subtitle {
+    color: var(--color-text);
+    max-width: 390px;
+    padding-top: 6px;
+  }
+
+  .archive__top {
+    justify-self: end;
+    padding-top: 20px;
+  }
+
+  .archive__masonry {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: start;
+  }
+
+  .archive__col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+
+  .archive__item {
+    width: 100%;
+  }
+
+  @media (max-width: 809px) {
+    .archive {
+      padding-top: 32px;
+    }
+
+    .archive__header {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .archive__subtitle {
+      padding-top: 0;
+    }
+
+    .archive__top {
+      justify-self: start;
+      padding-top: 4px;
+    }
+
+    .archive__masonry {
+      gap: 12px;
+    }
+
+    .archive__col {
+      gap: 12px;
+    }
+  }
+</style>

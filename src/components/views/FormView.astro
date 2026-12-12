@@ -1,0 +1,207 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DotGrid from '../DotGrid.astro';
+import { SITE } from '../../data/site';
+import { UI, type Lang } from '../../data/i18n';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = UI[lang];
+---
+
+<BaseLayout lang={lang} title={t.form.pageTitle} description={t.siteDescription} showFooter={false}>
+  <section class="form-page">
+    <DotGrid />
+
+    <div class="form-page__content">
+      <h1 class="form-page__heading display-h1">{t.form.heading}</h1>
+
+      <form
+        class="contact-form"
+        data-contact-form
+        data-email={SITE.email}
+        data-opening-text={t.form.openingClient}
+        data-subject-prefix={t.form.subjectPrefix}
+        data-body-name={t.form.bodyName}
+        data-body-email={t.form.bodyEmail}
+        data-body-about={t.form.bodyAbout}
+      >
+        <label class="contact-form__field">
+          <span class="contact-form__label">{t.form.nameLabel}</span>
+          <input
+            type="text"
+            name="name"
+            placeholder={t.form.namePlaceholder}
+            required
+            autocomplete="name"
+            class="contact-form__input"
+          />
+        </label>
+
+        <label class="contact-form__field">
+          <span class="contact-form__label">{t.form.emailLabel}</span>
+          <input
+            type="email"
+            name="email"
+            placeholder={t.form.emailPlaceholder}
+            required
+            autocomplete="email"
+            class="contact-form__input"
+          />
+        </label>
+
+        <label class="contact-form__field">
+          <span class="contact-form__label">{t.form.companyLabel}</span>
+          <textarea
+            name="describe"
+            rows="4"
+            placeholder={t.form.companyPlaceholder}
+            required
+            class="contact-form__input contact-form__textarea"
+          ></textarea>
+        </label>
+
+        <button type="submit" class="contact-form__submit">{t.form.submit}</button>
+        <p class="contact-form__status" data-form-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .form-page {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 96px var(--gutter) 48px;
+    background-color: var(--color-bg);
+    overflow: hidden;
+  }
+
+  .form-page__content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .form-page__heading {
+    color: var(--color-accent);
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .contact-form {
+    width: 100%;
+    max-width: 268px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .contact-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .contact-form__label {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-accent);
+  }
+
+  .contact-form__input {
+    width: 100%;
+    background-color: rgba(18, 18, 18, 0.92);
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    color: var(--color-text);
+    transition: border-color 0.2s ease;
+  }
+
+  .contact-form__input::placeholder {
+    color: #b7b7b7;
+  }
+
+  .contact-form__input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  .contact-form__textarea {
+    resize: vertical;
+    min-height: 96px;
+  }
+
+  .contact-form__submit {
+    width: 100%;
+    height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background-color: var(--color-accent);
+    color: var(--color-text);
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+  }
+
+  .contact-form__submit:hover {
+    opacity: 0.92;
+  }
+
+  .contact-form__submit:active {
+    transform: scale(0.99);
+  }
+
+  .contact-form__status {
+    min-height: 1.2em;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    text-align: center;
+    color: var(--color-text);
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  const statusEl = document.querySelector<HTMLElement>('[data-form-status]');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const describe = String(data.get('describe') ?? '').trim();
+    const targetEmail = form.dataset.email || 'info@fisga.store';
+    const subjectPrefix = form.dataset.subjectPrefix || 'Project Inquiry from';
+    const bodyName = form.dataset.bodyName || 'Name';
+    const bodyEmail = form.dataset.bodyEmail || 'Email';
+    const bodyAbout = form.dataset.bodyAbout || 'About the company';
+
+    const subject = encodeURIComponent(`${subjectPrefix} ${name}`);
+    const body = encodeURIComponent(
+      `${bodyName}: ${name}\n${bodyEmail}: ${email}\n\n${bodyAbout}:\n${describe}`
+    );
+
+    if (statusEl) {
+      statusEl.textContent = form.dataset.openingText || 'Opening your email client…';
+    }
+    window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`;
+  });
+</script>

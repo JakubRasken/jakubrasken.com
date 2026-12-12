@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import type { Lang } from './i18n';
 
 import ikaros01 from '../assets/images/projects/ikaros/01-cover.png';
 import ikaros02 from '../assets/images/projects/ikaros/02-team.jpg';
@@ -33,6 +34,13 @@ export interface ProjectImage {
   alt: string;
 }
 
+export interface ProjectCopy {
+  category: string;
+  services: string;
+  intro: string;
+  info: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -42,6 +50,7 @@ export interface Project {
   services: string;
   intro: string;
   info: string;
+  cz: ProjectCopy;
   featuredOnHome: boolean;
   featuredOnMobileOnly?: boolean;
   nextSlug: string;
@@ -49,6 +58,16 @@ export interface Project {
   topRight?: ProjectImage;
   fullWidth?: ProjectImage;
   bottomRow?: [ProjectImage, ProjectImage];
+}
+
+export function getProjectCopy(project: Project, lang: Lang): ProjectCopy {
+  if (lang === 'cz') return project.cz;
+  return {
+    category: project.category,
+    services: project.services,
+    intro: project.intro,
+    info: project.info,
+  };
 }
 
 export const PROJECTS: Project[] = [
@@ -62,6 +81,13 @@ export const PROJECTS: Project[] = [
     intro:
       "For this project, I've worked closely with the team to deliver a creative solution that aligned with their vison.",
     info: 'In this logo design project, we explored a range of concepts to capture the essence of the brand. The goal was to create a versatile and modern identity that would resonate with them while maintaining a consistent look across various applications such as those cool t-shirts.',
+    cz: {
+      category: 'Tvorba loga',
+      services: 'Tvorba loga',
+      intro:
+        'Na tomto projektu jsem úzce spolupracoval s celým týmem, abychom vytvořili kreativní řešení přesně podle jejich vize.',
+      info: 'Při návrhu loga jsme prozkoumali řadu konceptů, abychom vystihli podstatu celého projektu. Cílem bylo vytvořit moderní a univerzální identitu, která tým reprezentuje a skvěle funguje napříč různými aplikacemi — včetně týmových triček.',
+    },
     featuredOnHome: true,
     nextSlug: 'gypri-dilna',
     cover: { src: ikaros01, alt: 'IKAROS CanSat logo on dark blue gradient background' },
@@ -82,6 +108,13 @@ export const PROJECTS: Project[] = [
     intro:
       'This project involved developing a thoughtful and engaging branding to move the worshop to their new chapter.',
     info: 'For the Gypri Dílna branding project, I took a holistic approach to exhibition curation and art direction. By carefully selecting and arranging the artworks, we aimed to create a balanced and immersive environment.',
+    cz: {
+      category: 'Branding',
+      services: 'Branding / Tvorba loga',
+      intro:
+        'Součástí projektu byla tvorba promyšleného a výrazného brandingu, který posouvá školní dílnu do nové kapitoly.',
+      info: 'K brandingu Gypri Dílny jsem přistoupil komplexně — od loga přes tiskoviny až po vizuální jazyk digitálních rozhraní. Výsledkem je ucelená, moderní a okamžitě rozpoznatelná identita.',
+    },
     featuredOnHome: true,
     nextSlug: 'geschieden',
     cover: { src: gypri01, alt: 'GYPRI DÍLNA logo identity in white and teal on dark charcoal' },
@@ -102,6 +135,13 @@ export const PROJECTS: Project[] = [
     intro:
       'In this project, we aimed to blend visual aesthetics with clear, impactful communication',
     info: 'Geschieden was a project centered on editorial design, paired with custom typeface creation. The challenge was to design a cohesive reading experience while pushing the boundaries of typographic expression. Each design decision was made to support the content while delivering a bold, contemporary look. The result was an editorial piece that seamlessly integrated form and function, showcasing the power of type in conveying the narrative’s tone and message.',
+    cz: {
+      category: 'Editorial',
+      services: 'Editorial / Typografie',
+      intro:
+        'V tomto projektu jsme propojili silnou vizuální estetiku s jasnou a působivou komunikací.',
+      info: 'Geschieden se zaměřil na redakční design v kombinaci s tvorbou vlastního písma. Výzvou bylo vytvořit ucelený čtenářský zážitek a zároveň posunout hranice typografického výrazu. Každé rozhodnutí podporuje obsah a podtrhuje současný, odvážný vizuální charakter publikace.',
+    },
     featuredOnHome: false,
     featuredOnMobileOnly: true,
     nextSlug: 'h23',
@@ -119,6 +159,13 @@ export const PROJECTS: Project[] = [
     intro:
       "H23 emerges in the digital realm as a cutting-edge Web3 agency, characterized by its minimalist, modern, and high-tech ethos. This fictional branding project encapsulates H23's mission to revolutionize the Web3 space with innovative solutions, sleek designs, and futuristic technology.",
     info: "The H23 project was embarked upon to establish a distinctive brand presence in the burgeoning Web3 industry. With a focus on blockchain technology, cryptocurrency, and NFTs, H23 positions itself as a leader in delivering next-generation digital experiences. The brand identity mirrors the agency's forward-thinking approach, incorporating clean lines, a monochromatic color scheme, and high-tech imagery to convey sophistication and innovation",
+    cz: {
+      category: 'Branding',
+      services: 'Branding / Motion',
+      intro:
+        'H23 vstupuje do digitálního světa jako minimalistická, moderní a technologicky pokroková Web3 agentura. Tento konceptuální branding vystihuje její zaměření na čistý design a budoucnost technologií.',
+      info: 'Cílem projektu H23 bylo vytvořit výraznou vizuální identitu pro moderní Web3 prostředí. Identita odráží progresivní přístup agentury prostřednictvím čistých linií, kontrastní monochromatické palety s oranžovým akcentem a precizních digitálních detailů.',
+    },
     featuredOnHome: false,
     nextSlug: 'adamax',
     cover: { src: h23_01, alt: 'H23 laptop mockup on matte black hardware with orange screen' },
@@ -139,6 +186,13 @@ export const PROJECTS: Project[] = [
     intro:
       'A bold logo and complete brand identity system designed to give ADAMAX an unmistakable visual presence from day one.',
     info: 'For ADAMAX, I built an abstract geometric mark from triangles and 30° angles that subtly conceals every letter of A\u2011D\u2011A\u2011M\u2011A\u2011X while evoking both a mountain peak (ambition) and a forward arrow (progress). Avoiding an overly glossy look, the identity pairs Cosmic Octo Bold for the wordmark with Commissioner for editorial typography and a high-contrast deep navy and electric mint palette.',
+    cz: {
+      category: 'Branding',
+      services: 'Branding / Tvorba loga',
+      intro:
+        'Výrazné logo a kompletní vizuální identita navržená tak, aby značka ADAMAX od prvního dne bez problému vyčnívala.',
+      info: 'Pro ADAMAX jsem vytvořil abstraktní geometrickou značku postavenou na trojúhelnících a 30° úhlech, ve které jsou skryta všechna písmena A\u2011D\u2011A\u2011M\u2011A\u2011X a která zároveň připomíná horu (cíl) i šipku vpřed (pokrok). Identita se záměrně vyhýbá „plastic“ vzhledu a kombinuje písmo Cosmic Octo Bold s písmem Commissioner a kontrastní paletou tmavě modré a mátové.',
+    },
     featuredOnHome: false,
     nextSlug: 'ikaros',
     cover: { src: adamax01, alt: 'ADAMAX primary logo lockup in deep navy on electric mint background' },

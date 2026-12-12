@@ -1,25 +1,32 @@
 ---
 import PillButton from './PillButton.astro';
-import { SITE } from '../data/site';
+import { UI, localizePath, type Lang } from '../data/i18n';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = UI[lang];
 ---
 
 <footer class="footer" data-nav-surface="orange">
   <div class="footer__inner container">
     <div class="footer__left">
-      <PillButton href="/form/" label="Get in Touch" variant="dark" />
+      <PillButton href={localizePath('/form/', lang)} label={t.footer.getInTouch} variant="dark" />
     </div>
 
-    <nav class="footer__nav" aria-label="Footer navigation">
-      <PillButton href="/" label="Home" variant="white" />
-      <PillButton href="/coding/" label="Coding" variant="white" />
-      <PillButton href="/design/" label="Design" variant="white" />
-      <PillButton href="/about/" label="About" variant="white" />
+    <nav class="footer__nav" aria-label={t.footer.navAria}>
+      <PillButton href={localizePath('/', lang)} label={t.footer.home} variant="white" />
+      <PillButton href={localizePath('/coding/', lang)} label={t.footer.coding} variant="white" />
+      <PillButton href={localizePath('/design/', lang)} label={t.footer.design} variant="white" />
+      <PillButton href={localizePath('/about/', lang)} label={t.footer.about} variant="white" />
     </nav>
 
     <div class="footer__time">
       <span class="footer__dot" aria-hidden="true"></span>
       <time class="footer__clock" data-brno-clock>--:--:--</time>
-      <span class="footer__location">{SITE.location}</span>
+      <span class="footer__location">{t.location}</span>
     </div>
   </div>
 </footer>
@@ -49,6 +56,8 @@ import { SITE } from '../data/site';
     justify-self: center;
     display: inline-flex;
     align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 8px;
   }
 

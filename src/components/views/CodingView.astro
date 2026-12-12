@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { UI, type Lang } from '../../data/i18n';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const t = UI[lang];
+---
+
+<BaseLayout lang={lang} title={t.coding.pageTitle} description={t.siteDescription}>
+  <section class="coding container">
+    <h1 class="coding__heading display-h1">{t.coding.heading}</h1>
+  </section>
+</BaseLayout>
+
+<style>
+  .coding {
+    padding-top: 104px;
+    padding-bottom: 96px;
+    flex: 1 0 auto;
+  }
+
+  .coding__heading {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 809px) {
+    .coding {
+      padding-top: 88px;
+      padding-bottom: 56px;
+    }
+  }
+</style>

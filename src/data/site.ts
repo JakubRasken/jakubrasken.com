@@ -22,7 +22,7 @@ export const SITE = {
 export const STATS = [
   { value: '07', label: '+Projects' },
   { value: '06', label: '+Years' },
-  { value: '05', label: '+Clients' },
+  { value: '06', label: '+Clients' },
 ];
 
 export const NAV_ITEMS = [
@@ -34,10 +34,10 @@ export const NAV_ITEMS = [
 ];
 
 export const SOCIAL_LINKS = [
-  { name: 'Instagram', icon: 'instagram' as const, href: 'https://www.instagram.com/fisga_studio/' },
-  { name: 'Twitter', icon: 'twitter' as const, href: 'https://twitter.com/jota_fisga' },
-  { name: 'Behance', icon: 'behance' as const, href: 'https://www.behance.net/joaoalano' },
-  { name: 'Dribbble', icon: 'dribbble' as const, href: 'https://dribbble.com/fisgastudio' },
+  { name: 'Instagram', icon: 'instagram' as const, href: 'https://www.instagram.com/_jakubraska/' },
+  { name: 'GitHub', icon: 'github' as const, href: 'https://github.com/JakubRasken' },
+  { name: 'X', icon: 'x' as const, href: 'https://x.com/jakub_rassky' },
+  { name: 'WhatsApp', icon: 'whatsapp' as const, href: 'https://wa.me/420607490785' },
 ];
 
 export interface ArchiveItem {

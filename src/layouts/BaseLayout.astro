@@ -3,27 +3,32 @@ import '../styles/global.css';
 import NavBar from '../components/NavBar.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../data/site';
+import { LANG_HTML, UI, getAlternatePath, type Lang } from '../data/i18n';
 
 export interface Props {
   title?: string;
   description?: string;
   showFooter?: boolean;
   noindex?: boolean;
+  lang?: Lang;
 }
 
 const {
-  title = SITE.title,
-  description = SITE.description,
+  lang = 'en',
+  title = UI[lang].siteTitle,
+  description = UI[lang].siteDescription,
   showFooter = true,
   noindex = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, SITE.url);
+const enAlternateURL = new URL(getAlternatePath(Astro.url.pathname, 'en'), SITE.url);
+const czAlternateURL = new URL(getAlternatePath(Astro.url.pathname, 'cz'), SITE.url);
 const ogImageURL = new URL(SITE.ogImage, SITE.url);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={LANG_HTML[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -31,6 +36,15 @@ const ogImageURL = new URL(SITE.ogImage, SITE.url);
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalURL} />
+    {
+      !noindex && (
+        <>
+          <link rel="alternate" hreflang="en" href={enAlternateURL} />
+          <link rel="alternate" hreflang="cs" href={czAlternateURL} />
+          <link rel="alternate" hreflang="x-default" href={enAlternateURL} />
+        </>
+      )
+    }
 
     <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -74,11 +88,11 @@ const ogImageURL = new URL(SITE.ogImage, SITE.url);
     <meta name="theme-color" content="#121212" />
   </head>
   <body>
-    <NavBar />
+    <NavBar lang={lang} />
     <main class="page-main">
       <slot />
     </main>
-    {showFooter && <Footer />}
+    {showFooter && <Footer lang={lang} />}
   </body>
 </html>
 

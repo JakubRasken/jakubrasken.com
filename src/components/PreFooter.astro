@@ -1,13 +1,16 @@
 ---
 import PillButton from './PillButton.astro';
 import SocialIcons from './SocialIcons.astro';
+import { UI, type Lang } from '../data/i18n';
 
 export interface Props {
   variant?: 'home' | 'project';
   nextProjectHref?: string;
+  lang?: Lang;
 }
 
-const { variant = 'home', nextProjectHref } = Astro.props;
+const { variant = 'home', nextProjectHref, lang = 'en' } = Astro.props;
+const t = UI[lang];
 ---
 
 <section class:list={['prefooter container', `prefooter--${variant}`]}>
@@ -23,7 +26,7 @@ const { variant = 'home', nextProjectHref } = Astro.props;
     {
       variant === 'project' && (
         <div class="prefooter__left">
-          <PillButton href="#top" label="Back to Top" variant="white" />
+          <PillButton href="#top" label={t.prefooter.backToTop} variant="white" />
         </div>
       )
     }
@@ -36,7 +39,7 @@ const { variant = 'home', nextProjectHref } = Astro.props;
     {
       variant === 'project' && nextProjectHref && (
         <div class="prefooter__right">
-          <PillButton href={nextProjectHref} label="Next Project" variant="orange" />
+          <PillButton href={nextProjectHref} label={t.prefooter.nextProject} variant="orange" />
         </div>
       )
     }
@@ -45,7 +48,7 @@ const { variant = 'home', nextProjectHref } = Astro.props;
   {
     variant === 'home' && (
       <div class="prefooter__mobile-social">
-        <SocialIcons tone="light" size={28} gap="48px" />
+        <SocialIcons tone="light" size={26} gap="40px" />
       </div>
     )
   }
