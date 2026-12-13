@@ -8,8 +8,8 @@
   --color-border: #333333;
 
   --font-display: 'Big Shoulders', sans-serif;
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'Space Grotesk', sans-serif;
+  --font-heading: 'Fraunces', Georgia, serif;
+  --font-body: 'Fraunces', Georgia, serif;
   --font-ui: 'JetBrains Mono', monospace;
 
   --radius: 6px;
@@ -101,24 +101,28 @@ textarea {
 
 .card-heading {
   font-family: var(--font-heading);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 31.67px;
-  line-height: 1.2;
-  letter-spacing: 0;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
 }
 
 .lead-text {
   font-family: var(--font-body);
   font-weight: 400;
   font-size: 25px;
-  line-height: 1.2;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
 }
 
 .body-text {
   font-family: var(--font-body);
   font-weight: 400;
   font-size: 17px;
-  line-height: 1.2;
+  line-height: 1.48;
+  font-optical-sizing: auto;
 }
 
 @media (max-width: 1199px) {
