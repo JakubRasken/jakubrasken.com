@@ -369,10 +369,10 @@ const c = CODING_COPY[lang];
         <h2 class="cta-word">{c.ctaLine1}</h2>
         <p class="mono-blurb cta-blurb">{c.ctaBlurb}</p>
       </div>
+      <div class="cta-row cta-row--center">
+        <PillButton href={localizePath('/form/', lang)} label={c.ctaButton} variant="orange" />
+      </div>
       <div class="cta-row cta-row--bottom">
-        <div class="cta-btn-wrap">
-          <PillButton href={localizePath('/form/', lang)} label={c.ctaButton} variant="orange" />
-        </div>
         <span class="cta-word cta-word--accent">{c.ctaLine2}</span>
       </div>
     </section>
@@ -826,11 +826,11 @@ const c = CODING_COPY[lang];
      CHAPTER 04 — SPLIT CLOSING CTA
      ============================================================ */
   .band-cta {
-    padding-top: 32px;
+    padding-top: 40px;
     border-top: 1px solid #262626;
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 28px;
   }
 
   .cta-row {
@@ -841,9 +841,14 @@ const c = CODING_COPY[lang];
     gap: 20px 32px;
   }
 
+  .cta-row--center {
+    justify-content: center;
+    padding-block: 6px;
+  }
+
   .cta-row--bottom {
     justify-content: flex-end;
-    gap: 28px 40px;
+    text-align: right;
   }
 
   .cta-word {
@@ -960,11 +965,13 @@ const c = CODING_COPY[lang];
       grid-template-columns: 1fr;
     }
 
+    .band-cta {
+      gap: 24px;
+    }
+
     .cta-row--bottom {
-      justify-content: flex-start;
-      flex-direction: column-reverse;
-      align-items: flex-start;
-      gap: 20px;
+      justify-content: flex-end;
+      text-align: right;
     }
   }
 
