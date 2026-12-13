@@ -229,9 +229,9 @@ const copy = getProjectCopy(project, lang);
     aspect-ratio: 16 / 9;
   }
 
-  @media (max-width: 1199px) {
+  @media (max-width: 940px) {
     .case-header {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr auto;
       gap: 24px;
     }
 
@@ -242,7 +242,7 @@ const copy = getProjectCopy(project, lang);
     }
   }
 
-  @media (max-width: 809px) {
+  @media (max-width: 640px) {
     .case-study {
       padding-top: 88px;
     }
@@ -257,6 +257,15 @@ const copy = getProjectCopy(project, lang);
       padding-top: 0;
     }
 
+    .case-info {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding-top: 40px;
+      padding-bottom: 32px;
+    }
+  }
+
+  @media (max-width: 580px) {
     .case-row-two {
       grid-template-columns: 1fr;
       gap: 14px;
@@ -272,13 +281,6 @@ const copy = getProjectCopy(project, lang);
 
     .case-row-two--bottom {
       margin-top: 14px;
-    }
-
-    .case-info {
-      grid-template-columns: 1fr;
-      gap: 16px;
-      padding-top: 40px;
-      padding-bottom: 32px;
     }
 
     .case-full {

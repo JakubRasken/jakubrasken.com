@@ -83,11 +83,11 @@ const { vignette = false } = Astro.props;
       canvas.height = Math.max(1, Math.round(height * dpr));
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const isMobile = window.innerWidth <= 809;
-      spacing = isMobile ? 20 : 39;
-      baseSize = isMobile ? 1.2 : 1.5;
-      maxSize = isMobile ? 12 : 35;
-      decay = isMobile ? DECAY_MOBILE : DECAY_DESKTOP;
+      const t = Math.max(0, Math.min(1, (width - 360) / 840));
+      spacing = Math.round(20 + (39 - 20) * t);
+      baseSize = 1.2 + (1.5 - 1.2) * t;
+      maxSize = 12 + (35 - 12) * t;
+      decay = DECAY_MOBILE + (DECAY_DESKTOP - DECAY_MOBILE) * t;
 
       cols = Math.max(1, Math.floor((width - maxSize) / spacing) + 1);
       rows = Math.max(1, Math.floor((height - maxSize) / spacing) + 1);

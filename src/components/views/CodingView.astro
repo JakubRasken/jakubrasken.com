@@ -462,9 +462,10 @@ const c = CODING_COPY[lang];
      CHAPTER 01 — AI-FIRST [INLINE 3D TILE] / DEV TOOLING
      ============================================================ */
   .band-tooling {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: 56px;
+    gap: clamp(32px, 4.2vw, 56px);
   }
 
   .tooling-head {
@@ -475,24 +476,24 @@ const c = CODING_COPY[lang];
 
   .tooling-head__row1 {
     display: grid;
-    grid-template-columns: auto minmax(200px, 280px) minmax(0, 1fr);
+    grid-template-columns: auto minmax(140px, 21cqw) minmax(0, 1fr);
     align-items: center;
-    gap: 24px 32px;
+    gap: clamp(14px, 2.2cqw, 32px);
   }
 
   .tooling-head__row2 {
     display: flex;
     justify-content: flex-end;
-    padding-right: clamp(0px, 6vw, 96px);
+    padding-right: clamp(0px, 5cqw, 96px);
   }
 
   .tooling-head__word {
     display: inline-flex;
     align-items: flex-start;
-    gap: 10px;
+    gap: clamp(6px, 0.8cqw, 10px);
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(64px, 9.2vw, 138px);
+    font-size: clamp(44px, 9.6cqw, 138px);
     line-height: 0.92;
     letter-spacing: -0.04em;
     text-transform: uppercase;
@@ -629,10 +630,11 @@ const c = CODING_COPY[lang];
      CHAPTER 02 — SYSTEMS & HARDWARE (WORKSTATION-STYLE POSTER BAND)
      ============================================================ */
   .band-systems {
+    container-type: inline-size;
     background-color: #171717;
     border: 1px solid #262626;
     border-radius: var(--radius);
-    padding: 52px clamp(20px, 3.6vw, 52px);
+    padding: clamp(28px, 3.8vw, 52px) clamp(16px, 3.6vw, 52px);
   }
 
   .systems-stage {
@@ -683,11 +685,12 @@ const c = CODING_COPY[lang];
   .systems-banner__title {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(62px, 10.6vw, 158px);
+    font-size: clamp(32px, 10.6cqw, 158px);
     line-height: 0.9;
     letter-spacing: -0.04em;
     text-transform: uppercase;
     text-align: center;
+    white-space: nowrap;
     color: var(--color-accent);
   }
 
@@ -762,9 +765,10 @@ const c = CODING_COPY[lang];
      CHAPTER 03 — CREATIVE APPS (SCATTERED TRIO)
      ============================================================ */
   .band-apps {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: 44px;
+    gap: clamp(28px, 3.2vw, 44px);
   }
 
   .apps-head {
@@ -772,19 +776,19 @@ const c = CODING_COPY[lang];
     justify-content: space-between;
     align-items: flex-end;
     flex-wrap: wrap;
-    gap: 18px 32px;
+    gap: 14px 32px;
   }
 
   .apps-head__title-wrap {
     display: inline-flex;
     align-items: flex-start;
-    gap: 10px;
+    gap: clamp(6px, 0.8cqw, 10px);
   }
 
   .apps-head__title {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(56px, 7.6vw, 112px);
+    font-size: clamp(42px, 7.8cqw, 112px);
     line-height: 0.94;
     letter-spacing: -0.04em;
     text-transform: uppercase;
@@ -798,7 +802,7 @@ const c = CODING_COPY[lang];
   .apps-scatter {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 28px;
+    gap: clamp(16px, 2.2cqw, 28px);
     align-items: start;
   }
 
@@ -814,23 +818,24 @@ const c = CODING_COPY[lang];
 
   .app-card--logojam {
     grid-column: 5 / 9;
-    margin-top: 56px;
+    margin-top: clamp(24px, 4.4cqw, 56px);
   }
 
   .app-card--blockit {
     grid-column: 9 / 13;
-    margin-top: 16px;
+    margin-top: clamp(8px, 1.4cqw, 16px);
   }
 
   /* ============================================================
      CHAPTER 04 — SPLIT CLOSING CTA
      ============================================================ */
   .band-cta {
+    container-type: inline-size;
     padding-top: 40px;
     border-top: 1px solid #262626;
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: clamp(20px, 2.4vw, 28px);
   }
 
   .cta-row {
@@ -838,7 +843,7 @@ const c = CODING_COPY[lang];
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 20px 32px;
+    gap: 16px 32px;
   }
 
   .cta-row--center {
@@ -854,7 +859,7 @@ const c = CODING_COPY[lang];
   .cta-word {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(54px, 8.2vw, 124px);
+    font-size: clamp(42px, 8.6cqw, 124px);
     line-height: 0.92;
     letter-spacing: -0.04em;
     text-transform: uppercase;
@@ -870,108 +875,213 @@ const c = CODING_COPY[lang];
   }
 
   /* ============================================================
-     RESPONSIVE BREAKPOINTS
+     RESPONSIVE BREAKPOINTS — PRESERVE EDITORIAL POSTER ENERGY
      ============================================================ */
-  @media (max-width: 1199px) {
-    .tooling-head__row1 {
+
+  /* Compact desktop & portrait desktop (<= 1120px): keep staggered multi-col clusters */
+  @media (max-width: 1120px) {
+    .tooling-scatter {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 32px);
+    }
+
+    .scatter-card--cmdkite,
+    .scatter-card--mcp {
+      grid-column: auto;
       grid-template-columns: 1fr;
       gap: 18px;
     }
 
-    .tile-inline {
-      max-width: 340px;
-    }
-
-    .tooling-head__blurb {
-      justify-self: start;
-      max-width: 480px;
-    }
-
-    .tooling-head__row2 {
-      justify-content: flex-start;
-      padding-right: 0;
-    }
-
-    .tooling-scatter {
-      grid-template-columns: 1fr;
-      gap: 44px;
-    }
-
-    .scatter-card--cmdkite,
     .scatter-card--mcp {
-      grid-column: auto;
-      margin-top: 0;
+      margin-top: clamp(36px, 5.5vw, 64px);
     }
+  }
 
+  /* Portrait desktop & tablet (<= 1040px): keep 2-col sandwich around giant orange SYSTEMS banner */
+  @media (max-width: 1040px) {
     .systems-stage {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-template-rows: auto;
-      gap: 28px 20px;
+      gap: clamp(18px, 2.6vw, 28px) clamp(16px, 2.4vw, 24px);
+    }
+
+    .systems-note--tl {
+      grid-column: 1;
+      grid-row: 1;
+      padding-top: 0;
+    }
+
+    .systems-note--tr {
+      grid-column: 2;
+      grid-row: 1;
+      padding-top: 0;
+    }
+
+    .sys-tile--ikaros {
+      grid-column: 1;
+      grid-row: 2;
+      margin-top: 0;
+    }
+
+    .sys-tile--gypri {
+      grid-column: 2;
+      grid-row: 2;
+      margin-top: clamp(22px, 4vw, 40px);
     }
 
     .systems-banner {
       grid-column: 1 / -1;
-      grid-row: 1;
-      margin-block: 0 8px;
-      justify-content: flex-start;
+      grid-row: 3;
+      justify-content: center;
+      margin-block: clamp(4px, 1vw, 12px);
     }
 
-    .systems-note--tl,
-    .systems-note--tr {
-      grid-column: auto;
-      grid-row: auto;
-      padding-top: 0;
-    }
-
-    .sys-tile--ikaros,
-    .sys-tile--gypri,
-    .sys-tile--airdrop,
-    .sys-tile--pdf {
-      grid-column: auto;
-      grid-row: auto;
+    .sys-tile--airdrop {
+      grid-column: 1;
+      grid-row: 4;
       margin-top: 0;
+    }
+
+    .sys-tile--pdf {
+      grid-column: 2;
+      grid-row: 4;
+      margin-top: clamp(22px, 4vw, 40px);
+    }
+  }
+
+  /* Narrow tablet (<= 740px): staggered 2-col Creative Apps + compact inline tooling header */
+  @media (max-width: 740px) {
+    .tooling-head__row1 {
+      grid-template-columns: auto minmax(110px, 1fr);
+      gap: 14px 16px;
+    }
+
+    .tooling-head__blurb {
+      grid-column: 1 / -1;
+      justify-self: start;
+      max-width: 440px;
     }
 
     .apps-scatter {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 18px;
     }
 
-    .app-card--scarecrow,
-    .app-card--logojam,
-    .app-card--blockit {
-      grid-column: auto;
+    .app-card--scarecrow {
+      grid-column: 1;
       margin-top: 0;
+    }
+
+    .app-card--logojam {
+      grid-column: 2;
+      margin-top: 36px;
+    }
+
+    .app-card--blockit {
+      grid-column: 1 / -1;
+      width: 68%;
+      margin-inline: auto;
+      margin-top: 8px;
     }
   }
 
-  @media (max-width: 809px) {
+  /* Mobile portrait (<= 580px): preserve stepped asymmetric rhythm & centerpiece banner sandwich */
+  @media (max-width: 580px) {
     .coding {
-      padding-top: 88px;
-      padding-bottom: 64px;
-      gap: 72px;
+      padding-top: 84px;
+      padding-bottom: 60px;
+      gap: 68px;
     }
 
-    .scatter-card--cmdkite,
+    .tooling-scatter {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .scatter-card--cmdkite {
+      width: 92%;
+    }
+
     .scatter-card--mcp {
+      width: 92%;
+      margin-left: auto;
+      margin-top: 0;
+    }
+
+    .systems-stage {
       grid-template-columns: 1fr;
-    }
-
-    .band-systems {
-      padding: 32px 18px;
-    }
-
-    .systems-stage,
-    .apps-scatter {
-      grid-template-columns: 1fr;
-    }
-
-    .band-cta {
       gap: 24px;
     }
 
-    .cta-row--bottom {
-      justify-content: flex-end;
+    .systems-note--tl {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .sys-tile--ikaros {
+      grid-column: 1;
+      grid-row: 2;
+      width: 92%;
+    }
+
+    .sys-tile--gypri {
+      grid-column: 1;
+      grid-row: 3;
+      width: 92%;
+      margin-left: auto;
+      margin-top: 0;
+    }
+
+    .systems-banner {
+      grid-column: 1;
+      grid-row: 4;
+      margin-block: 10px;
+    }
+
+    .systems-note--tr {
+      grid-column: 1;
+      grid-row: 5;
       text-align: right;
+      max-width: 85%;
+      margin-left: auto;
+    }
+
+    .sys-tile--airdrop {
+      grid-column: 1;
+      grid-row: 6;
+      width: 92%;
+    }
+
+    .sys-tile--pdf {
+      grid-column: 1;
+      grid-row: 7;
+      width: 92%;
+      margin-left: auto;
+      margin-top: 0;
+    }
+
+    .apps-scatter {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .app-card--scarecrow {
+      grid-column: 1;
+      width: 92%;
+    }
+
+    .app-card--logojam {
+      grid-column: 1;
+      width: 92%;
+      margin-left: auto;
+      margin-top: 0;
+    }
+
+    .app-card--blockit {
+      grid-column: 1;
+      width: 92%;
+      margin-inline: 0;
+      margin-top: 0;
     }
   }
 

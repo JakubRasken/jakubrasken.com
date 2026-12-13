@@ -86,7 +86,7 @@ const t = UI[lang];
   .work-card__title {
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: 36px;
+    font-size: clamp(26px, 2.5vw, 36px);
     line-height: 1.05;
     letter-spacing: -0.02em;
     color: var(--color-text);
@@ -133,13 +133,14 @@ const t = UI[lang];
     text-transform: uppercase;
   }
 
-  @media (max-width: 1199px) {
+  @media (max-width: 940px) {
     .works__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 40px;
     }
   }
 
-  @media (max-width: 809px) {
+  @media (max-width: 560px) {
     .works {
       padding-top: 88px;
       padding-bottom: 56px;
@@ -152,10 +153,6 @@ const t = UI[lang];
     .works__grid {
       grid-template-columns: 1fr;
       row-gap: 36px;
-    }
-
-    .work-card__title {
-      font-size: 30px;
     }
   }
 </style>

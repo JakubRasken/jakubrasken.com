@@ -160,8 +160,8 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
   .hero {
     position: relative;
     width: 100%;
-    height: 100vh;
-    min-height: 540px;
+    height: min(100svh, max(420px, 68vw));
+    min-height: 360px;
     display: flex;
     flex-direction: column;
     background-color: var(--color-bg);
@@ -211,19 +211,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     color: var(--color-accent);
   }
 
-  @media (max-width: 1199px) {
-    .hero {
-      height: 70vh;
-      min-height: 420px;
-    }
-  }
-
-  @media (max-width: 809px) {
-    .hero {
-      height: 50vh;
-      min-height: 320px;
-    }
-
+  @media (max-width: 680px) {
     .hero__inner {
       padding-top: 68px;
     }
@@ -340,36 +328,36 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     }
   }
 
-  @media (max-width: 1199px) {
+  @media (max-width: 1080px) {
     .recent__header {
-      padding-bottom: 52px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      padding-bottom: 44px;
+      gap: 24px;
+    }
+
+    .recent__heading-col,
+    .recent__stats {
+      grid-column: auto;
     }
   }
 
-  @media (max-width: 809px) {
+  @media (max-width: 680px) {
     .recent {
-      padding: 40px var(--gutter) 32px;
+      padding: 36px var(--gutter) 32px;
     }
 
     .recent__header {
       grid-template-columns: 1fr;
-      padding-bottom: 32px;
-      gap: 28px;
-    }
-
-    .recent__heading-col {
-      grid-column: auto;
+      padding-bottom: 28px;
+      gap: 24px;
     }
 
     .recent__stats {
-      grid-column: auto;
       order: -1;
     }
+  }
 
-    .recent__stat-value {
-      color: var(--color-text);
-    }
-
+  @media (max-width: 600px) {
     .recent__grid {
       grid-template-columns: 1fr;
       gap: 28px;
@@ -426,7 +414,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     width: 100%;
   }
 
-  @media (max-width: 809px) {
+  @media (max-width: 680px) {
     .archive {
       padding-top: 32px;
     }
