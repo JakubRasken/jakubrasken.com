@@ -8,10 +8,10 @@ import portrait from '../assets/images/about/portrait.jpg';
 import type { ImageMetadata } from 'astro';
 
 export const SITE = {
-  title: 'Jakub "Rasken" Raška (JakubRasken) — Design & Coding',
+  title: 'Jakub "Rasken" Raška — Logo Design & Engineering',
   heroHeading: 'JAKUB "RASKEN" RAŠKA',
   description:
-    'Portfolio of Jakub "Rasken" Raška (JakubRasken) — logo designer, brand builder, and AI-first software developer based in Brno, Czechia.',
+    'Building bold logos, brand identities, and AI-first software — from first sketch to production. Independent designer & developer based in Brno.',
   url: 'https://jakubrasken.com',
   ogImage: '/og-image.png',
   email: 'jakub.rasken@gmail.com',

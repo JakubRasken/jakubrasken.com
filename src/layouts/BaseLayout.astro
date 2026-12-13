@@ -35,8 +35,8 @@ const structuredData = {
       '@type': 'WebSite',
       '@id': `${SITE.url}/#website`,
       url: `${SITE.url}/`,
-      name: 'JakubRasken',
-      alternateName: ['jakubrasken', 'Jakub "Rasken" Raška', 'jakubrasken.com'],
+      name: 'Jakub "Rasken" Raška',
+      alternateName: ['JakubRasken', 'jakubrasken', 'jakubrasken.com'],
       inLanguage: ['en', 'cs'],
       publisher: { '@id': `${SITE.url}/#person` },
     },
@@ -84,8 +84,13 @@ const structuredData = {
     }
 
     <!-- Favicons -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Preload critical display & body fonts for instant FCP -->
     <link
@@ -119,7 +124,7 @@ const structuredData = {
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="JakubRasken" />
+    <meta property="og:site_name" content='Jakub "Rasken" Raška' />
     <meta property="og:locale" content={lang === 'cz' ? 'cs_CZ' : 'en_US'} />
     <meta property="og:locale:alternate" content={lang === 'cz' ? 'en_US' : 'cs_CZ'} />
     <meta property="og:url" content={canonicalURL} />
