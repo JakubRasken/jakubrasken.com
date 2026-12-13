@@ -132,11 +132,13 @@ const resolvedArrow = arrow ?? (external ? '↗' : '→');
   .ui-btn--link-dark {
     position: relative;
     gap: 6px;
-    padding: 6px 2px;
-    font-family: var(--font-ui);
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1.1;
+    padding: 5px 2px 6px;
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
     transition: color 0.22s ease;
   }
 
@@ -147,7 +149,7 @@ const resolvedArrow = arrow ?? (external ? '↗' : '→');
     left: 0;
     right: 0;
     bottom: 1px;
-    height: 1.5px;
+    height: 2px;
     transform: scaleX(0.38);
     transform-origin: left;
     transition:
@@ -196,6 +198,10 @@ const resolvedArrow = arrow ?? (external ? '↗' : '→');
   /* Arrow micro-motion */
   .ui-btn__arrow {
     display: inline-block;
+    font-family: var(--font-ui);
+    font-size: 0.68em;
+    font-weight: 500;
+    line-height: 1;
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
