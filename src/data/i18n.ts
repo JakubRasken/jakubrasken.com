@@ -170,9 +170,9 @@ export interface UIStrings {
 
 export const UI: Record<Lang, UIStrings> = {
   en: {
-    siteTitle: 'Jakub "Rasken" Raška - Logo Designer',
+    siteTitle: 'Jakub "Rasken" Raška (JakubRasken) — Design & Coding',
     siteDescription:
-      'But I’ll know. - I build logos and that isn’t a fucking group project — it’s about connecting the dots looking backwards and having the guts to trust them. Drama belongs to the project; quality belongs to the work. Less is more.',
+      'Portfolio of Jakub "Rasken" Raška (JakubRasken) — logo designer, brand builder, and AI-first software developer based in Brno, Czechia.',
     location: 'Brno, Czechia',
     nav: {
       logoAria: 'Jakub "Rasken" Raška — Home',
@@ -214,11 +214,11 @@ export const UI: Record<Lang, UIStrings> = {
       { value: '06', label: '+Clients' },
     ],
     coding: {
-      pageTitle: 'Coding - Jakub "Rasken" Raška - Logo Designer',
+      pageTitle: 'Coding — Jakub "Rasken" Raška (JakubRasken)',
       heading: 'CODING',
     },
     design: {
-      pageTitle: 'Design - Jakub "Rasken" Raška - Logo Designer',
+      pageTitle: 'Design — Jakub "Rasken" Raška (JakubRasken)',
       heading: 'DESIGN',
       seeProject: 'See Project',
       seeProjectAria: (title) => `See ${title} project`,
@@ -229,7 +229,7 @@ export const UI: Record<Lang, UIStrings> = {
       projectInfo: 'PROJECT INFO',
     },
     about: {
-      pageTitle: 'About - Jakub "Rasken" Raška',
+      pageTitle: 'About — Jakub "Rasken" Raška (JakubRasken)',
       statusLocation: 'BRNO / KOPŘIVNICE, CZECHIA',
       periodLabel: '2007 — PRESENT',
       availability: 'REMOTE & HYBRID',
@@ -414,7 +414,7 @@ export const UI: Record<Lang, UIStrings> = {
       ],
     },
     form: {
-      pageTitle: 'Work With Me - Jakub "Rasken" Raška - Logo Designer',
+      pageTitle: 'Work With Me — Jakub "Rasken" Raška (JakubRasken)',
       heading: 'WORK WITH ME',
       nameLabel: 'Name',
       namePlaceholder: 'Jakub Rasken',
@@ -431,9 +431,9 @@ export const UI: Record<Lang, UIStrings> = {
     },
   },
   cz: {
-    siteTitle: 'Jakub "Rasken" Raška - Logo Designer',
+    siteTitle: 'Jakub "Rasken" Raška (JakubRasken) — Design & Kódování',
     siteDescription:
-      'Tvořím loga a vizuální identity, které dávají smysl a vyčnívají. Drama patří k projektu, kvalita patří k výsledku. Méně je více.',
+      'Portfolio Jakuba "Raskena" Rašky (JakubRasken) — logo design, vizuální identity a AI-first vývoj softwaru. Brno, Česko.',
     location: 'Brno, Česko',
     nav: {
       logoAria: 'Jakub "Rasken" Raška — Domů',
@@ -475,11 +475,11 @@ export const UI: Record<Lang, UIStrings> = {
       { value: '06', label: '+Klientů' },
     ],
     coding: {
-      pageTitle: 'Kódování - Jakub "Rasken" Raška - Logo Designer',
+      pageTitle: 'Kódování — Jakub "Rasken" Raška (JakubRasken)',
       heading: 'KÓDOVÁNÍ',
     },
     design: {
-      pageTitle: 'Design - Jakub "Rasken" Raška - Logo Designer',
+      pageTitle: 'Design — Jakub "Rasken" Raška (JakubRasken)',
       heading: 'DESIGN',
       seeProject: 'Zobrazit projekt',
       seeProjectAria: (title) => `Zobrazit projekt ${title}`,
@@ -490,7 +490,7 @@ export const UI: Record<Lang, UIStrings> = {
       projectInfo: 'O PROJEKTU',
     },
     about: {
-      pageTitle: 'O mně - Jakub "Rasken" Raška',
+      pageTitle: 'O mně — Jakub "Rasken" Raška (JakubRasken)',
       statusLocation: 'BRNO / KOPŘIVNICE',
       periodLabel: '2007 — SOUČASNOST',
       availability: 'REMOTE & HYBRID',
@@ -675,7 +675,7 @@ export const UI: Record<Lang, UIStrings> = {
       ],
     },
     form: {
-      pageTitle: 'Spolupráce - Jakub "Rasken" Raška - Logo Designer',
+      pageTitle: 'Spolupráce — Jakub "Rasken" Raška (JakubRasken)',
       heading: 'SPOLUPRÁCE',
       nameLabel: 'Jméno',
       namePlaceholder: 'Jakub Rasken',

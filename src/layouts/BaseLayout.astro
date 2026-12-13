@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import NavBar from '../components/NavBar.astro';
 import Footer from '../components/Footer.astro';
-import { SITE } from '../data/site';
+import { SITE, SOCIAL_LINKS } from '../data/site';
 import { LANG_HTML, UI, getAlternatePath, type Lang } from '../data/i18n';
 
 export interface Props {
@@ -25,6 +25,41 @@ const canonicalURL = new URL(Astro.url.pathname, SITE.url);
 const enAlternateURL = new URL(getAlternatePath(Astro.url.pathname, 'en'), SITE.url);
 const czAlternateURL = new URL(getAlternatePath(Astro.url.pathname, 'cz'), SITE.url);
 const ogImageURL = new URL(SITE.ogImage, SITE.url);
+
+const sameAsLinks = SOCIAL_LINKS.map((s) => s.href).filter((href) => href.startsWith('https://'));
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      url: `${SITE.url}/`,
+      name: 'JakubRasken',
+      alternateName: ['jakubrasken', 'Jakub "Rasken" Raška', 'jakubrasken.com'],
+      inLanguage: ['en', 'cs'],
+      publisher: { '@id': `${SITE.url}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${SITE.url}/#person`,
+      name: 'Jakub "Rasken" Raška',
+      givenName: 'Jakub',
+      familyName: 'Raška',
+      alternateName: ['JakubRasken', 'jakubrasken', 'Jakub Raška', 'Rasken'],
+      url: `${SITE.url}/`,
+      image: ogImageURL.toString(),
+      email: `mailto:${SITE.email}`,
+      jobTitle: lang === 'cz' ? 'Logo Designer & Vývojář' : 'Logo Designer & Software Developer',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Brno',
+        addressCountry: 'CZ',
+      },
+      sameAs: sameAsLinks,
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -34,8 +69,10 @@ const ogImageURL = new URL(SITE.ogImage, SITE.url);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content='Jakub "Rasken" Raška (JakubRasken)' />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     {
       !noindex && (
         <>
@@ -82,6 +119,9 @@ const ogImageURL = new URL(SITE.ogImage, SITE.url);
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JakubRasken" />
+    <meta property="og:locale" content={lang === 'cz' ? 'cs_CZ' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'cz' ? 'en_US' : 'cs_CZ'} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -93,6 +133,9 @@ const ogImageURL = new URL(SITE.ogImage, SITE.url);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
     <meta name="theme-color" content="#121212" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
     <NavBar lang={lang} />

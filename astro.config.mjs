@@ -8,6 +8,13 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/404') && !page.includes('/selected-works'),
+      i18n: {
+        defaultLocale: 'en',
+        locales: {
+          en: 'en',
+          cz: 'cs',
+        },
+      },
     }),
   ],
   image: {
