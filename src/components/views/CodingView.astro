@@ -4,8 +4,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PillButton from '../PillButton.astro';
 import { UI, localizePath, type Lang } from '../../data/i18n';
 import { CODING_COPY } from '../../data/coding';
-import ikarosField from '../../assets/images/projects/ikaros/03-cansat-field.jpg';
-import gypriDashboard from '../../assets/images/projects/gypri-dilna/03-wide.png';
+
+import imgIsland from '../../assets/images/coding/01-island.jpg';
+import imgCmdkite from '../../assets/images/coding/02-cmdkite.jpg';
+import imgMcp from '../../assets/images/coding/03-mcp.jpg';
+import imgAirdrop from '../../assets/images/coding/04-airdrop.jpg';
+import imgPdf from '../../assets/images/coding/05-pdf.jpg';
+import imgScarecrow from '../../assets/images/coding/06-scarecrow.jpg';
+import imgLogojam from '../../assets/images/coding/07-logojam.jpg';
+import imgBlockit from '../../assets/images/coding/08-blockit.jpg';
+import imgIkarosWeb from '../../assets/images/coding/real-ikaros-web.png';
+import imgGypriWeb from '../../assets/images/coding/real-gypri-web.png';
 
 export interface Props {
   lang?: Lang;
@@ -19,11 +28,9 @@ const c = CODING_COPY[lang];
 <BaseLayout lang={lang} title={t.coding.pageTitle} description={t.siteDescription}>
   <div class="coding container">
     <!-- ============================================================
-         CHAPTER 01 — AI-FIRST [INLINE TILE] / DEV TOOLING
-         Scattered editorial header + asymmetric staggered cluster
+         CHAPTER 01 — AI-FIRST [INLINE 3D TILE] / DEV TOOLING
          ============================================================ -->
     <section class="band-tooling">
-      <!-- Split Headline Row 1: AI-FIRST + inline Dynamic Island tile + mono blurb -->
       <div class="tooling-head">
         <div class="tooling-head__row1">
           <h1 class="tooling-head__word tooling-head__word--first">
@@ -31,124 +38,93 @@ const c = CODING_COPY[lang];
             <span>{c.heroLine1}</span>
           </h1>
 
-          <!-- Inline visual tile: cmdc-island macOS Dynamic Island HUD -->
+          <!-- Inline 3D hardware pill tile: cmdc-island -->
           <a
             href={c.islandHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="tile-island"
+            class="tile-inline media-frame media-zoom"
             aria-label={`${c.islandTitle} — ${c.islandDesc}`}
           >
-            <div class="tile-island__bar">
-              <span class="tile-island__time">22:41</span>
-              <div class="tile-island__pill">
-                <span class="tile-island__pulse"></span>
-                <span class="tile-island__status">cmdc · streaming</span>
-                <span class="tile-island__rate">42 t/s</span>
-              </div>
-              <span class="tile-island__bat">98%</span>
-            </div>
-            <div class="tile-island__foot">
-              <span class="tile-island__name">{c.islandTitle}</span>
-              <span class="tile-island__arrow">↗</span>
-            </div>
+            <Picture
+              src={imgIsland}
+              alt="Minimalist obsidian aluminum Dynamic Island capsule with glowing orange slit representing cmdc-island"
+              formats={['avif', 'webp']}
+              widths={[320, 560, 800]}
+              sizes="(max-width: 1199px) 100vw, 300px"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+            <span class="tile-inline__badge">
+              <span>{c.islandTitle}</span>
+              <span aria-hidden="true">↗</span>
+            </span>
           </a>
 
           <p class="mono-blurb tooling-head__blurb">{c.heroBlurb}</p>
         </div>
 
-        <!-- Split Headline Row 2: indented DEV TOOLING -->
         <div class="tooling-head__row2">
           <span class="tooling-head__word tooling-head__word--second">{c.heroLine2}</span>
         </div>
       </div>
 
-      <!-- Asymmetric Scattered Cluster below headline -->
+      <!-- Asymmetric Scattered Cluster -->
       <div class="tooling-scatter">
-        <!-- Left offset card: cmdkite visual + description -->
+        <!-- Left offset: cmdkite -->
         <article class="scatter-card scatter-card--cmdkite">
           <a
             href={c.cmdkiteHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="ui-frame ui-frame--cmdkite"
+            class="art-frame media-frame media-zoom"
             aria-label={c.cmdkiteTitle}
           >
-            <div class="mock-chrome">
-              <span class="mock-dot mock-dot--accent"></span>
-              <span class="mock-dot"></span>
-              <span class="mock-dot"></span>
-              <span class="mock-title">cmdkite // sse-daemon</span>
-            </div>
-            <div class="mock-cmdkite-body">
-              <div class="mock-sidebar">
-                <span class="mock-bar mock-bar--accent"></span>
-                <span class="mock-bar"></span>
-                <span class="mock-bar"></span>
-                <span class="mock-bar mock-bar--short"></span>
-              </div>
-              <div class="mock-stream">
-                <span class="mock-line mock-line--muted">$ cmdc session --attach</span>
-                <span class="mock-line"><span class="t-orange">▸</span> tool: edit_file</span>
-                <span class="mock-line t-white">+ src/daemon/sse.ts</span>
-                <span class="mock-line mock-line--ok">✓ 0 errors · 142ms</span>
-              </div>
-            </div>
+            <Picture
+              src={imgCmdkite}
+              alt="Isometric obsidian and smoked-glass architecture with glowing orange channels representing cmdkite"
+              formats={['avif', 'webp']}
+              widths={[400, 720, 1024]}
+              sizes="(max-width: 809px) 100vw, 340px"
+              loading="eager"
+              decoding="async"
+            />
           </a>
 
           <div class="scatter-meta">
             <span class="scatter-tag">{c.cmdkiteMeta}</span>
             <h2 class="scatter-title">{c.cmdkiteTitle}</h2>
             <p class="scatter-desc">{c.cmdkiteDesc}</p>
-            <div class="scatter-action">
-              <PillButton href={c.cmdkiteHref} label={c.githubLabel} variant="link" external />
-            </div>
+            <PillButton href={c.cmdkiteHref} label={c.githubLabel} variant="link" external />
           </div>
         </article>
 
-        <!-- Center-right larger scattered card: MCP Servers schematic + description -->
+        <!-- Center-right staggered: MCP Servers -->
         <article class="scatter-card scatter-card--mcp">
           <a
             href={c.mcpHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="ui-frame ui-frame--mcp"
+            class="art-frame media-frame media-zoom"
             aria-label={c.mcpTitle}
           >
-            <div class="mcp-hub">
-              <div class="mcp-node mcp-node--core">
-                <span class="mcp-sq"></span>
-                <span>AI AGENT</span>
-              </div>
-              <div class="mcp-lines" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-              <div class="mcp-targets">
-                <div class="mcp-node">
-                  <span class="mcp-node__name">qblade-mcp</span>
-                  <span class="mcp-node__op">simulate()</span>
-                </div>
-                <div class="mcp-node">
-                  <span class="mcp-node__name">is-muni-mcp</span>
-                  <span class="mcp-node__op">parse_ical()</span>
-                </div>
-                <div class="mcp-node">
-                  <span class="mcp-node__name">rea-details</span>
-                  <span class="mcp-node__op">inspect()</span>
-                </div>
-              </div>
-            </div>
+            <Picture
+              src={imgMcp}
+              alt="Three modular obsidian nodes wired with glowing orange conduits into a central orange core representing MCP servers"
+              formats={['avif', 'webp']}
+              widths={[400, 720, 1024]}
+              sizes="(max-width: 809px) 100vw, 360px"
+              loading="eager"
+              decoding="async"
+            />
           </a>
 
-          <div class="scatter-meta scatter-meta--side">
+          <div class="scatter-meta">
             <span class="scatter-tag">{c.mcpMeta}</span>
             <h2 class="scatter-title">{c.mcpTitle}</h2>
             <p class="scatter-desc">{c.mcpDesc}</p>
-            <div class="scatter-action">
-              <PillButton href={c.mcpHref} label={c.githubLabel} variant="link" external />
-            </div>
+            <PillButton href={c.mcpHref} label={c.githubLabel} variant="link" external />
 
             <div class="companions">
               <span class="companions__label">{c.companionsLabel}</span>
@@ -175,27 +151,27 @@ const c = CODING_COPY[lang];
 
     <!-- ============================================================
          CHAPTER 02 — SYSTEMS & HARDWARE (WORKSTATION-STYLE POSTER BAND)
-         Monumental headline centered with 4 scattered overlapping visuals
+         Real live screenshots (ikaroscansat.cz, gypridilna.cz) + 3D art
          ============================================================ -->
     <section class="band-systems">
       <div class="systems-stage">
-        <!-- Top corner annotations + top 2 scattered visual frames -->
         <p class="mono-blurb systems-note systems-note--tl">{c.systemsNoteLeft}</p>
 
+        <!-- Real live screenshot: ikaroscansat.cz -->
         <article class="sys-tile sys-tile--ikaros">
           <a
             href={c.ikarosHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="sys-photo media-frame media-zoom"
+            class="sys-photo sys-photo--real media-frame media-zoom"
             aria-label={c.ikarosTitle}
           >
             <Picture
-              src={ikarosField}
-              alt="IKAROS CanSat satellite parachute tested in the field"
+              src={imgIkarosWeb}
+              alt="Live screenshot of ikaroscansat.cz website and flight simulator portal"
               formats={['avif', 'webp']}
-              widths={[400, 680, 960]}
-              sizes="(max-width: 1023px) 100vw, 340px"
+              widths={[400, 720, 1080]}
+              sizes="(max-width: 1023px) 100vw, 440px"
               loading="lazy"
               decoding="async"
             />
@@ -210,17 +186,18 @@ const c = CODING_COPY[lang];
 
         <p class="mono-blurb systems-note systems-note--tr">{c.systemsNoteRight}</p>
 
+        <!-- Real live screenshot: gypridilna.cz -->
         <article class="sys-tile sys-tile--gypri">
           <a
             href={c.gypriHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="sys-photo sys-photo--wide media-frame media-zoom"
+            class="sys-photo sys-photo--real media-frame media-zoom"
             aria-label={c.gypriTitle}
           >
             <Picture
-              src={gypriDashboard}
-              alt="Gypri Dílna RFID door access and chip management dashboard"
+              src={imgGypriWeb}
+              alt="Live screenshot of gypridilna.cz workshop website and hardware lab"
               formats={['avif', 'webp']}
               widths={[400, 720, 1080]}
               sizes="(max-width: 1023px) 100vw, 380px"
@@ -238,22 +215,22 @@ const c = CODING_COPY[lang];
 
         <!-- Monumental Center Anchor Headline -->
         <div class="systems-banner">
-          <span class="band-index band-index--banner">02</span>
+          <span class="band-index">02</span>
           <h2 class="systems-banner__title">{c.systemsHeading}</h2>
         </div>
 
-        <!-- Bottom 2 scattered visual frames -->
+        <!-- 3D Render: openairdrop -->
         <article class="sys-tile sys-tile--airdrop">
-          <div class="ui-frame ui-frame--airdrop">
-            <div class="airdrop-visual">
-              <div class="airdrop-device">MACOS</div>
-              <div class="airdrop-bridge">
-                <span class="airdrop-ring"></span>
-                <span class="airdrop-tag">BLE · AWDL</span>
-              </div>
-              <div class="airdrop-device airdrop-device--accent">ANDROID</div>
-            </div>
-            <div class="airdrop-hash">SHA-256 ✓ VERIFIED</div>
+          <div class="sys-photo art-frame media-frame media-zoom">
+            <Picture
+              src={imgAirdrop}
+              alt="Two obsidian glass monoliths exchanging glowing orange signal ripples representing openairdrop"
+              formats={['avif', 'webp']}
+              widths={[400, 720, 1024]}
+              sizes="(max-width: 1023px) 100vw, 420px"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div class="sys-caption">
             <span class="scatter-tag">{c.airdropMeta}</span>
@@ -262,31 +239,24 @@ const c = CODING_COPY[lang];
           </div>
         </article>
 
+        <!-- 3D Render: pdf-translator -->
         <article class="sys-tile sys-tile--pdf">
           <a
             href={c.pdfHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="ui-frame ui-frame--pdf"
+            class="sys-photo art-frame media-frame media-zoom"
             aria-label={c.pdfTitle}
           >
-            <div class="pdf-pages">
-              <div class="pdf-sheet">
-                <span class="pdf-badge">SRC</span>
-                <span class="pdf-line pdf-line--h"></span>
-                <span class="pdf-line"></span>
-                <span class="pdf-grid-box"></span>
-                <span class="pdf-line pdf-line--s"></span>
-              </div>
-              <span class="pdf-arrow">→</span>
-              <div class="pdf-sheet pdf-sheet--out">
-                <span class="pdf-badge pdf-badge--accent">OUT</span>
-                <span class="pdf-line pdf-line--h pdf-line--accent"></span>
-                <span class="pdf-line"></span>
-                <span class="pdf-grid-box pdf-grid-box--accent"></span>
-                <span class="pdf-line pdf-line--s"></span>
-              </div>
-            </div>
+            <Picture
+              src={imgPdf}
+              alt="Floating isometric glass and ceramic layers sliced by an orange laser plane representing pdf-translator"
+              formats={['avif', 'webp']}
+              widths={[400, 720, 1024]}
+              sizes="(max-width: 1023px) 100vw, 420px"
+              loading="lazy"
+              decoding="async"
+            />
           </a>
           <div class="sys-caption">
             <span class="scatter-tag">{c.pdfMeta}</span>
@@ -311,20 +281,23 @@ const c = CODING_COPY[lang];
       </div>
 
       <div class="apps-scatter">
-        <!-- Scarecrow -->
         <article class="app-card app-card--scarecrow">
           <a
             href={c.scarecrowHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="ui-frame ui-frame--scarecrow"
+            class="art-frame art-frame--app media-frame media-zoom"
             aria-label={c.scarecrowTitle}
           >
-            <div class="canvas-board">
-              <div class="canvas-note canvas-note--a">PDF // SPEC</div>
-              <div class="canvas-note canvas-note--b">NOTE // IDEA</div>
-              <div class="canvas-note canvas-note--c">SQLITE · LOCAL</div>
-            </div>
+            <Picture
+              src={imgScarecrow}
+              alt="Spatial architectural 3D still life of floating ceramic tiles, glass planes, and glowing orange cubes representing Scarecrow"
+              formats={['avif', 'webp']}
+              widths={[400, 720, 1024]}
+              sizes="(max-width: 809px) 100vw, 420px"
+              loading="lazy"
+              decoding="async"
+            />
           </a>
           <div class="app-meta">
             <span class="scatter-tag">{c.scarecrowMeta}</span>
@@ -334,24 +307,23 @@ const c = CODING_COPY[lang];
           </div>
         </article>
 
-        <!-- LOGOJAM. -->
         <article class="app-card app-card--logojam">
           <a
             href={c.logojamHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="ui-frame ui-frame--logojam"
+            class="art-frame art-frame--app media-frame media-zoom"
             aria-label={c.logojamTitle}
           >
-            <div class="jam-stage">
-              <span class="jam-live"><span class="jam-dot"></span> LIVE SPRINT</span>
-              <span class="jam-timer">04:59</span>
-              <div class="jam-shapes" aria-hidden="true">
-                <span class="jam-shape jam-shape--a"></span>
-                <span class="jam-shape jam-shape--b"></span>
-                <span class="jam-shape jam-shape--c"></span>
-              </div>
-            </div>
+            <Picture
+              src={imgLogojam}
+              alt="Bauhaus 3D sculpture of obsidian cylinder, bone-white sphere, and glowing orange prism representing LOGOJAM."
+              formats={['avif', 'webp']}
+              widths={[400, 720, 1024]}
+              sizes="(max-width: 809px) 100vw, 420px"
+              loading="lazy"
+              decoding="async"
+            />
           </a>
           <div class="app-meta">
             <span class="scatter-tag">{c.logojamMeta}</span>
@@ -361,28 +333,23 @@ const c = CODING_COPY[lang];
           </div>
         </article>
 
-        <!-- openblockit -->
         <article class="app-card app-card--blockit">
           <a
             href={c.blockitHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="ui-frame ui-frame--blockit"
+            class="art-frame art-frame--app media-frame media-zoom"
             aria-label={c.blockitTitle}
           >
-            <div class="block-widget">
-              <span class="block-widget__eyebrow">FOCUS STREAK</span>
-              <span class="block-widget__num">14<span class="t-orange">D</span></span>
-              <div class="block-widget__bars" aria-hidden="true">
-                <span class="is-on"></span>
-                <span class="is-on"></span>
-                <span class="is-on"></span>
-                <span class="is-on"></span>
-                <span class="is-on"></span>
-                <span></span>
-                <span></span>
-              </div>
-            </div>
+            <Picture
+              src={imgBlockit}
+              alt="Brutalist matte-obsidian chamfered cube shield with glowing orange bar representing openblockit"
+              formats={['avif', 'webp']}
+              widths={[400, 720, 1024]}
+              sizes="(max-width: 809px) 100vw, 420px"
+              loading="lazy"
+              decoding="async"
+            />
           </a>
           <div class="app-meta">
             <span class="scatter-tag">{c.blockitMeta}</span>
@@ -395,7 +362,7 @@ const c = CODING_COPY[lang];
     </section>
 
     <!-- ============================================================
-         CHAPTER 04 — SPLIT CLOSING CTA (HAVE AN IDEA? / LET'S BUILD IT.)
+         CHAPTER 04 — SPLIT CLOSING CTA
          ============================================================ -->
     <section class="band-cta">
       <div class="cta-row cta-row--top">
@@ -471,33 +438,26 @@ const c = CODING_COPY[lang];
     margin-bottom: 12px;
   }
 
-  .t-orange {
-    color: var(--color-accent);
-  }
-
-  .t-white {
-    color: var(--color-text);
-  }
-
-  /* Reusable bespoke UI visual frame */
-  .ui-frame {
+  /* Studio art frames */
+  .art-frame {
     display: block;
-    background-color: #171717;
-    border: 1px solid #2a2a2a;
-    border-radius: var(--radius);
-    overflow: hidden;
-    transition:
-      border-color 0.28s ease,
-      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid #262626;
+    background-color: #121212;
+    transition: border-color 0.28s ease;
   }
 
-  a.ui-frame:hover {
+  a.art-frame:hover {
     border-color: var(--color-accent);
-    transform: translateY(-3px);
+  }
+
+  .art-frame--app {
+    aspect-ratio: 4 / 3;
   }
 
   /* ============================================================
-     CHAPTER 01 — AI-FIRST [ISLAND TILE] / DEV TOOLING
+     CHAPTER 01 — AI-FIRST [INLINE 3D TILE] / DEV TOOLING
      ============================================================ */
   .band-tooling {
     display: flex;
@@ -513,7 +473,7 @@ const c = CODING_COPY[lang];
 
   .tooling-head__row1 {
     display: grid;
-    grid-template-columns: auto minmax(220px, 310px) minmax(0, 1fr);
+    grid-template-columns: auto minmax(200px, 280px) minmax(0, 1fr);
     align-items: center;
     gap: 24px 32px;
   }
@@ -546,71 +506,41 @@ const c = CODING_COPY[lang];
     justify-self: end;
   }
 
-  /* Inline Dynamic Island visual tile */
-  .tile-island {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 18px;
-    padding: 14px 16px;
-    background: linear-gradient(155deg, #1b1b1b 0%, #121212 100%);
-    border: 1px solid #2e2e2e;
-    border-radius: var(--radius);
-    transition:
-      border-color 0.25s ease,
-      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Inline floating 3D capsule tile */
+  .tile-inline {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: 1px solid #2a2a2a;
+    background-color: #121212;
+    transition: border-color 0.28s ease;
   }
 
-  .tile-island:hover {
+  .tile-inline:hover {
     border-color: var(--color-accent);
-    transform: translateY(-2px);
   }
 
-  .tile-island__bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    font-family: var(--font-ui);
-    font-size: 10px;
-    color: #888;
-  }
-
-  .tile-island__pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 6px 11px;
-    border-radius: 999px;
-    background-color: #080808;
-    border: 1px solid #333;
-    color: var(--color-text);
-    font-size: 10.5px;
-  }
-
-  .tile-island__pulse {
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background-color: var(--color-accent);
-    box-shadow: 0 0 8px var(--color-accent);
-  }
-
-  .tile-island__rate {
-    color: var(--color-accent);
-  }
-
-  .tile-island__foot {
+  .tile-inline__badge {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background-color: rgba(18, 18, 18, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     font-family: var(--font-ui);
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 500;
     color: var(--color-text);
   }
 
-  .tile-island__arrow {
+  .tile-inline:hover .tile-inline__badge {
     color: var(--color-accent);
   }
 
@@ -625,175 +555,18 @@ const c = CODING_COPY[lang];
   .scatter-card--cmdkite {
     grid-column: 1 / 6;
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     gap: 22px;
     align-items: start;
   }
 
   .scatter-card--mcp {
     grid-column: 7 / 13;
-    margin-top: 44px;
+    margin-top: 48px;
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
     gap: 24px;
     align-items: start;
-  }
-
-  /* cmdkite visual mock */
-  .ui-frame--cmdkite {
-    padding: 0;
-  }
-
-  .mock-chrome {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 10px 12px;
-    background-color: #121212;
-    border-bottom: 1px solid #262626;
-  }
-
-  .mock-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 999px;
-    background-color: #343434;
-  }
-
-  .mock-dot--accent {
-    background-color: var(--color-accent);
-  }
-
-  .mock-title {
-    margin-left: 6px;
-    font-family: var(--font-ui);
-    font-size: 10px;
-    color: #888;
-  }
-
-  .mock-cmdkite-body {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    min-height: 170px;
-  }
-
-  .mock-sidebar {
-    padding: 14px 10px;
-    background-color: #141414;
-    border-right: 1px solid #242424;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .mock-bar {
-    display: block;
-    height: 6px;
-    width: 100%;
-    border-radius: 2px;
-    background-color: #2c2c2c;
-  }
-
-  .mock-bar--accent {
-    background-color: var(--color-accent);
-  }
-
-  .mock-bar--short {
-    width: 65%;
-  }
-
-  .mock-stream {
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    font-family: var(--font-ui);
-    font-size: 11px;
-    line-height: 1.4;
-    color: #bdbdbd;
-  }
-
-  .mock-line--muted {
-    color: #6f6f6f;
-  }
-
-  .mock-line--ok {
-    margin-top: auto;
-    color: var(--color-accent);
-  }
-
-  /* MCP schematic visual */
-  .ui-frame--mcp {
-    padding: 22px 18px;
-    background:
-      radial-gradient(circle at 20% 50%, rgba(255, 80, 0, 0.14), transparent 60%),
-      #161616;
-  }
-
-  .mcp-hub {
-    display: grid;
-    grid-template-columns: auto 24px minmax(0, 1fr);
-    align-items: center;
-    gap: 8px;
-  }
-
-  .mcp-node {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 9px 11px;
-    border-radius: 4px;
-    background-color: #111;
-    border: 1px solid #2b2b2b;
-    font-family: var(--font-ui);
-    font-size: 11px;
-  }
-
-  .mcp-node--core {
-    flex-direction: row;
-    align-items: center;
-    gap: 7px;
-    background-color: var(--color-accent);
-    border-color: var(--color-accent);
-    color: var(--color-bg);
-    font-weight: 600;
-    font-size: 10.5px;
-    padding: 10px 11px;
-  }
-
-  .mcp-sq {
-    width: 6px;
-    height: 6px;
-    background-color: var(--color-bg);
-  }
-
-  .mcp-lines {
-    display: flex;
-    flex-direction: column;
-    gap: 22px;
-  }
-
-  .mcp-lines span {
-    display: block;
-    height: 1px;
-    width: 100%;
-    border-top: 1px dashed rgba(255, 80, 0, 0.65);
-  }
-
-  .mcp-targets {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .mcp-node__name {
-    color: var(--color-text);
-    font-weight: 600;
-  }
-
-  .mcp-node__op {
-    font-size: 10px;
-    color: var(--color-accent);
   }
 
   /* Companion repos */
@@ -893,7 +666,6 @@ const c = CODING_COPY[lang];
     z-index: 2;
   }
 
-  /* Monumental center display headline tucked cleanly between upper & lower scattered tiles */
   .systems-banner {
     grid-column: 1 / 13;
     grid-row: 2;
@@ -901,7 +673,7 @@ const c = CODING_COPY[lang];
     align-items: flex-start;
     justify-content: center;
     gap: 12px;
-    margin-block: -18px;
+    margin-block: -16px;
     z-index: 1;
     pointer-events: none;
   }
@@ -920,7 +692,7 @@ const c = CODING_COPY[lang];
   .sys-tile--airdrop {
     grid-column: 2 / 6;
     grid-row: 3;
-    margin-top: -12px;
+    margin-top: -10px;
     z-index: 2;
   }
 
@@ -941,21 +713,21 @@ const c = CODING_COPY[lang];
     display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
-    border: 1px solid #2e2e2e;
+    border: 1px solid #2c2c2c;
   }
 
-  .sys-photo--wide {
+  .sys-photo--real {
     aspect-ratio: 16 / 10;
   }
 
-  .sys-photo :global(img) {
+  .sys-photo--real :global(img) {
     filter: grayscale(100%);
     transition:
       filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
       transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .sys-photo:hover :global(img) {
+  .sys-photo--real:hover :global(img) {
     filter: grayscale(0%);
     transform: scale(1.03);
   }
@@ -980,154 +752,6 @@ const c = CODING_COPY[lang];
     line-height: 1.48;
     color: #c2c2c2;
     margin-bottom: 6px;
-  }
-
-  /* openairdrop bespoke frame */
-  .ui-frame--airdrop {
-    padding: 26px 20px 18px;
-    background:
-      radial-gradient(circle at 50% 42%, rgba(255, 80, 0, 0.16), transparent 62%),
-      #121212;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .airdrop-visual {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .airdrop-device {
-    padding: 10px 12px;
-    border-radius: 4px;
-    background-color: #1c1c1c;
-    border: 1px solid #333;
-    font-family: var(--font-ui);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--color-text);
-  }
-
-  .airdrop-device--accent {
-    background-color: var(--color-accent);
-    border-color: var(--color-accent);
-    color: var(--color-bg);
-  }
-
-  .airdrop-bridge {
-    position: relative;
-    flex: 1 1 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-top: 1px dashed rgba(255, 80, 0, 0.7);
-  }
-
-  .airdrop-tag {
-    position: relative;
-    top: -1px;
-    padding: 2px 7px;
-    background-color: #121212;
-    font-family: var(--font-ui);
-    font-size: 9.5px;
-    color: var(--color-accent);
-  }
-
-  .airdrop-hash {
-    font-family: var(--font-ui);
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    color: #888;
-    text-align: center;
-    padding-top: 10px;
-    border-top: 1px solid #222;
-  }
-
-  /* pdf-translator bespoke frame */
-  .ui-frame--pdf {
-    padding: 24px 20px;
-    background-color: #121212;
-  }
-
-  .pdf-pages {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    gap: 14px;
-  }
-
-  .pdf-sheet {
-    padding: 14px 12px;
-    border-radius: 4px;
-    background-color: #1a1a1a;
-    border: 1px solid #2d2d2d;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .pdf-sheet--out {
-    border-color: rgba(255, 80, 0, 0.55);
-  }
-
-  .pdf-badge {
-    font-family: var(--font-ui);
-    font-size: 9.5px;
-    font-weight: 600;
-    color: #888;
-  }
-
-  .pdf-badge--accent {
-    color: var(--color-accent);
-  }
-
-  .pdf-line {
-    display: block;
-    height: 5px;
-    width: 100%;
-    border-radius: 2px;
-    background-color: #353535;
-  }
-
-  .pdf-line--h {
-    height: 7px;
-    width: 72%;
-    background-color: #666;
-  }
-
-  .pdf-line--accent {
-    background-color: var(--color-accent);
-  }
-
-  .pdf-line--s {
-    width: 58%;
-  }
-
-  .pdf-grid-box {
-    display: block;
-    height: 36px;
-    border-radius: 3px;
-    border: 1px solid #353535;
-    background: repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 16px,
-      #2a2a2a 16px,
-      #2a2a2a 17px
-    );
-  }
-
-  .pdf-grid-box--accent {
-    border-color: rgba(255, 80, 0, 0.45);
-  }
-
-  .pdf-arrow {
-    font-family: var(--font-ui);
-    font-size: 16px;
-    color: var(--color-accent);
   }
 
   /* ============================================================
@@ -1194,185 +818,6 @@ const c = CODING_COPY[lang];
     margin-top: 16px;
   }
 
-  /* Scarecrow infinite canvas mock */
-  .ui-frame--scarecrow {
-    height: 210px;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-    background-size: 18px 18px;
-    background-color: #161616;
-    position: relative;
-  }
-
-  .canvas-board {
-    position: relative;
-    width: 100%;
-    height: 100%;
-  }
-
-  .canvas-note {
-    position: absolute;
-    padding: 10px 12px;
-    border-radius: 4px;
-    font-family: var(--font-ui);
-    font-size: 10.5px;
-    font-weight: 600;
-    border: 1px solid #333;
-    background-color: #111;
-    color: var(--color-text);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-  }
-
-  .canvas-note--a {
-    top: 26px;
-    left: 22px;
-    transform: rotate(-2deg);
-  }
-
-  .canvas-note--b {
-    top: 84px;
-    right: 24px;
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-    transform: rotate(1.5deg);
-  }
-
-  .canvas-note--c {
-    bottom: 24px;
-    left: 48px;
-    background-color: var(--color-text);
-    border-color: var(--color-text);
-    color: var(--color-bg);
-  }
-
-  /* LOGOJAM sprint arena mock */
-  .ui-frame--logojam {
-    height: 210px;
-    padding: 20px;
-    background: linear-gradient(155deg, #1b1b1b 0%, #111 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .jam-stage {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .jam-live {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: var(--font-ui);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: var(--color-muted);
-  }
-
-  .jam-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background-color: var(--color-accent);
-  }
-
-  .jam-timer {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 72px;
-    line-height: 0.9;
-    letter-spacing: -0.02em;
-    color: var(--color-accent);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .jam-shapes {
-    display: flex;
-    gap: 10px;
-    margin-top: 4px;
-  }
-
-  .jam-shape {
-    width: 24px;
-    height: 24px;
-    background-color: #262626;
-    border: 1px solid #3b3b3b;
-  }
-
-  .jam-shape--a {
-    border-radius: 999px;
-  }
-
-  .jam-shape--b {
-    transform: rotate(45deg) scale(0.8);
-    border-color: var(--color-accent);
-  }
-
-  .jam-shape--c {
-    border-radius: 4px;
-    background-color: var(--color-text);
-    border-color: var(--color-text);
-  }
-
-  /* openblockit focus widget mock */
-  .ui-frame--blockit {
-    height: 210px;
-    padding: 22px;
-    background-color: #161616;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .block-widget {
-    width: 100%;
-    max-width: 220px;
-    padding: 18px;
-    border-radius: 12px;
-    background-color: #0e0e0e;
-    border: 1px solid #2b2b2b;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .block-widget__eyebrow {
-    font-family: var(--font-ui);
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    color: #888;
-  }
-
-  .block-widget__num {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 56px;
-    line-height: 0.9;
-    color: var(--color-text);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .block-widget__bars {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
-    margin-top: 4px;
-  }
-
-  .block-widget__bars span {
-    display: block;
-    height: 8px;
-    border-radius: 2px;
-    background-color: #242424;
-  }
-
-  .block-widget__bars span.is-on {
-    background-color: var(--color-accent);
-  }
-
   /* ============================================================
      CHAPTER 04 — SPLIT CLOSING CTA
      ============================================================ */
@@ -1422,6 +867,10 @@ const c = CODING_COPY[lang];
     .tooling-head__row1 {
       grid-template-columns: 1fr;
       gap: 18px;
+    }
+
+    .tile-inline {
+      max-width: 340px;
     }
 
     .tooling-head__blurb {
@@ -1516,15 +965,13 @@ const c = CODING_COPY[lang];
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ui-frame,
-    .tile-island,
-    .sys-photo :global(img),
+    .art-frame,
+    .tile-inline,
+    .sys-photo--real :global(img),
     .companion-chip {
       transition: none;
     }
-    a.ui-frame:hover,
-    .tile-island:hover,
-    .sys-photo:hover :global(img) {
+    .sys-photo--real:hover :global(img) {
       transform: none;
     }
   }
