@@ -26,16 +26,26 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
           JAKUB <span class="hero__title-accent">"RASKEN"</span> RAŠKA
         </h1>
       </div>
+      <div class="hero__bar">
+        <p class="hero__subtitle">{t.home.heroSubtitle}</p>
+        <PillButton href={localizePath('/form/', lang)} label={t.home.heroCta} variant="orange" />
+      </div>
     </div>
     <div class="hero__grid container">
       <div class="hero__grid-frame">
         <DotGrid />
       </div>
     </div>
+    <div class="hero__foot container">
+      <a href="#recent" class="hero__scroll">
+        <span class="hero__scroll-text">{t.home.scrollHint}</span>
+        <span class="hero__scroll-arrow" aria-hidden="true">↓</span>
+      </a>
+    </div>
   </section>
 
   <!-- Recent Design Works -->
-  <section class="recent-wrap">
+  <section class="recent-wrap" id="recent">
     <div class="recent" data-nav-surface="orange">
       <div class="recent__header">
         <div class="recent__heading-col">
@@ -160,8 +170,8 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
   .hero {
     position: relative;
     width: 100%;
-    height: min(100svh, max(420px, 68vw));
-    min-height: 360px;
+    height: min(100svh, max(520px, 68vw));
+    min-height: 460px;
     display: flex;
     flex-direction: column;
     background-color: var(--color-bg);
@@ -175,18 +185,87 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     flex-shrink: 0;
   }
 
+  .hero__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+    margin-top: clamp(10px, 1.4vw, 18px);
+  }
+
+  .hero__subtitle {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: clamp(15px, 1.45vw, 22px);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    font-optical-sizing: auto;
+    color: #e4e4e4;
+  }
+
   .hero__grid {
     flex: 1 1 auto;
     display: flex;
-    padding-top: 12px;
-    padding-bottom: 24px;
-    min-height: 0;
+    padding-top: 14px;
+    padding-bottom: 6px;
+    min-height: 120px;
   }
 
   .hero__grid-frame {
     position: relative;
     width: 100%;
     height: 100%;
+  }
+
+  .hero__foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    padding-top: 4px;
+    padding-bottom: 16px;
+    flex-shrink: 0;
+  }
+
+  .hero__scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    transition: color 0.2s ease;
+  }
+
+  .hero__scroll:hover,
+  .hero__scroll:focus-visible {
+    color: var(--color-text);
+  }
+
+  .hero__scroll-arrow {
+    color: var(--color-accent);
+    display: inline-block;
+    animation: hero-scroll-bob 2.2s ease-in-out infinite;
+  }
+
+  @keyframes hero-scroll-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(3px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__scroll-arrow {
+      animation: none;
+    }
   }
 
   .hero__title-wrap {
@@ -214,6 +293,13 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
   @media (max-width: 680px) {
     .hero__inner {
       padding-top: 68px;
+    }
+
+    .hero__bar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 12px;
     }
   }
 

@@ -96,6 +96,9 @@ export interface UIStrings {
     nextProject: string;
   };
   home: {
+    heroSubtitle: string;
+    heroCta: string;
+    scrollHint: string;
     recentHeading: string;
     seeAllProjects: string;
     view: string;
@@ -200,6 +203,9 @@ export const UI: Record<Lang, UIStrings> = {
       nextProject: 'Next Project',
     },
     home: {
+      heroSubtitle: 'Logo designer & AI-first software engineer based in Brno.',
+      heroCta: 'Get in Touch',
+      scrollHint: 'Scroll to explore',
       recentHeading: 'RECENT DESIGN WORKS',
       seeAllProjects: 'See All Projects',
       view: 'View',
@@ -461,6 +467,9 @@ export const UI: Record<Lang, UIStrings> = {
       nextProject: 'Další projekt',
     },
     home: {
+      heroSubtitle: 'Logo designér a AI-first vývojář působící v Brně.',
+      heroCta: 'Napište mi',
+      scrollHint: 'Posunout dolů',
       recentHeading: 'NEDÁVNÉ DESIGNY',
       seeAllProjects: 'Všechny projekty',
       view: 'Zobrazit',
