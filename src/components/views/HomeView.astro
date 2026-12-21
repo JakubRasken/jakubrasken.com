@@ -27,8 +27,16 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
         </h1>
       </div>
       <div class="hero__bar">
-        <p class="hero__subtitle">{t.home.heroSubtitle}</p>
-        <PillButton href={localizePath('/form/', lang)} label={t.home.heroCta} variant="orange" />
+        <p class="hero__subtitle">
+          <span class="hero__sq" aria-hidden="true"></span>
+          <span>{t.home.heroSubtitle}</span>
+        </p>
+        <PillButton
+          href={localizePath('/form/', lang)}
+          label={t.home.heroCta}
+          variant="link"
+          arrow="↗"
+        />
       </div>
     </div>
     <div class="hero__grid container">
@@ -209,18 +217,28 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 14px 24px;
-    margin-top: clamp(10px, 1.4vw, 18px);
+    gap: 10px 24px;
+    margin-top: clamp(10px, 1.3vw, 16px);
   }
 
   .hero__subtitle {
-    font-family: var(--font-body);
-    font-weight: 400;
-    font-size: clamp(15px, 1.45vw, 22px);
-    line-height: 1.3;
-    letter-spacing: -0.015em;
-    font-optical-sizing: auto;
-    color: #e4e4e4;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-ui);
+    font-weight: 500;
+    font-size: clamp(11px, 0.9vw, 12.5px);
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .hero__sq {
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-accent);
+    flex-shrink: 0;
   }
 
   .hero__grid {
@@ -253,9 +271,9 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     gap: 8px;
     padding: 4px 10px;
     font-family: var(--font-ui);
-    font-size: 11px;
+    font-size: clamp(11px, 0.9vw, 12px);
     font-weight: 500;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-muted);
     transition: color 0.2s ease;
@@ -316,10 +334,9 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     }
 
     .hero__bar {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-      margin-top: 12px;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 10px;
     }
   }
 

@@ -212,9 +212,9 @@ export const UI: Record<Lang, UIStrings> = {
       quoteOrange: 'STAY FOOLISH.',
     },
     home: {
-      heroSubtitle: 'Logo designer & AI-first software engineer based in Brno.',
+      heroSubtitle: 'LOGO DESIGN & ENGINEERING — BRNO, CZ',
       heroCta: 'Get in Touch',
-      scrollHint: 'Scroll to explore',
+      scrollHint: 'SCROLL TO EXPLORE',
       recentHeading: 'RECENT DESIGN WORKS',
       seeAllProjects: 'See All Design Projects',
       view: 'View',
@@ -482,9 +482,9 @@ export const UI: Record<Lang, UIStrings> = {
       quoteOrange: 'ZŮSTAŇ BLÁZNIVÝ.',
     },
     home: {
-      heroSubtitle: 'Logo designér a AI-first vývojář působící v Brně.',
+      heroSubtitle: 'LOGO DESIGN & VÝVOJ — BRNO, CZ',
       heroCta: 'Napište mi',
-      scrollHint: 'Posunout dolů',
+      scrollHint: 'POSUNOUT DOLŮ',
       recentHeading: 'NEDÁVNÉ DESIGNY',
       seeAllProjects: 'Všechny design projekty',
       view: 'Zobrazit',
