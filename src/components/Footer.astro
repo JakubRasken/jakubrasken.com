@@ -61,7 +61,7 @@ const navItems = [
       </div>
       <div class="footer__time">
         <span class="footer__dot" aria-hidden="true"></span>
-        <time class="footer__clock" data-brno-clock><span data-brno-hm>--:--:</span><span class="footer__seconds" data-brno-s>--</span></time>
+        <time class="footer__clock" data-brno-clock>--:--:--</time>
         <span class="footer__location">{t.location}</span>
       </div>
     </div>
@@ -189,16 +189,12 @@ const navItems = [
     width: 6px;
     height: 6px;
     border-radius: 100px;
-    background-color: var(--color-text);
+    background-color: var(--color-bg);
     flex-shrink: 0;
   }
 
   .footer__clock {
     font-variant-numeric: tabular-nums;
-  }
-
-  .footer__seconds {
-    color: var(--color-text);
   }
 
   @media (max-width: 720px) {
@@ -235,25 +231,17 @@ const navItems = [
 
 <script>
   const clockEl = document.querySelector<HTMLElement>('[data-brno-clock]');
-  const hmEl = clockEl?.querySelector<HTMLElement>('[data-brno-hm]');
-  const sEl = clockEl?.querySelector<HTMLElement>('[data-brno-s]');
-  if (clockEl && hmEl && sEl) {
+  if (clockEl) {
     const formatter = new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Europe/Prague',
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',
-      hourCycle: 'h23',
+      hour12: false,
     });
 
     const tick = () => {
-      const parts = formatter.formatToParts(new Date());
-      const hour = parts.find((p) => p.type === 'hour')?.value ?? '--';
-      const minute = parts.find((p) => p.type === 'minute')?.value ?? '--';
-      const second = parts.find((p) => p.type === 'second')?.value ?? '--';
-      hmEl.textContent = `${hour}:${minute}:`;
-      sEl.textContent = second;
-      clockEl.setAttribute('datetime', `${hour}:${minute}:${second}`);
+      clockEl.textContent = formatter.format(new Date());
     };
 
     tick();
