@@ -32,6 +32,8 @@ export interface CodingCopy {
   airdropTitle: string;
   airdropMeta: string;
   airdropDesc: string;
+  airdropStatus: string;
+  airdropCta: string;
   pdfTitle: string;
   pdfMeta: string;
   pdfDesc: string;
@@ -109,6 +111,8 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     airdropMeta: 'SWIFT · ANDROID · BLE + AWDL',
     airdropDesc:
       'AirDrop transport & BLE wake-probe research — working Mac ↔ unrooted Android bridge right inside macOS’s native AirDrop picker with SHA-256 verification.',
+    airdropStatus: 'PRIVATE REPO',
+    airdropCta: 'Request Demo',
     pdfTitle: 'pdf-translator',
     pdfMeta: 'PYTHON · PYMUPDF · GEMINI API',
     pdfDesc:
@@ -190,6 +194,8 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     airdropMeta: 'SWIFT · ANDROID · BLE + AWDL',
     airdropDesc:
       'Výzkum AirDrop transportu a BLE wake probe — funkční Mac ↔ unrooted Android bridge přímo v nativním macOS AirDrop pickeru s SHA-256 verifikací.',
+    airdropStatus: 'SOUKROMÉ REPO',
+    airdropCta: 'Požádat o demo',
     pdfTitle: 'pdf-translator',
     pdfMeta: 'PYTHON · PYMUPDF · GEMINI API',
     pdfDesc:

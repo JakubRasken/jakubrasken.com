@@ -219,9 +219,9 @@ const c = CODING_COPY[lang];
           <h2 class="systems-banner__title">{c.systemsHeading}</h2>
         </div>
 
-        <!-- 3D Render: openairdrop -->
+        <!-- 3D Render: openairdrop (private research repo) -->
         <article class="sys-tile sys-tile--airdrop">
-          <div class="sys-photo art-frame media-frame media-zoom">
+          <div class="sys-photo art-frame media-frame">
             <Picture
               src={imgAirdrop}
               alt="Two obsidian glass monoliths exchanging glowing orange signal ripples representing openairdrop"
@@ -236,6 +236,10 @@ const c = CODING_COPY[lang];
             <span class="scatter-tag">{c.airdropMeta}</span>
             <h3 class="sys-title">{c.airdropTitle}</h3>
             <p class="sys-desc">{c.airdropDesc}</p>
+            <div class="sys-private-row">
+              <span class="sys-status-badge">{c.airdropStatus}</span>
+              <PillButton href={localizePath('/form/', lang)} label={c.airdropCta} variant="link" />
+            </div>
           </div>
         </article>
 
@@ -759,6 +763,28 @@ const c = CODING_COPY[lang];
     line-height: 1.54;
     color: #c2c2c2;
     margin-bottom: 6px;
+  }
+
+  .sys-private-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  .sys-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border: 1px solid #343434;
+    border-radius: 4px;
+    background-color: #121212;
+    font-family: var(--font-ui);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+    text-transform: uppercase;
   }
 
   /* ============================================================

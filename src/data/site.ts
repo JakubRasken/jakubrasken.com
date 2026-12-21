@@ -40,7 +40,7 @@ export const SOCIAL_LINKS = [
   { name: 'GitHub', icon: 'github' as const, href: 'https://github.com/JakubRasken' },
   { name: 'X', icon: 'x' as const, href: 'https://x.com/jakub_rassky' },
   { name: 'LinkedIn', icon: 'linkedin' as const, href: 'https://www.linkedin.com/in/jakub-raska' },
-  { name: 'WhatsApp', icon: 'whatsapp' as const, href: 'whatsapp://send?phone=420607490785' },
+  { name: 'WhatsApp', icon: 'whatsapp' as const, href: 'https://wa.me/420607490785' },
 ];
 
 export interface ArchiveItem {

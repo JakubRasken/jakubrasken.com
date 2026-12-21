@@ -26,7 +26,9 @@ const enAlternateURL = new URL(getAlternatePath(Astro.url.pathname, 'en'), SITE.
 const czAlternateURL = new URL(getAlternatePath(Astro.url.pathname, 'cz'), SITE.url);
 const ogImageURL = new URL(SITE.ogImage, SITE.url);
 
-const sameAsLinks = SOCIAL_LINKS.map((s) => s.href).filter((href) => href.startsWith('https://'));
+const sameAsLinks = SOCIAL_LINKS.map((s) => s.href).filter(
+  (href) => href.startsWith('https://') && !href.includes('wa.me')
+);
 
 const structuredData = {
   '@context': 'https://schema.org',
