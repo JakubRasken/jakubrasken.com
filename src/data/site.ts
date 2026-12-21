@@ -23,9 +23,9 @@ export const SITE = {
 };
 
 export const STATS = [
-  { value: '07', label: '+Projects' },
-  { value: '06', label: '+Years' },
-  { value: '06', label: '+Clients' },
+  { value: '05', label: 'Design Works' },
+  { value: '10', label: 'Code Builds' },
+  { value: '05+', label: 'Years' },
 ];
 
 export const NAV_ITEMS = [

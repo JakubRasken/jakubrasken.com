@@ -11,6 +11,7 @@ export interface Props {
 
 const { lang = 'en' } = Astro.props;
 const t = UI[lang];
+const sortedProjects = [...PROJECTS].sort((a, b) => Number(b.year) - Number(a.year));
 ---
 
 <BaseLayout lang={lang} title={t.design.pageTitle} description={t.siteDescription}>
@@ -19,15 +20,16 @@ const t = UI[lang];
 
     <div class="works__grid">
       {
-        PROJECTS.map((project, index) => {
+        sortedProjects.map((project, index) => {
           const copy = getProjectCopy(project, lang);
           const href = localizePath(`/${project.slug}/`, lang);
+          const isFeaturedRow = index < 2;
           return (
-            <article class="work-card">
+            <article class:list={['work-card', { 'work-card--featured': isFeaturedRow }]}>
               <h2 class="work-card__title">{project.title}</h2>
               <div class="work-card__meta">
                 <span class="body-text">{copy.category}</span>
-                <span class="body-text">{project.year}</span>
+                <span class="work-card__year">{project.year}</span>
                 <PillButton href={href} label={t.design.seeProject} variant="link" />
               </div>
               <a
@@ -41,8 +43,12 @@ const t = UI[lang];
                     alt={project.cover.alt}
                     formats={['avif', 'webp']}
                     widths={[480, 768, 1200]}
-                    sizes="(max-width: 809px) 100vw, (max-width: 1199px) 50vw, 33vw"
-                    loading={index < 3 ? 'eager' : 'lazy'}
+                    sizes={
+                      isFeaturedRow
+                        ? '(max-width: 560px) 100vw, 50vw'
+                        : '(max-width: 560px) 100vw, (max-width: 940px) 50vw, 33vw'
+                    }
+                    loading={index < 2 ? 'eager' : 'lazy'}
                     fetchpriority={index === 0 ? 'high' : 'auto'}
                     decoding="async"
                   />
@@ -73,14 +79,19 @@ const t = UI[lang];
 
   .works__grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     column-gap: var(--gap);
     row-gap: 48px;
   }
 
   .work-card {
+    grid-column: span 2;
     display: flex;
     flex-direction: column;
+  }
+
+  .work-card--featured {
+    grid-column: span 3;
   }
 
   .work-card__title {
@@ -97,9 +108,16 @@ const t = UI[lang];
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 12px 16px;
     margin-bottom: 14px;
     color: var(--color-text);
+  }
+
+  .work-card__year {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
   }
 
   .work-card__media {
@@ -138,6 +156,19 @@ const t = UI[lang];
       grid-template-columns: repeat(2, minmax(0, 1fr));
       row-gap: 40px;
     }
+
+    .work-card,
+    .work-card--featured {
+      grid-column: span 1;
+    }
+
+    .work-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .work-card:last-child:nth-child(odd) .work-card__media {
+      aspect-ratio: 21 / 9;
+    }
   }
 
   @media (max-width: 560px) {
@@ -153,6 +184,14 @@ const t = UI[lang];
     .works__grid {
       grid-template-columns: 1fr;
       row-gap: 36px;
+    }
+
+    .work-card:last-child:nth-child(odd) {
+      grid-column: auto;
+    }
+
+    .work-card:last-child:nth-child(odd) .work-card__media {
+      aspect-ratio: 16 / 10;
     }
   }
 </style>

@@ -207,7 +207,7 @@ export const UI: Record<Lang, UIStrings> = {
       heroCta: 'Get in Touch',
       scrollHint: 'Scroll to explore',
       recentHeading: 'RECENT DESIGN WORKS',
-      seeAllProjects: 'See All Projects',
+      seeAllProjects: 'See All Design Projects',
       view: 'View',
       viewProjectAria: (title) => `View ${title} project`,
       archiveHeading: 'ARCHIVE WORK',
@@ -215,9 +215,9 @@ export const UI: Record<Lang, UIStrings> = {
       backToTop: 'Back To Top',
     },
     stats: [
-      { value: '07', label: '+Projects' },
-      { value: '06', label: '+Years' },
-      { value: '06', label: '+Clients' },
+      { value: '05', label: 'Design Works' },
+      { value: '10', label: 'Code Builds' },
+      { value: '05+', label: 'Years' },
     ],
     coding: {
       pageTitle: 'Coding & Engineering — Jakub "Rasken" Raška',
@@ -471,7 +471,7 @@ export const UI: Record<Lang, UIStrings> = {
       heroCta: 'Napište mi',
       scrollHint: 'Posunout dolů',
       recentHeading: 'NEDÁVNÉ DESIGNY',
-      seeAllProjects: 'Všechny projekty',
+      seeAllProjects: 'Všechny design projekty',
       view: 'Zobrazit',
       viewProjectAria: (title) => `Zobrazit projekt ${title}`,
       archiveHeading: 'ARCHIV PRACÍ',
@@ -479,9 +479,9 @@ export const UI: Record<Lang, UIStrings> = {
       backToTop: 'Zpět nahoru',
     },
     stats: [
-      { value: '07', label: '+Projektů' },
-      { value: '06', label: '+Let' },
-      { value: '06', label: '+Klientů' },
+      { value: '05', label: 'Designů' },
+      { value: '10', label: 'Kódových projektů' },
+      { value: '05+', label: 'Let' },
     ],
     coding: {
       pageTitle: 'Vývoj & Kód — Jakub "Rasken" Raška',
