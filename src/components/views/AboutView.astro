@@ -300,18 +300,19 @@ const a = t.about;
   }
 
   .about-portrait__name {
-    font-family: var(--font-mono);
-    font-size: 13px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     color: var(--color-text);
   }
 
   .about-portrait__sub {
-    font-family: var(--font-mono);
-    font-size: 13px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
     color: var(--color-muted);
-    line-height: 1.35;
+    line-height: 1.4;
   }
 
   .about-manifesto-col {
@@ -321,13 +322,13 @@ const a = t.about;
   }
 
   .about-manifesto {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-weight: 400;
-    font-size: clamp(15.5px, 1.3vw, 18px);
-    line-height: 1.65;
-    letter-spacing: -0.015em;
+    font-size: clamp(16.5px, 1.35vw, 19px);
+    line-height: 1.62;
+    letter-spacing: -0.005em;
     color: var(--color-text);
-    max-width: 68ch;
+    max-width: 66ch;
   }
 
   /* Orange Impact Strip */
@@ -347,20 +348,20 @@ const a = t.about;
   }
 
   .about-impact__value {
-    font-family: var(--font-display);
+    font-family: var(--font-mono);
     font-weight: 700;
-    font-size: clamp(32px, 4.4vw, 64px);
-    line-height: 0.92;
+    font-size: clamp(28px, 3.6vw, 52px);
+    line-height: 1;
     letter-spacing: -0.04em;
     color: var(--color-bg);
     font-variant-numeric: tabular-nums;
   }
 
   .about-impact__label {
-    font-family: var(--font-mono);
-    font-size: clamp(11.5px, 1.05vw, 14px);
+    font-family: var(--font-sans);
+    font-size: clamp(12.5px, 1.05vw, 14.5px);
     font-weight: 500;
-    line-height: 1.3;
+    line-height: 1.35;
     color: var(--color-bg);
   }
 
@@ -427,10 +428,10 @@ const a = t.about;
 
   .about-section__note {
     margin-top: 16px;
-    font-family: var(--font-mono);
-    font-size: 14.5px;
-    line-height: 1.62;
-    letter-spacing: -0.01em;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: 0;
     color: var(--color-muted);
     max-width: 360px;
   }
@@ -468,13 +469,13 @@ const a = t.about;
     flex-wrap: wrap;
     gap: 8px 18px;
     margin-bottom: 10px;
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
   }
 
   .exp-item__stack {
     color: var(--color-muted);
+    font-weight: 500;
   }
 
   .exp-item__right {
@@ -483,6 +484,12 @@ const a = t.about;
     gap: 8px;
     color: var(--color-accent);
     font-weight: 500;
+  }
+
+  .exp-item__period {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
   }
 
   .exp-item__dot {
@@ -520,7 +527,7 @@ const a = t.about;
 
   .exp-item__source--link span {
     display: inline-block;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 0.68em;
     font-weight: 500;
     line-height: 1;
@@ -565,10 +572,10 @@ const a = t.about;
     grid-template-columns: 7px minmax(0, 1fr);
     gap: 14px;
     align-items: start;
-    font-family: var(--font-mono);
-    font-size: 15px;
-    line-height: 1.65;
-    letter-spacing: -0.01em;
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    line-height: 1.62;
+    letter-spacing: 0;
     color: #cfcfcf;
   }
 
@@ -581,7 +588,7 @@ const a = t.about;
 
   .exp-item__lead {
     color: var(--color-text);
-    font-weight: 700;
+    font-weight: 600;
   }
 
   /* Band 3: Toolkit & Craft Matrix */
@@ -646,8 +653,8 @@ const a = t.about;
     align-items: center;
     padding: 6px 11px;
     border-radius: 4px;
-    font-family: var(--font-mono);
-    font-size: 13px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
     font-weight: 500;
     line-height: 1.1;
     transition:
@@ -711,18 +718,18 @@ const a = t.about;
   }
 
   .edu-item__school {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 16px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 16.5px;
     line-height: 1.38;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
     color: var(--color-text);
     margin-bottom: 6px;
   }
 
   .edu-item__detail {
-    font-family: var(--font-mono);
-    font-size: 14.5px;
+    font-family: var(--font-sans);
+    font-size: 15px;
     line-height: 1.55;
     color: var(--color-muted);
   }
@@ -749,8 +756,8 @@ const a = t.about;
     gap: 8px;
     padding: 8px 14px;
     border-radius: var(--radius);
-    font-family: var(--font-mono);
-    font-size: 13px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
     font-weight: 600;
   }
 
@@ -799,30 +806,30 @@ const a = t.about;
   }
 
   .beyond-item__title {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 15.5px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 16px;
     line-height: 1.38;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
     color: var(--color-text);
   }
 
   .beyond-item__meta {
     margin-left: auto;
-    font-family: var(--font-mono);
-    font-size: 12px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
     font-weight: 600;
-    letter-spacing: 0.03em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--color-accent);
-    font-variant-numeric: tabular-nums;
   }
 
   .beyond-item__desc {
     padding-left: 16px;
-    font-family: var(--font-mono);
-    font-size: 14.5px;
-    line-height: 1.62;
-    letter-spacing: -0.01em;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: 0;
     color: #cfcfcf;
   }
 

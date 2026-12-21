@@ -8,6 +8,7 @@
   --color-border: #333333;
 
   --font-display: 'Big Shoulders', sans-serif;
+  --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
   --radius: 6px;
@@ -27,7 +28,7 @@
 html {
   background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -101,19 +102,19 @@ textarea {
 }
 
 .lead-text {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 400;
-  font-size: clamp(15px, 1.2vw, 17px);
-  line-height: 1.62;
-  letter-spacing: -0.015em;
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.58;
+  letter-spacing: -0.005em;
 }
 
 .body-text {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 400;
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1.6;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 /* Image frame helper */

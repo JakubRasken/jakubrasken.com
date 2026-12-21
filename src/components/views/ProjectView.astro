@@ -34,7 +34,7 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
       <dl class="case-header__meta">
         <div class="case-header__meta-item">
           <dt>{t.caseStudy.year}</dt>
-          <dd>{project.year}</dd>
+          <dd class="case-header__year">{project.year}</dd>
         </div>
         <div class="case-header__meta-item">
           <dt>{t.caseStudy.services}</dt>
@@ -170,19 +170,25 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
   }
 
   .case-header__meta dt {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 12px;
+    font-weight: 600;
     color: var(--color-muted);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
   .case-header__meta dd {
-    font-family: var(--font-mono);
-    font-size: 14.5px;
+    font-family: var(--font-sans);
+    font-size: 15px;
     font-weight: 500;
     line-height: 1.5;
     color: var(--color-text);
+  }
+
+  .case-header__year {
+    font-family: var(--font-mono) !important;
+    font-variant-numeric: tabular-nums;
   }
 
   .case-header__services {
