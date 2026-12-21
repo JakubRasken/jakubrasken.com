@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PreFooter from '../PreFooter.astro';
 import { getProjectCopy, type Project } from '../../data/projects';
 import { UI, localizePath, type Lang } from '../../data/i18n';
+import { getLqipStyle } from '../../utils/lqip';
 
 export interface Props {
   project: Project;
@@ -13,6 +14,15 @@ export interface Props {
 const { project, lang = 'en' } = Astro.props;
 const t = UI[lang];
 const copy = getProjectCopy(project, lang);
+
+const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] =
+  await Promise.all([
+    getLqipStyle(project.cover?.src),
+    getLqipStyle(project.topRight?.src),
+    getLqipStyle(project.fullWidth?.src),
+    getLqipStyle(project.bottomRow?.[0].src),
+    getLqipStyle(project.bottomRow?.[1].src),
+  ]);
 ---
 
 <BaseLayout lang={lang} title={project.pageTitle} description={t.siteDescription}>
@@ -39,7 +49,7 @@ const copy = getProjectCopy(project, lang);
     {
       project.cover && project.topRight && (
         <div class="case-row-two">
-          <div class="case-row-two__left media-frame">
+          <div class="case-row-two__left media-frame" style={coverLqip}>
             <Picture
               src={project.cover.src}
               alt={project.cover.alt}
@@ -51,14 +61,15 @@ const copy = getProjectCopy(project, lang);
               decoding="async"
             />
           </div>
-          <div class="case-row-two__right media-frame">
+          <div class="case-row-two__right media-frame" style={topRightLqip}>
             <Picture
               src={project.topRight.src}
               alt={project.topRight.alt}
               formats={['avif', 'webp']}
-              widths={[480, 800, 1200]}
+              widths={[400, 720, 1080]}
               sizes="(max-width: 809px) 100vw, 42vw"
               loading="eager"
+              fetchpriority="high"
               decoding="async"
             />
           </div>
@@ -75,7 +86,7 @@ const copy = getProjectCopy(project, lang);
     <!-- Row 2: Full-width hero image -->
     {
       project.fullWidth && (
-        <div class="case-full media-frame">
+        <div class="case-full media-frame" style={fullWidthLqip}>
           <Picture
             src={project.fullWidth.src}
             alt={project.fullWidth.alt}
@@ -93,7 +104,7 @@ const copy = getProjectCopy(project, lang);
     {
       project.bottomRow && (
         <div class="case-row-two case-row-two--bottom">
-          <div class="case-row-two__left media-frame">
+          <div class="case-row-two__left media-frame" style={bottomLeftLqip}>
             <Picture
               src={project.bottomRow[0].src}
               alt={project.bottomRow[0].alt}
@@ -104,7 +115,7 @@ const copy = getProjectCopy(project, lang);
               decoding="async"
             />
           </div>
-          <div class="case-row-two__right media-frame">
+          <div class="case-row-two__right media-frame" style={bottomRightLqip}>
             <Picture
               src={project.bottomRow[1].src}
               alt={project.bottomRow[1].alt}
