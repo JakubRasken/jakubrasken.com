@@ -219,9 +219,9 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     blockitDesc:
       'Minimalistický Android blocker aplikací a focus widget bez zbytečného balastu a předplatných.',
     blockitHref: 'https://github.com/JakubRasken/openblockit',
-    ctaLine1: 'MÁŠ NÁPAD?',
+    ctaLine1: 'MÁTE NÁPAD?',
     ctaBlurb:
-      'POTŘEBUJEŠ VLASTNÍ AI NÁSTROJ, AGENTNÍ WORKFLOW NEBO SILNÝ WEBOVÝ PRODUKT OD NÁPADU DO PROVOZU?',
+      'POTŘEBUJETE VLASTNÍ AI NÁSTROJ, AGENTNÍ WORKFLOW NEBO SILNÝ WEBOVÝ PRODUKT OD NÁPADU DO PROVOZU?',
     ctaButton: 'Napište mi',
     ctaLine2: 'POJĎME TO POSTAVIT.',
     githubLabel: 'GitHub',

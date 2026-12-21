@@ -86,6 +86,7 @@ export interface UIStrings {
   footer: {
     getInTouch: string;
     navAria: string;
+    socialAria: string;
     home: string;
     coding: string;
     design: string;
@@ -94,6 +95,8 @@ export interface UIStrings {
   prefooter: {
     backToTop: string;
     nextProject: string;
+    quoteWhite: string;
+    quoteOrange: string;
   };
   home: {
     heroSubtitle: string;
@@ -196,6 +199,7 @@ export const UI: Record<Lang, UIStrings> = {
     footer: {
       getInTouch: 'Get in Touch',
       navAria: 'Footer navigation',
+      socialAria: 'Social links',
       home: 'Home',
       coding: 'Coding',
       design: 'Design',
@@ -204,6 +208,8 @@ export const UI: Record<Lang, UIStrings> = {
     prefooter: {
       backToTop: 'Back to Top',
       nextProject: 'Next Project',
+      quoteWhite: 'STAY HUNGRY, ',
+      quoteOrange: 'STAY FOOLISH.',
     },
     home: {
       heroSubtitle: 'Logo designer & AI-first software engineer based in Brno.',
@@ -463,6 +469,7 @@ export const UI: Record<Lang, UIStrings> = {
     footer: {
       getInTouch: 'Napište mi',
       navAria: 'Navigace v patičce',
+      socialAria: 'Sociální sítě',
       home: 'Domů',
       coding: 'Kódování',
       design: 'Design',
@@ -471,6 +478,8 @@ export const UI: Record<Lang, UIStrings> = {
     prefooter: {
       backToTop: 'Zpět nahoru',
       nextProject: 'Další projekt',
+      quoteWhite: 'ZŮSTAŇ HLADOVÝ, ',
+      quoteOrange: 'ZŮSTAŇ BLÁZNIVÝ.',
     },
     home: {
       heroSubtitle: 'Logo designér a AI-first vývojář působící v Brně.',

@@ -1,5 +1,6 @@
 ---
 import PillButton from './PillButton.astro';
+import SocialIcons from './SocialIcons.astro';
 import { UI, localizePath, type Lang } from '../data/i18n';
 
 export interface Props {
@@ -23,10 +24,15 @@ const t = UI[lang];
       <PillButton href={localizePath('/about/', lang)} label={t.footer.about} variant="link-dark" arrow="none" />
     </nav>
 
-    <div class="footer__time">
-      <span class="footer__dot" aria-hidden="true"></span>
-      <time class="footer__clock" data-brno-clock>--:--:--</time>
-      <span class="footer__location">{t.location}</span>
+    <div class="footer__right">
+      <div class="footer__social" role="group" aria-label={t.footer.socialAria}>
+        <SocialIcons tone="dark" size={20} gap="14px" />
+      </div>
+      <div class="footer__time">
+        <span class="footer__dot" aria-hidden="true"></span>
+        <time class="footer__clock" data-brno-clock>--:--:--</time>
+        <span class="footer__location">{t.location}</span>
+      </div>
     </div>
   </div>
 </footer>
@@ -61,8 +67,21 @@ const t = UI[lang];
     gap: clamp(12px, 1.8vw, 24px);
   }
 
-  .footer__time {
+  .footer__right {
     justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(14px, 1.8vw, 24px);
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .footer__social {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .footer__time {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -86,6 +105,25 @@ const t = UI[lang];
     font-variant-numeric: tabular-nums;
   }
 
+  @media (max-width: 960px) {
+    .footer__inner {
+      grid-template-columns: auto 1fr;
+      row-gap: 18px;
+    }
+
+    .footer__nav {
+      justify-self: end;
+    }
+
+    .footer__right {
+      grid-column: 1 / -1;
+      justify-self: stretch;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(18, 18, 18, 0.16);
+    }
+  }
+
   @media (max-width: 660px) {
     .footer__inner {
       grid-template-columns: 1fr;
@@ -96,9 +134,17 @@ const t = UI[lang];
     }
 
     .footer__left,
-    .footer__nav,
-    .footer__time {
+    .footer__nav {
       justify-self: center;
+    }
+
+    .footer__right {
+      grid-column: auto;
+      justify-self: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
     }
   }
 </style>

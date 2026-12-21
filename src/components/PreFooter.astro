@@ -32,8 +32,8 @@ const t = UI[lang];
     }
 
     <p class="prefooter__quote display-h1">
-      <span class="prefooter__quote-white">STAY HUNGRY, </span>
-      <span class="prefooter__quote-orange">STAY FOOLISH.</span>
+      <span class="prefooter__quote-white">{t.prefooter.quoteWhite}</span>
+      <span class="prefooter__quote-orange">{t.prefooter.quoteOrange}</span>
     </p>
 
     {
@@ -44,14 +44,6 @@ const t = UI[lang];
       )
     }
   </div>
-
-  {
-    variant === 'home' && (
-      <div class="prefooter__mobile-social">
-        <SocialIcons tone="light" size={24} gap="30px" />
-      </div>
-    )
-  }
 </section>
 
 <style>
@@ -105,10 +97,6 @@ const t = UI[lang];
     color: var(--color-accent);
   }
 
-  .prefooter__mobile-social {
-    display: none;
-  }
-
   @media (max-width: 660px) {
     .prefooter {
       padding-top: 48px;
@@ -129,12 +117,6 @@ const t = UI[lang];
     .prefooter__quote-white,
     .prefooter__quote-orange {
       display: block;
-    }
-
-    .prefooter__mobile-social {
-      display: flex;
-      justify-content: center;
-      margin-top: 28px;
     }
   }
 </style>
