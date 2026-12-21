@@ -160,6 +160,18 @@ const navItems = [
     align-items: center;
   }
 
+  .footer__social :global(.social-icons__link) {
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .footer__social :global(.social-icons__link:hover),
+  .footer__social :global(.social-icons__link:focus-visible) {
+    color: var(--color-text);
+    opacity: 1;
+  }
+
   .footer__time {
     display: inline-flex;
     align-items: center;
