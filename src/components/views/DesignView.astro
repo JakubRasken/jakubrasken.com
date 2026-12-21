@@ -28,7 +28,7 @@ const sortedProjects = [...PROJECTS].sort((a, b) => Number(b.year) - Number(a.ye
             <article class:list={['work-card', { 'work-card--featured': isFeaturedRow }]}>
               <h2 class="work-card__title">{project.title}</h2>
               <div class="work-card__meta">
-                <span class="body-text">{copy.category}</span>
+                <span class="work-card__cat">{copy.category}</span>
                 <span class="work-card__year">{project.year}</span>
                 <PillButton href={href} label={t.design.seeProject} variant="link" />
               </div>
@@ -100,6 +100,7 @@ const sortedProjects = [...PROJECTS].sort((a, b) => Number(b.year) - Number(a.ye
     font-size: clamp(26px, 2.5vw, 36px);
     line-height: 1.05;
     letter-spacing: -0.02em;
+    text-transform: uppercase;
     color: var(--color-text);
     margin-bottom: 12px;
   }
@@ -113,8 +114,17 @@ const sortedProjects = [...PROJECTS].sort((a, b) => Number(b.year) - Number(a.ye
     color: var(--color-text);
   }
 
+  .work-card__cat {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #d4d4d4;
+  }
+
   .work-card__year {
-    font-family: var(--font-ui);
+    font-family: var(--font-mono);
     font-size: 13px;
     color: var(--color-accent);
     font-variant-numeric: tabular-nums;

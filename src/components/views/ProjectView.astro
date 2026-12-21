@@ -38,7 +38,9 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
         </div>
         <div class="case-header__meta-item">
           <dt>{t.caseStudy.services}</dt>
-          <dd>{copy.services}</dd>
+          <dd class="case-header__services">
+            {copy.services.split(' / ').map((service) => <span>{service}</span>)}
+          </dd>
         </div>
       </dl>
 
@@ -168,7 +170,7 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
   }
 
   .case-header__meta dt {
-    font-family: var(--font-ui);
+    font-family: var(--font-mono);
     font-size: 12px;
     color: var(--color-muted);
     letter-spacing: 0.06em;
@@ -176,18 +178,25 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
   }
 
   .case-header__meta dd {
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.35;
+    font-family: var(--font-mono);
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.5;
     color: var(--color-text);
-    max-width: 150px;
+  }
+
+  .case-header__services {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    white-space: nowrap;
   }
 
   .case-header__intro {
     color: var(--color-text);
     padding-top: 6px;
     justify-self: end;
-    max-width: 540px;
+    max-width: 560px;
   }
 
   .case-row-two {
@@ -232,7 +241,7 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
 
   .case-info__body {
     color: var(--color-text);
-    line-height: 1.3;
+    max-width: 66ch;
   }
 
   .case-full {

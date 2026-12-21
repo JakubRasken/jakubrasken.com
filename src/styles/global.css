@@ -8,9 +8,7 @@
   --color-border: #333333;
 
   --font-display: 'Big Shoulders', sans-serif;
-  --font-heading: 'Fraunces', Georgia, serif;
-  --font-body: 'Fraunces', Georgia, serif;
-  --font-ui: 'JetBrains Mono', monospace;
+  --font-mono: 'JetBrains Mono', monospace;
 
   --radius: 6px;
   --max-width: 2000px;
@@ -29,7 +27,7 @@
 html {
   background-color: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-body);
+  font-family: var(--font-mono);
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -94,29 +92,28 @@ textarea {
 }
 
 .card-heading {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: clamp(20px, 2.2vw, 31.67px);
-  line-height: 1.18;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(28px, 2.7vw, 40px);
+  line-height: 1.02;
   letter-spacing: -0.02em;
-  font-optical-sizing: auto;
+  text-transform: uppercase;
 }
 
 .lead-text {
-  font-family: var(--font-body);
+  font-family: var(--font-mono);
   font-weight: 400;
-  font-size: clamp(16px, 1.75vw, 25px);
-  line-height: 1.32;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.62;
   letter-spacing: -0.015em;
-  font-optical-sizing: auto;
 }
 
 .body-text {
-  font-family: var(--font-body);
+  font-family: var(--font-mono);
   font-weight: 400;
-  font-size: clamp(14px, 1.18vw, 17px);
-  line-height: 1.48;
-  font-optical-sizing: auto;
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
 }
 
 /* Image frame helper */

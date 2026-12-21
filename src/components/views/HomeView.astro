@@ -72,7 +72,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
             t.stats.map((stat) => (
               <div class="recent__stat">
                 <span class="recent__stat-value display-h1">{stat.value}</span>
-                <span class="recent__stat-label lead-text">{stat.label}</span>
+                <span class="recent__stat-label">{stat.label}</span>
               </div>
             ))
           }
@@ -94,7 +94,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
                 <h3 class="recent-card__title card-heading">{project.title}</h3>
                 <div class="recent-card__meta">
                   <PillButton href={projectHref} label={t.home.view} variant="link-dark" />
-                  <span class="recent-card__cat body-text">{copy.category}</span>
+                  <span class="recent-card__cat">{copy.category}</span>
                 </div>
                 <a
                   href={projectHref}
@@ -225,7 +225,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-family: var(--font-ui);
+    font-family: var(--font-mono);
     font-weight: 500;
     font-size: clamp(11px, 0.9vw, 12.5px);
     line-height: 1.4;
@@ -270,7 +270,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     align-items: center;
     gap: 8px;
     padding: 4px 10px;
-    font-family: var(--font-ui);
+    font-family: var(--font-mono);
     font-size: clamp(11px, 0.9vw, 12px);
     font-weight: 500;
     letter-spacing: 0.08em;
@@ -392,6 +392,12 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
   }
 
   .recent__stat-label {
+    font-family: var(--font-mono);
+    font-size: clamp(11.5px, 1vw, 13.5px);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--color-text);
   }
 
@@ -423,6 +429,11 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
   }
 
   .recent-card__cat {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--color-text);
   }
 
@@ -513,7 +524,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
 
   .archive__subtitle {
     color: var(--color-text);
-    max-width: 390px;
+    max-width: 460px;
     padding-top: 6px;
   }
 
@@ -562,10 +573,10 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
   }
 
   .archive__title {
-    font-family: var(--font-heading);
-    font-weight: 500;
-    font-size: clamp(15px, 1.25vw, 18px);
-    line-height: 1.25;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: clamp(13px, 1.02vw, 14.5px);
+    line-height: 1.38;
     letter-spacing: -0.015em;
     color: var(--color-text);
     transition: color 0.2s ease;
@@ -584,7 +595,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
   }
 
   .archive__year {
-    font-family: var(--font-ui);
+    font-family: var(--font-mono);
     font-size: 12px;
     color: var(--color-muted);
     font-variant-numeric: tabular-nums;
@@ -592,7 +603,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
   }
 
   .archive__arrow {
-    font-family: var(--font-ui);
+    font-family: var(--font-mono);
     font-size: 12px;
     color: var(--color-accent);
     transition: transform 0.22s ease;

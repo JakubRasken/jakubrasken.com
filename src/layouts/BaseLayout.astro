@@ -94,7 +94,7 @@ const structuredData = {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Preload critical display & body fonts for instant FCP -->
+    <!-- Preload critical display & mono fonts for instant FCP -->
     <link
       rel="preload"
       href="/fonts/big-shoulders-normal-latin-2.woff2"
@@ -111,18 +111,22 @@ const structuredData = {
     />
     <link
       rel="preload"
-      href="/fonts/fraunces-normal-latin-400_700.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
       href="/fonts/jetbrains-mono-latin.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
+    {
+      lang === 'cz' && (
+        <link
+          rel="preload"
+          href="/fonts/jetbrains-mono-latin-ext.woff2"
+          as="font"
+          type="font/woff2"
+          crossorigin
+        />
+      )
+    }
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
