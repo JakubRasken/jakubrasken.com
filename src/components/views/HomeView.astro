@@ -4,7 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import DotGrid from '../DotGrid.astro';
 import PillButton from '../PillButton.astro';
 import PreFooter from '../PreFooter.astro';
-import { ARCHIVE_LEFT, ARCHIVE_RIGHT } from '../../data/site';
+import { ARCHIVE_ITEMS } from '../../data/site';
 import { PROJECTS, getProjectCopy } from '../../data/projects';
 import { UI, localizePath, type Lang } from '../../data/i18n';
 
@@ -124,41 +124,61 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
       </div>
     </div>
 
-    <div class="archive__masonry">
-      <div class="archive__col">
-        {
-          ARCHIVE_LEFT.map((item) => (
-            <div class="archive__item media-frame" style={`aspect-ratio: ${item.aspect};`}>
-              <Picture
-                src={item.image}
-                alt={item.alt}
-                formats={['avif', 'webp']}
-                widths={[360, 640, 960, 1280]}
-                sizes="(max-width: 809px) 50vw, 48vw"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          ))
-        }
-      </div>
-      <div class="archive__col">
-        {
-          ARCHIVE_RIGHT.map((item) => (
-            <div class="archive__item media-frame" style={`aspect-ratio: ${item.aspect};`}>
-              <Picture
-                src={item.image}
-                alt={item.alt}
-                formats={['avif', 'webp']}
-                widths={[360, 640, 960, 1280]}
-                sizes="(max-width: 809px) 50vw, 48vw"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          ))
-        }
-      </div>
+    <div class="archive__grid">
+      {
+        ARCHIVE_ITEMS.map((item) => {
+          const itemTitle = lang === 'cz' ? item.titleCz : item.title;
+          const href = item.slug ? localizePath(`/${item.slug}/`, lang) : undefined;
+          return (
+            <figure class="archive__card">
+              {href ? (
+                <a
+                  href={href}
+                  class="archive__link"
+                  aria-label={t.home.viewProjectAria(itemTitle)}
+                >
+                  <div class="archive__media media-frame media-zoom">
+                    <Picture
+                      src={item.image}
+                      alt={item.alt}
+                      formats={['avif', 'webp']}
+                      widths={[360, 640, 960]}
+                      sizes="(max-width: 540px) 100vw, (max-width: 940px) 50vw, 33vw"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption class="archive__caption">
+                    <span class="archive__title">{itemTitle}</span>
+                    <span class="archive__meta">
+                      <span class="archive__year">{item.year}</span>
+                      <span class="archive__arrow" aria-hidden="true">→</span>
+                    </span>
+                  </figcaption>
+                </a>
+              ) : (
+                <>
+                  <div class="archive__media media-frame">
+                    <Picture
+                      src={item.image}
+                      alt={item.alt}
+                      formats={['avif', 'webp']}
+                      widths={[360, 640, 960]}
+                      sizes="(max-width: 540px) 100vw, (max-width: 940px) 50vw, 33vw"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption class="archive__caption">
+                    <span class="archive__title">{itemTitle}</span>
+                    <span class="archive__year">{item.year}</span>
+                  </figcaption>
+                </>
+              )}
+            </figure>
+          );
+        })
+      }
     </div>
   </section>
 
@@ -483,21 +503,92 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     padding-top: 20px;
   }
 
-  .archive__masonry {
+  .archive__grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--gap);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px var(--gap);
     align-items: start;
   }
 
-  .archive__col {
+  .archive__card {
     display: flex;
     flex-direction: column;
-    gap: var(--gap);
+    gap: 10px;
   }
 
-  .archive__item {
+  .archive__link {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .archive__media {
     width: 100%;
+    aspect-ratio: 5 / 4;
+    border: 1px solid #242424;
+    transition: border-color 0.25s ease;
+  }
+
+  .archive__link:hover .archive__media,
+  .archive__link:focus-visible .archive__media {
+    border-color: var(--color-accent);
+  }
+
+  .archive__caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 2px;
+  }
+
+  .archive__title {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: clamp(15px, 1.25vw, 18px);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--color-text);
+    transition: color 0.2s ease;
+  }
+
+  .archive__link:hover .archive__title,
+  .archive__link:focus-visible .archive__title {
+    color: var(--color-accent);
+  }
+
+  .archive__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .archive__year {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+
+  .archive__arrow {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--color-accent);
+    transition: transform 0.22s ease;
+  }
+
+  .archive__link:hover .archive__arrow,
+  .archive__link:focus-visible .archive__arrow {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 940px) {
+    .archive__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px var(--gap);
+    }
   }
 
   @media (max-width: 680px) {
@@ -519,13 +610,12 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
       justify-self: start;
       padding-top: 4px;
     }
+  }
 
-    .archive__masonry {
-      gap: 12px;
-    }
-
-    .archive__col {
-      gap: 12px;
+  @media (max-width: 540px) {
+    .archive__grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
     }
   }
 </style>

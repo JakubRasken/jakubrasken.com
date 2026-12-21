@@ -45,20 +45,57 @@ export const SOCIAL_LINKS = [
 
 export interface ArchiveItem {
   image: ImageMetadata;
+  title: string;
+  titleCz: string;
+  year: string;
   alt: string;
-  aspect?: string;
+  slug?: string;
 }
 
-export const ARCHIVE_LEFT: ArchiveItem[] = [
-  { image: archive01, alt: 'TRY IT typographic motion experiment', aspect: '16 / 10' },
-  { image: archive02, alt: 'Radial geometric pattern study', aspect: '1 / 1' },
-  { image: archive03, alt: 'Monochrome portrait with orange pixel glyphs', aspect: '4 / 5' },
-];
-
-export const ARCHIVE_RIGHT: ArchiveItem[] = [
-  { image: archive04, alt: 'Minimal industrial audio hardware concept', aspect: '1 / 1' },
-  { image: archive05, alt: 'Casa Minimalista tablet interface mockup', aspect: '4 / 3' },
-  { image: archive06, alt: 'Bossa Nova 70 Classic Hits editorial cover', aspect: '1664 / 1489' },
+export const ARCHIVE_ITEMS: ArchiveItem[] = [
+  {
+    image: archive01,
+    title: 'TRY IT — Kinetic Type',
+    titleCz: 'TRY IT — Kinetická typografie',
+    year: '2024',
+    alt: 'TRY IT typographic motion experiment',
+  },
+  {
+    image: archive04,
+    title: 'Linear Turntable Concept',
+    titleCz: 'Koncept lineárního gramofonu',
+    year: '2024',
+    alt: 'Minimal industrial audio hardware concept',
+  },
+  {
+    image: archive03,
+    title: 'H23 — Pixel Glyph Study',
+    titleCz: 'H23 — Studie pixelových glyfů',
+    year: '2023',
+    alt: 'Monochrome portrait with H23 orange pixel glyphs',
+    slug: 'h23',
+  },
+  {
+    image: archive05,
+    title: 'Casa Minimalista UI',
+    titleCz: 'Casa Minimalista UI',
+    year: '2023',
+    alt: 'Casa Minimalista tablet interface mockup',
+  },
+  {
+    image: archive02,
+    title: 'Radial Grid Study',
+    titleCz: 'Radiální geometrická studie',
+    year: '2023',
+    alt: 'Radial geometric pattern study',
+  },
+  {
+    image: archive06,
+    title: 'Bossa Nova — 70 Classic Hits',
+    titleCz: 'Bossa Nova — 70 Classic Hits',
+    year: '2022',
+    alt: 'Bossa Nova 70 Classic Hits editorial cover',
+  },
 ];
 
 export const ABOUT = {
