@@ -163,6 +163,9 @@ export interface UIStrings {
     companyLabel: string;
     companyPlaceholder: string;
     submit: string;
+    privacyNote: string;
+    directLabel: string;
+    directHint: string;
     openingClient: string;
     subjectPrefix: string;
     bodyName: string;
@@ -423,12 +426,15 @@ export const UI: Record<Lang, UIStrings> = {
       pageTitle: 'Work With Me — Jakub "Rasken" Raška',
       heading: 'WORK WITH ME',
       nameLabel: 'Name',
-      namePlaceholder: 'Jakub Rasken',
+      namePlaceholder: 'Your name',
       emailLabel: 'Email',
-      emailPlaceholder: 'hi@jakubrasken.com',
+      emailPlaceholder: 'you@company.com',
       companyLabel: 'What does your company do?',
-      companyPlaceholder: 'Briefly describe your products/services',
+      companyPlaceholder: 'Briefly describe your project or idea…',
       submit: 'Submit',
+      privacyNote: 'Opens your email client directly — no form data is stored or tracked.',
+      directLabel: 'DIRECT EMAIL',
+      directHint: 'Prefer writing directly? Reach out anytime — based in Brno, working worldwide.',
       openingClient: 'Opening your email client…',
       subjectPrefix: 'Project Inquiry from',
       bodyName: 'Name',
@@ -687,12 +693,15 @@ export const UI: Record<Lang, UIStrings> = {
       pageTitle: 'Spolupráce — Jakub "Rasken" Raška',
       heading: 'SPOLUPRÁCE',
       nameLabel: 'Jméno',
-      namePlaceholder: 'Jakub Rasken',
+      namePlaceholder: 'Vaše jméno',
       emailLabel: 'E-mail',
-      emailPlaceholder: 'hi@jakubrasken.com',
+      emailPlaceholder: 'vas@email.cz',
       companyLabel: 'Čím se vaše firma zabývá?',
-      companyPlaceholder: 'Stručně popište vaše produkty nebo služby',
+      companyPlaceholder: 'Stručně popište váš projekt nebo nápad…',
       submit: 'Odeslat',
+      privacyNote: 'Otevře vašeho e-mailového klienta — web neukládá ani nesleduje žádná data.',
+      directLabel: 'PŘÍMÝ E-MAIL',
+      directHint: 'Raději napíšete napřímo? Ozvěte se kdykoli — působím v Brně, spolupracuji odkudkoli.',
       openingClient: 'Otevírám e-mailového klienta…',
       subjectPrefix: 'Poptávka projektu od',
       bodyName: 'Jméno',
