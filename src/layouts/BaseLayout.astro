@@ -142,12 +142,24 @@ const structuredData = {
     <!-- Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body>
+  <body id="top">
     <NavBar lang={lang} />
     <main class="page-main">
       <slot />
     </main>
     {showFooter && <Footer lang={lang} />}
+    <script>
+      document.querySelectorAll<HTMLAnchorElement>('a[href="#top"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+          if (window.location.hash !== '#top') {
+            history.replaceState(null, '', '#top');
+          }
+        });
+      });
+    </script>
   </body>
 </html>
 

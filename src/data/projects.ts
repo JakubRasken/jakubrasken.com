@@ -79,7 +79,7 @@ export const PROJECTS: Project[] = [
     year: '2024',
     services: 'Logo Design',
     intro:
-      "For this project, I've worked closely with the team to deliver a creative solution that aligned with their vison.",
+      "For this project, I've worked closely with the team to deliver a creative solution that aligned with their vision.",
     info: 'In this logo design project, we explored a range of concepts to capture the essence of the brand. The goal was to create a versatile and modern identity that would resonate with them while maintaining a consistent look across various applications such as those cool t-shirts.',
     cz: {
       category: 'Tvorba loga',
@@ -106,7 +106,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     services: 'Branding/Logo Design',
     intro:
-      'This project involved developing a thoughtful and engaging branding to move the worshop to their new chapter.',
+      'This project involved developing a thoughtful and engaging branding to move the workshop to its new chapter.',
     info: 'For the Gypri Dílna branding project, I took a holistic approach to exhibition curation and art direction. By carefully selecting and arranging the artworks, we aimed to create a balanced and immersive environment.',
     cz: {
       category: 'Branding',
@@ -133,7 +133,7 @@ export const PROJECTS: Project[] = [
     year: '2021',
     services: 'Editorial/Type Design',
     intro:
-      'In this project, we aimed to blend visual aesthetics with clear, impactful communication',
+      'In this project, we aimed to blend visual aesthetics with clear, impactful communication.',
     info: 'Geschieden was a project centered on editorial design, paired with custom typeface creation. The challenge was to design a cohesive reading experience while pushing the boundaries of typographic expression. Each design decision was made to support the content while delivering a bold, contemporary look. The result was an editorial piece that seamlessly integrated form and function, showcasing the power of type in conveying the narrative’s tone and message.',
     cz: {
       category: 'Editorial',
@@ -158,7 +158,7 @@ export const PROJECTS: Project[] = [
     services: 'Branding/Motion',
     intro:
       "H23 emerges in the digital realm as a cutting-edge Web3 agency, characterized by its minimalist, modern, and high-tech ethos. This fictional branding project encapsulates H23's mission to revolutionize the Web3 space with innovative solutions, sleek designs, and futuristic technology.",
-    info: "The H23 project was embarked upon to establish a distinctive brand presence in the burgeoning Web3 industry. With a focus on blockchain technology, cryptocurrency, and NFTs, H23 positions itself as a leader in delivering next-generation digital experiences. The brand identity mirrors the agency's forward-thinking approach, incorporating clean lines, a monochromatic color scheme, and high-tech imagery to convey sophistication and innovation",
+    info: "The H23 project was embarked upon to establish a distinctive brand presence in the burgeoning Web3 industry. With a focus on blockchain technology, cryptocurrency, and NFTs, H23 positions itself as a leader in delivering next-generation digital experiences. The brand identity mirrors the agency's forward-thinking approach, incorporating clean lines, a monochromatic color scheme, and high-tech imagery to convey sophistication and innovation.",
     cz: {
       category: 'Branding',
       services: 'Branding / Motion',

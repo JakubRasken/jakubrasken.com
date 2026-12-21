@@ -13,7 +13,7 @@ const enHref = getAlternatePath(Astro.url.pathname, 'en');
 const czHref = getAlternatePath(Astro.url.pathname, 'cz');
 ---
 
-<header class="navbar" id="top" data-navbar>
+<header class="navbar" data-navbar>
   <div class="navbar__inner container">
     <a href={homeHref} class="navbar__logo" aria-label={t.nav.logoAria}>
       <svg
