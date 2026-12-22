@@ -38,6 +38,7 @@ export interface CodingCopy {
   pdfTitle: string;
   pdfMeta: string;
   pdfDesc: string;
+  pdfCaption: string;
   pdfHref: string;
   appsHeading: string;
   appsBlurb: string;
@@ -124,6 +125,8 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     pdfMeta: 'PYTHON · PYMUPDF · GEMINI API',
     pdfDesc:
       'Layout-preserving technical manual translator with table/graphic detection, byte-level redaction, binary-search font sizing, and batched API calls.',
+    pdfCaption:
+      'Real test manual page before and after pdf-translator --mock: source text redacted and replaced with long stress-test strings scaled to fit original boxes; vector piping diagrams untouched.',
     pdfHref: 'https://github.com/JakubRasken/pdf-translator',
     appsHeading: 'CREATIVE APPS',
     appsBlurb:
@@ -214,6 +217,8 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     pdfMeta: 'PYTHON · PYMUPDF · GEMINI API',
     pdfDesc:
       'Překlad technických manuálů se zachováním layoutu — detekce tabulek/grafiky, byte-level redakce, binární hledání velikosti písma a batching API volání.',
+    pdfCaption:
+      'Skutečná stránka testovacího manuálu před a po běhu pdf-translator --mock: původní text redigován a nahrazen dlouhými zátěžovými řetězci se škálováním písma; vektorová schémata zůstala nedotčená.',
     pdfHref: 'https://github.com/JakubRasken/pdf-translator',
     appsHeading: 'KREATIVNÍ APPKY',
     appsBlurb:
