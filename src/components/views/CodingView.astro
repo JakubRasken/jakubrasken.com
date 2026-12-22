@@ -4,12 +4,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PillButton from '../PillButton.astro';
 import CmdcIslandVisual from '../coding/CmdcIslandVisual.astro';
 import PdfTranslatorVisual from '../coding/PdfTranslatorVisual.astro';
+import PixelGridCardVisual from '../coding/PixelGridCardVisual.astro';
 import { UI, localizePath, type Lang } from '../../data/i18n';
 import { CODING_COPY } from '../../data/coding';
 
 import imgCmdkite from '../../assets/images/coding/02-cmdkite.jpg';
 import imgMcp from '../../assets/images/coding/03-mcp.jpg';
-import imgAirdrop from '../../assets/images/coding/04-airdrop.jpg';
 import imgScarecrow from '../../assets/images/coding/06-scarecrow.jpg';
 import imgLogojam from '../../assets/images/coding/07-logojam.jpg';
 import imgBlockit from '../../assets/images/coding/08-blockit.jpg';
@@ -206,18 +206,10 @@ const c = CODING_COPY[lang];
           <h2 class="systems-banner__title">{c.systemsHeading}</h2>
         </div>
 
-        <!-- 3D Render: openairdrop (private research repo) -->
+        <!-- Hero DotGrid pixel-grid visual: openairdrop (private research repo) -->
         <article class="sys-tile sys-tile--airdrop">
           <div class="sys-photo art-frame media-frame">
-            <Picture
-              src={imgAirdrop}
-              alt="Two obsidian glass monoliths exchanging glowing orange signal ripples representing openairdrop"
-              formats={['avif', 'webp']}
-              widths={[400, 720, 1024]}
-              sizes="(max-width: 1023px) 100vw, 420px"
-              loading="lazy"
-              decoding="async"
-            />
+            <PixelGridCardVisual title={c.airdropTitle} eyebrow={c.airdropStatus} />
           </div>
           <div class="sys-caption">
             <span class="scatter-tag">{c.airdropMeta}</span>
