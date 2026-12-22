@@ -50,7 +50,7 @@ const c = CODING_COPY[lang];
             <CmdcIslandVisual title={c.islandTitle} />
           </a>
 
-          <p class="mono-blurb tooling-head__blurb">{c.heroBlurb}</p>
+          <p class="kicker-blurb tooling-head__blurb">{c.heroBlurb}</p>
         </div>
 
         <div class="tooling-head__row2">
@@ -127,7 +127,7 @@ const c = CODING_COPY[lang];
          ============================================================ -->
     <section class="band-systems">
       <div class="systems-stage">
-        <p class="mono-blurb systems-note systems-note--tl">{c.systemsNoteLeft}</p>
+        <p class="kicker-blurb systems-note systems-note--tl">{c.systemsNoteLeft}</p>
 
         <!-- Real live screenshot: ikaroscansat.cz -->
         <article class="sys-tile sys-tile--ikaros">
@@ -156,7 +156,7 @@ const c = CODING_COPY[lang];
           </div>
         </article>
 
-        <p class="mono-blurb systems-note systems-note--tr">{c.systemsNoteRight}</p>
+        <p class="kicker-blurb systems-note systems-note--tr">{c.systemsNoteRight}</p>
 
         <!-- Real live screenshot: gypridilna.cz -->
         <article class="sys-tile sys-tile--gypri">
@@ -237,7 +237,7 @@ const c = CODING_COPY[lang];
           <span class="band-index">03</span>
           <h2 class="apps-head__title">{c.appsHeading}</h2>
         </div>
-        <p class="mono-blurb apps-head__blurb">{c.appsBlurb}</p>
+        <p class="kicker-blurb apps-head__blurb">{c.appsBlurb}</p>
       </div>
 
       <div class="apps-scatter">
@@ -321,7 +321,7 @@ const c = CODING_COPY[lang];
     <section class="band-cta">
       <div class="cta-row cta-row--top">
         <h2 class="cta-word">{c.ctaLine1}</h2>
-        <p class="mono-blurb cta-blurb">{c.ctaBlurb}</p>
+        <p class="kicker-blurb cta-blurb">{c.ctaBlurb}</p>
       </div>
       <div class="cta-row cta-row--center">
         <PillButton href={localizePath('/form/', lang)} label={c.ctaButton} variant="orange" />
@@ -356,7 +356,7 @@ const c = CODING_COPY[lang];
     flex-shrink: 0;
   }
 
-  .mono-blurb {
+  .kicker-blurb {
     font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 500;
