@@ -43,6 +43,7 @@ const altText =
     flex-direction: column;
     background-color: #101010;
     font-family: var(--font-sans);
+    container-type: inline-size;
   }
 
   .pdf-split__bar {
@@ -68,11 +69,12 @@ const altText =
   }
 
   .pdf-split__label {
-    font-size: 10px;
+    font-size: clamp(8.5px, 2.35cqw, 10px);
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--color-muted);
+    white-space: nowrap;
   }
 
   .pdf-split__label--after {
