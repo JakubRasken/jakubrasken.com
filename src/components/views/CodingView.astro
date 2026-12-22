@@ -3,7 +3,6 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PillButton from '../PillButton.astro';
 import PdfTranslatorVisual from '../coding/PdfTranslatorVisual.astro';
-import PixelGridCardVisual from '../coding/PixelGridCardVisual.astro';
 import ScarecrowVisual from '../coding/ScarecrowVisual.astro';
 import TactVisual from '../coding/TactVisual.astro';
 import LogojamVisual from '../coding/LogojamVisual.astro';
@@ -11,7 +10,7 @@ import OpenblockitVisual from '../coding/OpenblockitVisual.astro';
 import { UI, localizePath, type Lang } from '../../data/i18n';
 import { CODING_COPY } from '../../data/coding';
 
-import imgIkarosWeb from '../../assets/images/coding/real-ikaros-web.png';
+import imgIkarosSim from '../../assets/images/coding/real-ikaros-simulator.png';
 import imgGypriWeb from '../../assets/images/coding/real-gypri-web.png';
 
 export interface Props {
@@ -107,25 +106,28 @@ const c = CODING_COPY[lang];
       <div class="systems-stage">
         <p class="kicker-blurb systems-note systems-note--tl">{c.systemsNoteLeft}</p>
 
-        <!-- Real live screenshot: ikaroscansat.cz -->
+        <!-- Real live screenshot: ikaroscansat.cz/simulator.html -->
         <article class="sys-tile sys-tile--ikaros">
-          <a
-            href={c.ikarosHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="sys-photo sys-photo--real media-frame media-zoom"
-            aria-label={c.ikarosTitle}
-          >
-            <Picture
-              src={imgIkarosWeb}
-              alt="Live screenshot of ikaroscansat.cz website and flight simulator portal"
-              formats={['avif', 'webp']}
-              widths={[400, 720, 1080]}
-              sizes="(max-width: 1023px) 100vw, 440px"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
+          <figure class="capture-figure">
+            <a
+              href={c.ikarosHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sys-photo sys-photo--real media-frame media-zoom"
+              aria-label={c.ikarosTitle}
+            >
+              <Picture
+                src={imgIkarosSim}
+                alt="Live screenshot of the IKAROS 3D Titan CanSat flight simulator with telemetry HUD and 10-ring leaderboard"
+                formats={['avif', 'webp']}
+                widths={[480, 800, 1280]}
+                sizes="(max-width: 1023px) 100vw, 480px"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption class="capture-caption">{c.ikarosCaption}</figcaption>
+          </figure>
           <div class="sys-caption">
             <span class="scatter-tag">{c.ikarosMeta}</span>
             <h3 class="sys-title">{c.ikarosTitle}</h3>
@@ -136,25 +138,28 @@ const c = CODING_COPY[lang];
 
         <p class="kicker-blurb systems-note systems-note--tr">{c.systemsNoteRight}</p>
 
-        <!-- Real live screenshot: gypridilna.cz -->
+        <!-- Real live screenshot: gypridilna.cz (Android app screens pending capture from device) -->
         <article class="sys-tile sys-tile--gypri">
-          <a
-            href={c.gypriHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="sys-photo sys-photo--real media-frame media-zoom"
-            aria-label={c.gypriTitle}
-          >
-            <Picture
-              src={imgGypriWeb}
-              alt="Live screenshot of gypridilna.cz workshop website and hardware lab"
-              formats={['avif', 'webp']}
-              widths={[400, 720, 1080]}
-              sizes="(max-width: 1023px) 100vw, 380px"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
+          <figure class="capture-figure">
+            <a
+              href={c.gypriHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="sys-photo sys-photo--real media-frame media-zoom"
+              aria-label={c.gypriTitle}
+            >
+              <Picture
+                src={imgGypriWeb}
+                alt="Live screenshot of gypridilna.cz workshop website"
+                formats={['avif', 'webp']}
+                widths={[480, 800, 1080]}
+                sizes="(max-width: 1023px) 100vw, 440px"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption class="capture-caption">{c.gypriCaption}</figcaption>
+          </figure>
           <div class="sys-caption">
             <span class="scatter-tag">{c.gypriMeta}</span>
             <h3 class="sys-title">{c.gypriTitle}</h3>
@@ -169,11 +174,13 @@ const c = CODING_COPY[lang];
           <h2 class="systems-banner__title">{c.systemsHeading}</h2>
         </div>
 
-        <!-- Hero DotGrid pixel-grid visual: openairdrop (private research repo) -->
-        <article class="sys-tile sys-tile--airdrop">
-          <div class="sys-photo art-frame media-frame">
-            <PixelGridCardVisual title={c.airdropTitle} eyebrow={c.airdropStatus} />
-          </div>
+        <!-- openairdrop (text-only until real macOS AirDrop picker loop + poster still are supplied) -->
+        <article class="sys-tile sys-tile--airdrop sys-tile--text-only">
+          <!--
+            Pending real capture slot (mount LoopVideo.astro here once supplied):
+            - Loop: /media/openairdrop.webm + /media/openairdrop.mp4 (~4-6s muted, 1280x800 or 960x600)
+            - Poster: /media/openairdrop-poster.png (macOS native AirDrop picker open with Android device visible + transfer progress)
+          -->
           <div class="sys-caption">
             <span class="scatter-tag">{c.airdropMeta}</span>
             <h3 class="sys-title">{c.airdropTitle}</h3>
@@ -617,11 +624,24 @@ const c = CODING_COPY[lang];
     gap: 14px;
   }
 
+  .sys-tile--text-only {
+    padding: 24px;
+    border-radius: var(--radius);
+    background-color: #121212;
+    border: 1px solid #2a2a2a;
+    align-self: start;
+  }
+
   .sys-photo {
     display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
     border: 1px solid #2c2c2c;
+    transition: border-color 0.25s ease;
+  }
+
+  .sys-photo:hover {
+    border-color: var(--color-accent);
   }
 
   .sys-photo--real {
@@ -629,15 +649,11 @@ const c = CODING_COPY[lang];
   }
 
   .sys-photo--real :global(img) {
-    filter: grayscale(100%);
-    transition:
-      filter 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .sys-photo--real:hover :global(img) {
-    filter: grayscale(0%);
-    transform: scale(1.03);
+    transform: scale(1.025);
   }
 
   .sys-caption {

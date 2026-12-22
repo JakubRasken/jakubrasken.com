@@ -24,11 +24,13 @@ export interface CodingCopy {
   ikarosTitle: string;
   ikarosMeta: string;
   ikarosDesc: string;
+  ikarosCaption: string;
   ikarosLinkLabel: string;
   ikarosHref: string;
   gypriTitle: string;
   gypriMeta: string;
   gypriDesc: string;
+  gypriCaption: string;
   gypriHref: string;
   airdropTitle: string;
   airdropMeta: string;
@@ -108,12 +110,16 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     ikarosMeta: 'C++ · I²C ADS1115 · VTOL DRONE',
     ikarosDesc:
       'Custom ArduPilot fork adding 16-bit ADC support on Flywoo GOKU H743 Pro — flown live in ESA CanSat (2nd in Czechia 2026) alongside a 131-commit web flight simulator.',
-    ikarosLinkLabel: 'ikaroscansat.cz',
-    ikarosHref: 'https://ikaroscansat.cz',
+    ikarosCaption:
+      'Live CanSat flight simulator at ikaroscansat.cz/simulator.html: pre-launch HUD showing 3D Titan terrain, atmospheric density/gravity telemetry, and the 10-ring leaderboard.',
+    ikarosLinkLabel: 'ikaroscansat.cz/simulator',
+    ikarosHref: 'https://ikaroscansat.cz/simulator.html',
     gypriTitle: 'Gypri-Dilna',
     gypriMeta: 'KOTLIN · JETPACK COMPOSE · RFID',
     gypriDesc:
       'Production Android app & RFID workshop access dashboard with CameraX + ML Kit barcode scanning, MVVM architecture, and Google Sheets sync.',
+    gypriCaption:
+      'Screenshot of the gypridilna.cz workshop site. Android barcode scanner and RFID dashboard screens are pending capture from a physical device.',
     gypriHref: 'https://github.com/JakubRasken/Gypri-Dilna',
     airdropTitle: 'openairdrop',
     airdropMeta: 'SWIFT · ANDROID · BLE + AWDL',
@@ -200,12 +206,16 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     ikarosMeta: 'C++ · I²C ADS1115 · VTOL DRON',
     ikarosDesc:
       'Vlastní fork ArduPilotu s podporou 16-bit ADC na Flywoo GOKU H743 Pro — nasazeno v ostrém letu ESA CanSat (2. místo v ČR 2026) + webový letový simulátor se 131 commity.',
-    ikarosLinkLabel: 'ikaroscansat.cz',
-    ikarosHref: 'https://ikaroscansat.cz',
+    ikarosCaption:
+      'Živý letový simulátor na ikaroscansat.cz/simulator.html: předletový HUD s 3D terénem Titanu, telemetrií hustoty atmosféry a gravitace a žebříčkem 10 bran.',
+    ikarosLinkLabel: 'ikaroscansat.cz/simulator',
+    ikarosHref: 'https://ikaroscansat.cz/simulator.html',
     gypriTitle: 'Gypri-Dilna',
     gypriMeta: 'KOTLIN · JETPACK COMPOSE · RFID',
     gypriDesc:
       'Produkční Android aplikace a RFID přístupový dashboard s CameraX + ML Kit čtečkou čárových kódů, MVVM architekturou a napojením na Google Sheets.',
+    gypriCaption:
+      'Snímek webu školní dílny gypridilna.cz. Obrazovky Android čtečky kódů a RFID dashboardu čekají na pořízení ze zařízení.',
     gypriHref: 'https://github.com/JakubRasken/Gypri-Dilna',
     airdropTitle: 'openairdrop',
     airdropMeta: 'SWIFT · ANDROID · BLE + AWDL',
