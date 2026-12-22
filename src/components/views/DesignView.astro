@@ -124,10 +124,12 @@ const sortedProjects = [...PROJECTS].sort((a, b) => Number(b.year) - Number(a.ye
   }
 
   .work-card__year {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 13px;
+    font-weight: 600;
     color: var(--color-accent);
     font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
   }
 
   .work-card__media {

@@ -348,10 +348,10 @@ const a = t.about;
   }
 
   .about-impact__value {
-    font-family: var(--font-mono);
+    font-family: var(--font-display);
     font-weight: 700;
-    font-size: clamp(28px, 3.6vw, 52px);
-    line-height: 1;
+    font-size: clamp(32px, 4.4vw, 64px);
+    line-height: 0.92;
     letter-spacing: -0.04em;
     color: var(--color-bg);
     font-variant-numeric: tabular-nums;
@@ -380,13 +380,14 @@ const a = t.about;
   }
 
   .about-index {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1;
     padding-top: 8px;
     color: var(--color-accent);
     font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
     flex-shrink: 0;
   }
 
@@ -487,9 +488,11 @@ const a = t.about;
   }
 
   .exp-item__period {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
   }
 
   .exp-item__dot {
@@ -632,13 +635,14 @@ const a = t.about;
   }
 
   .skill-card__code {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1;
     padding-top: 4px;
     color: var(--color-accent);
     font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
   }
 
   .skill-pills {
@@ -735,12 +739,13 @@ const a = t.about;
   }
 
   .edu-item__period {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 13px;
     font-weight: 500;
     color: var(--color-accent);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
   }
 
   .lang-badges {

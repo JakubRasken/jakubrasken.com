@@ -460,12 +460,13 @@ const czHref = getAlternatePath(Astro.url.pathname, 'cz');
   }
 
   .menu-drawer__index {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1;
     padding-top: 15px;
     font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
   }
 
   .menu-drawer__word-track {

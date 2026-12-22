@@ -394,13 +394,14 @@ const c = CODING_COPY[lang];
 
   /* Shared typography primitives */
   .band-index {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1;
-    letter-spacing: 0;
+    letter-spacing: 0.04em;
     color: var(--color-accent);
     font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
     padding-top: 10px;
     flex-shrink: 0;
   }

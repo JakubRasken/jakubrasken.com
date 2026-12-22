@@ -71,7 +71,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
           {
             t.stats.map((stat) => (
               <div class="recent__stat">
-                <span class="recent__stat-value">{stat.value}</span>
+                <span class="recent__stat-value display-h1">{stat.value}</span>
                 <span class="recent__stat-label">{stat.label}</span>
               </div>
             ))
@@ -388,13 +388,8 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
   }
 
   .recent__stat-value {
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: clamp(36px, 4.2vw, 60px);
-    line-height: 1.05;
-    letter-spacing: -0.04em;
-    font-variant-numeric: tabular-nums;
     color: var(--color-bg);
+    font-variant-numeric: tabular-nums;
   }
 
   .recent__stat-label {
@@ -601,10 +596,12 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
   }
 
   .archive__year {
-    font-family: var(--font-mono);
-    font-size: 12px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
     color: var(--color-muted);
     font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
     flex-shrink: 0;
   }
 
