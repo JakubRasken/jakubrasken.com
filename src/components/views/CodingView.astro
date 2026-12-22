@@ -3,13 +3,13 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PillButton from '../PillButton.astro';
 import CmdcIslandVisual from '../coding/CmdcIslandVisual.astro';
+import PdfTranslatorVisual from '../coding/PdfTranslatorVisual.astro';
 import { UI, localizePath, type Lang } from '../../data/i18n';
 import { CODING_COPY } from '../../data/coding';
 
 import imgCmdkite from '../../assets/images/coding/02-cmdkite.jpg';
 import imgMcp from '../../assets/images/coding/03-mcp.jpg';
 import imgAirdrop from '../../assets/images/coding/04-airdrop.jpg';
-import imgPdf from '../../assets/images/coding/05-pdf.jpg';
 import imgScarecrow from '../../assets/images/coding/06-scarecrow.jpg';
 import imgLogojam from '../../assets/images/coding/07-logojam.jpg';
 import imgBlockit from '../../assets/images/coding/08-blockit.jpg';
@@ -230,7 +230,7 @@ const c = CODING_COPY[lang];
           </div>
         </article>
 
-        <!-- 3D Render: pdf-translator -->
+        <!-- Real before/after pipeline render: pdf-translator -->
         <article class="sys-tile sys-tile--pdf">
           <a
             href={c.pdfHref}
@@ -239,15 +239,7 @@ const c = CODING_COPY[lang];
             class="sys-photo art-frame media-frame media-zoom"
             aria-label={c.pdfTitle}
           >
-            <Picture
-              src={imgPdf}
-              alt="Floating isometric glass and ceramic layers sliced by an orange laser plane representing pdf-translator"
-              formats={['avif', 'webp']}
-              widths={[400, 720, 1024]}
-              sizes="(max-width: 1023px) 100vw, 420px"
-              loading="lazy"
-              decoding="async"
-            />
+            <PdfTranslatorVisual lang={lang} />
           </a>
           <div class="sys-caption">
             <span class="scatter-tag">{c.pdfMeta}</span>

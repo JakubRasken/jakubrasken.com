@@ -1,0 +1,98 @@
+---
+import { Picture } from 'astro:assets';
+import imgPdfSplit from '../../assets/images/coding/real-pdf-translator-split.png';
+import type { Lang } from '../../data/i18n';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const beforeLabel = lang === 'cz' ? 'PŘED · ORIGINÁL' : 'BEFORE · SOURCE';
+const afterLabel = lang === 'cz' ? 'PO · --MOCK VÝSTUP' : 'AFTER · --MOCK OUTPUT';
+const altText =
+  lang === 'cz'
+    ? 'Reálné porovnání stránky technického manuálu před a po běhu pdf-translator --mock se zachováním vektorových schémat a geometrie'
+    : 'Real before and after render of a technical manual page processed by pdf-translator --mock, preserving vector diagrams and layout geometry';
+---
+
+<div class="pdf-split">
+  <div class="pdf-split__bar" aria-hidden="true">
+    <span class="pdf-split__label">{beforeLabel}</span>
+    <span class="pdf-split__label pdf-split__label--after">{afterLabel}</span>
+  </div>
+  <div class="pdf-split__stage">
+    <Picture
+      src={imgPdfSplit}
+      alt={altText}
+      formats={['avif', 'webp']}
+      widths={[480, 800, 1200]}
+      sizes="(max-width: 1023px) 100vw, 440px"
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+</div>
+
+<style>
+  .pdf-split {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #101010;
+    font-family: var(--font-sans);
+  }
+
+  .pdf-split__bar {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7px 10px;
+    background-color: #141414;
+    border-bottom: 1px solid #262626;
+    flex-shrink: 0;
+  }
+
+  .pdf-split__bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background-color: var(--color-accent);
+  }
+
+  .pdf-split__label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .pdf-split__label--after {
+    text-align: right;
+    color: var(--color-accent);
+  }
+
+  .pdf-split__stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .pdf-split__stage :global(picture),
+  .pdf-split__stage :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+</style>
