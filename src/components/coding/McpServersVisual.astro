@@ -1,0 +1,191 @@
+---
+---
+
+<div class="mcp-stage" aria-hidden="true">
+  <div class="mcp-head">
+    <div class="mcp-head__left">
+      <span class="mcp-dot"></span>
+      <span class="mcp-proto">MCP · JSON-RPC 2.0</span>
+    </div>
+    <span class="mcp-badge">STDIO</span>
+  </div>
+
+  <!-- Real QBlade MCP tools from qblade-mcp-server README -->
+  <div class="mcp-hub">
+    <span class="mcp-hub__title">QBLADE-MCP-SERVER</span>
+    <span class="mcp-hub__sub">4 tools · xvfb headless fallback</span>
+  </div>
+
+  <div class="mcp-tools">
+    <div class="mcp-tool mcp-tool--accent">
+      <span class="mcp-tool__name">compile_qblade</span>
+      <span class="mcp-tool__desc">qmake + make build</span>
+    </div>
+    <div class="mcp-tool">
+      <span class="mcp-tool__name">run_qblade</span>
+      <span class="mcp-tool__desc">headless turbine sim</span>
+    </div>
+    <div class="mcp-tool">
+      <span class="mcp-tool__name">generate_qblade_configs</span>
+      <span class="mcp-tool__desc">rotor · wind · airfoil</span>
+    </div>
+    <div class="mcp-tool">
+      <span class="mcp-tool__name">read_qblade_output</span>
+      <span class="mcp-tool__desc">stats &amp; log parser</span>
+    </div>
+  </div>
+
+  <div class="mcp-foot">
+    <span class="mcp-chip">is-muni-mcp</span>
+    <span class="mcp-chip">rea-details-mcp</span>
+  </div>
+</div>
+
+<style>
+  .mcp-stage {
+    width: 100%;
+    height: 100%;
+    padding: 12px 13px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    background-color: #101010;
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  .mcp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #242424;
+  }
+
+  .mcp-head__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mcp-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+  }
+
+  .mcp-proto {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+  }
+
+  .mcp-badge {
+    padding: 2px 6px;
+    border-radius: 3px;
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .mcp-hub {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mcp-hub__title {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  .mcp-hub__sub {
+    font-size: 10px;
+    color: var(--color-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mcp-tools {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .mcp-tool {
+    padding: 7px 8px;
+    border-radius: 4px;
+    background-color: #161616;
+    border: 1px solid #262626;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    transition: border-color 0.25s ease;
+  }
+
+  .mcp-tool--accent {
+    border-color: rgba(255, 80, 0, 0.55);
+    background-color: #181310;
+  }
+
+  :global(.art-frame:hover) .mcp-tool--accent {
+    border-color: var(--color-accent);
+  }
+
+  .mcp-tool__name {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mcp-tool--accent .mcp-tool__name {
+    color: var(--color-accent);
+  }
+
+  .mcp-tool__desc {
+    font-size: 9.5px;
+    color: var(--color-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mcp-foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mcp-chip {
+    padding: 3px 7px;
+    border-radius: 3px;
+    background-color: #171717;
+    border: 1px solid #282828;
+    font-size: 9.5px;
+    font-weight: 500;
+    color: #c8c8c8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mcp-tool {
+      transition: none;
+    }
+  }
+</style>

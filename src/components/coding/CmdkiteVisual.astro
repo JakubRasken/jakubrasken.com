@@ -1,0 +1,289 @@
+---
+---
+
+<div class="ck-window" aria-hidden="true">
+  <!-- Electron window titlebar -->
+  <div class="ck-chrome">
+    <div class="ck-dots">
+      <span class="ck-dot ck-dot--accent"></span>
+      <span class="ck-dot"></span>
+      <span class="ck-dot"></span>
+    </div>
+    <span class="ck-title">cmdkite</span>
+    <span class="ck-port">SSE :41414</span>
+  </div>
+
+  <!-- Split session UI + live daemon stream -->
+  <div class="ck-body">
+    <div class="ck-sidebar">
+      <span class="ck-sec-label">SESSIONS</span>
+      <div class="ck-sess is-active">
+        <span class="ck-sess__dot"></span>
+        <span>web-refactor</span>
+      </div>
+      <div class="ck-sess">
+        <span>daemon-sse</span>
+      </div>
+      <div class="ck-sess">
+        <span>ipc-bridge</span>
+      </div>
+    </div>
+
+    <div class="ck-main">
+      <!-- Real cmdkite architecture stack from README -->
+      <div class="ck-flow">
+        <div class="ck-node">
+          <span class="ck-node__k">RENDERER</span>
+          <span class="ck-node__v">SolidJS · OpenCode UI</span>
+        </div>
+        <div class="ck-arrow-row">
+          <span class="ck-arrow">↕ IPC · Electron Main</span>
+        </div>
+        <div class="ck-node ck-node--daemon">
+          <div class="ck-node__head">
+            <span class="ck-node__k ck-node__k--accent">NODE DAEMON</span>
+            <span class="ck-live">LIVE</span>
+          </div>
+          <span class="ck-node__v">cmdc --output-format json → SSE</span>
+        </div>
+      </div>
+
+      <!-- Streaming prompt composer -->
+      <div class="ck-composer">
+        <span class="ck-composer__text">Streaming NDJSON tool events…</span>
+        <span class="ck-composer__send">↗</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ck-window {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background-color: #101010;
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  .ck-chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px;
+    background-color: #161616;
+    border-bottom: 1px solid #252525;
+    flex-shrink: 0;
+  }
+
+  .ck-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .ck-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: #333333;
+  }
+
+  .ck-dot--accent {
+    background-color: var(--color-accent);
+  }
+
+  .ck-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--color-text);
+  }
+
+  .ck-port {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ck-body {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: 31% 1fr;
+    min-height: 0;
+  }
+
+  .ck-sidebar {
+    padding: 10px 8px;
+    background-color: #131313;
+    border-right: 1px solid #222222;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .ck-sec-label {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #707070;
+    padding: 0 4px 3px;
+  }
+
+  .ck-sess {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--color-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ck-sess.is-active {
+    background-color: #1d1d1d;
+    border: 1px solid #2e2e2e;
+    color: var(--color-text);
+  }
+
+  .ck-sess__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .ck-main {
+    padding: 10px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .ck-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .ck-node {
+    padding: 7px 9px;
+    border-radius: 5px;
+    background-color: #171717;
+    border: 1px solid #282828;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: border-color 0.25s ease;
+  }
+
+  .ck-node--daemon {
+    background-color: #181310;
+    border-color: rgba(255, 80, 0, 0.55);
+  }
+
+  :global(.art-frame:hover) .ck-node--daemon {
+    border-color: var(--color-accent);
+  }
+
+  .ck-node__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .ck-node__k {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+  }
+
+  .ck-node__k--accent {
+    color: var(--color-accent);
+  }
+
+  .ck-live {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 1px 4px;
+    border-radius: 2px;
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  .ck-node__v {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ck-arrow-row {
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+  }
+
+  .ck-arrow {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #888888;
+  }
+
+  .ck-composer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 5px;
+    background-color: #161616;
+    border: 1px solid #2b2b2b;
+  }
+
+  .ck-composer__text {
+    font-size: 10px;
+    color: var(--color-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ck-composer__send {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 3px;
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    font-size: 10px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ck-node {
+      transition: none;
+    }
+  }
+</style>

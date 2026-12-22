@@ -3,6 +3,8 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PillButton from '../PillButton.astro';
 import CmdcIslandVisual from '../coding/CmdcIslandVisual.astro';
+import CmdkiteVisual from '../coding/CmdkiteVisual.astro';
+import McpServersVisual from '../coding/McpServersVisual.astro';
 import PdfTranslatorVisual from '../coding/PdfTranslatorVisual.astro';
 import PixelGridCardVisual from '../coding/PixelGridCardVisual.astro';
 import ScarecrowVisual from '../coding/ScarecrowVisual.astro';
@@ -12,8 +14,6 @@ import OpenblockitVisual from '../coding/OpenblockitVisual.astro';
 import { UI, localizePath, type Lang } from '../../data/i18n';
 import { CODING_COPY } from '../../data/coding';
 
-import imgCmdkite from '../../assets/images/coding/02-cmdkite.jpg';
-import imgMcp from '../../assets/images/coding/03-mcp.jpg';
 import imgIkarosWeb from '../../assets/images/coding/real-ikaros-web.png';
 import imgGypriWeb from '../../assets/images/coding/real-gypri-web.png';
 
@@ -66,18 +66,10 @@ const c = CODING_COPY[lang];
             href={c.cmdkiteHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="art-frame media-frame media-zoom"
+            class="art-frame media-frame"
             aria-label={c.cmdkiteTitle}
           >
-            <Picture
-              src={imgCmdkite}
-              alt="Isometric obsidian and smoked-glass architecture with glowing orange channels representing cmdkite"
-              formats={['avif', 'webp']}
-              widths={[400, 720, 1024]}
-              sizes="(max-width: 809px) 100vw, 340px"
-              loading="eager"
-              decoding="async"
-            />
+            <CmdkiteVisual />
           </a>
 
           <div class="scatter-meta">
@@ -94,18 +86,10 @@ const c = CODING_COPY[lang];
             href={c.mcpHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="art-frame media-frame media-zoom"
+            class="art-frame media-frame"
             aria-label={c.mcpTitle}
           >
-            <Picture
-              src={imgMcp}
-              alt="Three modular obsidian nodes wired with glowing orange conduits into a central orange core representing MCP servers"
-              formats={['avif', 'webp']}
-              widths={[400, 720, 1024]}
-              sizes="(max-width: 809px) 100vw, 360px"
-              loading="eager"
-              decoding="async"
-            />
+            <McpServersVisual />
           </a>
 
           <div class="scatter-meta">
