@@ -1,0 +1,372 @@
+---
+export interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="island-stage" data-island-stage>
+  <div class="island-stage__menubar" aria-hidden="true">
+    <span class="island-stage__notch-hint"></span>
+    <span class="island-stage__link-tag">
+      <span>{title}</span>
+      <span class="island-stage__arrow">↗</span>
+    </span>
+  </div>
+
+  <!-- Three real pill states from cmdc-island README -->
+  <div class="island-pills" role="presentation">
+    <div class="island-pill" data-island-pill="0">
+      <span class="island-dot island-dot--idle" aria-hidden="true"></span>
+      <span class="island-pill__cmd">cmd</span>
+    </div>
+    <div class="island-pill is-active" data-island-pill="1">
+      <span class="island-dot island-dot--working" aria-hidden="true"></span>
+      <span class="island-pill__cmd">cmd</span>
+      <span class="island-pill__state">Working…</span>
+    </div>
+    <div class="island-pill" data-island-pill="2">
+      <span class="island-dot island-dot--needs" aria-hidden="true"></span>
+      <span class="island-pill__cmd">cmd</span>
+      <span class="island-pill__state island-pill__state--accent">Needs you</span>
+    </div>
+  </div>
+
+  <!-- Expanded hover card from cmdc-island README -->
+  <div class="island-card" data-island-card>
+    <div class="island-card__row island-card__row--top">
+      <span class="island-card__title">
+        <span class="island-dot island-dot--working" data-island-card-dot aria-hidden="true"></span>
+        <span>Command Code</span>
+      </span>
+      <span class="island-card__model">deepseek-v4.1</span>
+    </div>
+    <div class="island-card__activity" data-island-activity>Editing auth.ts</div>
+    <div class="island-card__row island-card__row--foot">
+      <span class="island-card__path">~/Projects/my-app</span>
+      <span class="island-card__status" data-island-status>Working</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .island-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 196px;
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 80, 0, 0.08), transparent 70%),
+      #0c0c0c;
+    font-family: var(--font-sans);
+    color: var(--color-text);
+  }
+
+  .island-stage__menubar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #1e1e1e;
+  }
+
+  .island-stage__notch-hint {
+    width: 28px;
+    height: 4px;
+    border-radius: 100px;
+    background-color: #242424;
+  }
+
+  .island-stage__link-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    transition: color 0.2s ease;
+  }
+
+  :global(.tile-inline:hover) .island-stage__link-tag,
+  :global(.tile-inline:focus-visible) .island-stage__link-tag {
+    color: var(--color-accent);
+  }
+
+  .island-stage__arrow {
+    display: inline-block;
+    transition: transform 0.22s ease;
+  }
+
+  :global(.tile-inline:hover) .island-stage__arrow,
+  :global(.tile-inline:focus-visible) .island-stage__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  /* Three compact black pills */
+  .island-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .island-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: #050505;
+    border: 1px solid #242424;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: rgba(249, 249, 249, 0.58);
+    transition:
+      border-color 0.28s ease,
+      color 0.28s ease,
+      background-color 0.28s ease,
+      transform 0.28s ease;
+  }
+
+  .island-pill.is-active {
+    background-color: #000000;
+    border-color: rgba(255, 80, 0, 0.72);
+    color: var(--color-text);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  }
+
+  .island-pill__cmd {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .island-pill__state {
+    color: rgba(249, 249, 249, 0.78);
+  }
+
+  .island-pill.is-active .island-pill__state--accent {
+    color: var(--color-accent);
+  }
+
+  /* Orange status dot */
+  .island-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .island-dot--idle {
+    opacity: 0.45;
+  }
+
+  .island-pill.is-active .island-dot--idle {
+    opacity: 0.85;
+  }
+
+  .island-dot--working {
+    box-shadow: 0 0 0 2px rgba(255, 80, 0, 0.24);
+  }
+
+  .island-pill.is-active .island-dot--working,
+  .island-card__title .island-dot--working {
+    animation: island-pulse 1.8s ease-in-out infinite;
+  }
+
+  .island-dot--needs {
+    box-shadow: 0 0 8px rgba(255, 80, 0, 0.8);
+  }
+
+  @keyframes island-pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.52;
+      transform: scale(0.84);
+    }
+  }
+
+  /* Expanded hover card */
+  .island-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background-color: #050505;
+    border: 1px solid #262626;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    transition:
+      border-color 0.25s ease,
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(.tile-inline:hover) .island-card,
+  :global(.tile-inline:focus-visible) .island-card {
+    border-color: rgba(255, 80, 0, 0.62);
+    transform: translateY(-2px);
+  }
+
+  .island-card__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .island-card__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .island-card__model {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--color-muted);
+    letter-spacing: 0.01em;
+  }
+
+  .island-card__activity {
+    padding-left: 13px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text);
+    line-height: 1.3;
+  }
+
+  .island-card__row--foot {
+    padding-left: 13px;
+    padding-top: 2px;
+  }
+
+  .island-card__path {
+    font-size: 11px;
+    color: var(--color-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .island-card__status {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .island-pill,
+    .island-card,
+    .island-stage__link-tag,
+    .island-stage__arrow {
+      transition: none;
+    }
+
+    .island-pill.is-active .island-dot--working,
+    .island-card__title .island-dot--working {
+      animation: none;
+    }
+
+    :global(.tile-inline:hover) .island-card,
+    :global(.tile-inline:focus-visible) .island-card {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const states = [
+    {
+      activity: 'Ready for next prompt',
+      status: 'Idle',
+      dotClass: 'island-dot island-dot--idle',
+    },
+    {
+      activity: 'Editing auth.ts',
+      status: 'Working',
+      dotClass: 'island-dot island-dot--working',
+    },
+    {
+      activity: 'Waiting for approval',
+      status: 'Needs you',
+      dotClass: 'island-dot island-dot--needs',
+    },
+  ];
+
+  if (!reducedMotion) {
+    document.querySelectorAll<HTMLElement>('[data-island-stage]').forEach((stage) => {
+      const pills = Array.from(stage.querySelectorAll<HTMLElement>('[data-island-pill]'));
+      const activityEl = stage.querySelector<HTMLElement>('[data-island-activity]');
+      const statusEl = stage.querySelector<HTMLElement>('[data-island-status]');
+      const cardDot = stage.querySelector<HTMLElement>('[data-island-card-dot]');
+      if (!pills.length || !activityEl || !statusEl || !cardDot) return;
+
+      let idx = 1;
+      let visible = false;
+      let hovered = false;
+      let timer: number | undefined;
+
+      const applyState = (next: number) => {
+        idx = next % states.length;
+        pills.forEach((pill, i) => pill.classList.toggle('is-active', i === idx));
+        activityEl.textContent = states[idx].activity;
+        statusEl.textContent = states[idx].status;
+        cardDot.className = states[idx].dotClass;
+      };
+
+      const start = () => {
+        if (timer) return;
+        timer = window.setInterval(() => {
+          if (visible && !hovered) applyState(idx + 1);
+        }, 2800);
+      };
+
+      const stop = () => {
+        if (timer) {
+          clearInterval(timer);
+          timer = undefined;
+        }
+      };
+
+      const parentLink = stage.closest('a') ?? stage;
+      parentLink.addEventListener('pointerenter', () => {
+        hovered = true;
+        applyState(2);
+      });
+      parentLink.addEventListener('pointerleave', () => {
+        hovered = false;
+        applyState(1);
+      });
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          visible = entries[0]?.isIntersecting ?? false;
+          if (visible) start();
+          else stop();
+        },
+        { threshold: 0.25 }
+      );
+      io.observe(stage);
+    });
+  }
+</script>
