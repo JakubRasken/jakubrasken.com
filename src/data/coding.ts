@@ -47,19 +47,13 @@ export interface CodingCopy {
   scarecrowTitle: string;
   scarecrowMeta: string;
   scarecrowDesc: string;
+  scarecrowCaption: string;
   scarecrowHref: string;
   tactTitle: string;
   tactMeta: string;
   tactDesc: string;
+  tactCaption: string;
   tactHref: string;
-  logojamTitle: string;
-  logojamMeta: string;
-  logojamDesc: string;
-  logojamHref: string;
-  blockitTitle: string;
-  blockitMeta: string;
-  blockitDesc: string;
-  blockitHref: string;
   ctaLine1: string;
   ctaBlurb: string;
   ctaButton: string;
@@ -136,27 +130,21 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     pdfHref: 'https://github.com/JakubRasken/pdf-translator',
     appsHeading: 'CREATIVE APPS',
     appsBlurb:
-      'LOCAL-FIRST WORKSPACES, REAL-TIME DESIGN ARENAS, AND DISTRACTION-FREE MOBILE TOOLS CRAFTED FROM FIRST SKETCH TO CODE.',
+      'LOCAL-FIRST CANVAS WORKSPACES AND PERSONAL PRODUCTIVITY TOOLS BUILT FROM FIRST SKETCH TO WORKING SOFTWARE.',
     scarecrowTitle: 'Scarecrow',
     scarecrowMeta: 'TAURI 2 · REACT · TS · SQLITE',
     scarecrowDesc:
       'Local-first spatial creative workspace where PDFs, notes, files, and fragments live together on a calm infinite canvas.',
+    scarecrowCaption:
+      'Running Scarecrow canvas holding two notes, an imported PNG cover, and a rendered PDF page side by side.',
     scarecrowHref: 'https://github.com/JakubRasken/Scarecrow',
     tactTitle: 'Tact',
     tactMeta: 'REACT · HONO · CLOUDFLARE D1 + R2',
     tactDesc:
       'Lightweight personal Kanban board served from a single Cloudflare Worker — fractional drag-and-drop ordering, labels, checklists, R2 attachments, and Access auth.',
+    tactCaption:
+      'Running Tact board mid-drag: moving a labeled card from To Do into In Progress with its ghost slot left behind.',
     tactHref: 'https://github.com/JakubRasken/tact',
-    logojamTitle: 'LOGOJAM.',
-    logojamMeta: 'TYPESCRIPT · SUPABASE · REALTIME',
-    logojamDesc:
-      'Dedicated real-time platform for timed Logo Jams where designers compete, practice, and critique work live.',
-    logojamHref: 'https://github.com/JakubRasken/LOGOJAM.',
-    blockitTitle: 'openblockit',
-    blockitMeta: 'KOTLIN · ANDROID · WIDGETS',
-    blockitDesc:
-      'Minimalist Android app blocker and focus streak widget built for staying off distractions without bloated subscriptions.',
-    blockitHref: 'https://github.com/JakubRasken/openblockit',
     ctaLine1: 'HAVE AN IDEA?',
     ctaBlurb:
       'LOOKING FOR CUSTOM AI TOOLING, AN AGENT WORKFLOW, OR A SHARP PRODUCT BUILT END-TO-END?',
@@ -232,27 +220,21 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     pdfHref: 'https://github.com/JakubRasken/pdf-translator',
     appsHeading: 'KREATIVNÍ APPKY',
     appsBlurb:
-      'LOCAL-FIRST WORKSPACY, REAL-TIME DESIGN ARÉNY A NÁSTROJE PRO SOUSTŘEDĚNÍ DOTAŽENÉ OD PRVNÍ SKICI DO PRODUKCE.',
+      'LOCAL-FIRST KREATIVNÍ PLÁTNA A OSOBNÍ NÁSTROJE POSTAVENÉ OD PRVNÍHO NÁVRHU AŽ PO FUNKČNÍ APLIKACI.',
     scarecrowTitle: 'Scarecrow',
     scarecrowMeta: 'TAURI 2 · REACT · TS · SQLITE',
     scarecrowDesc:
       'Local-first kreativní canvas, kde PDF, poznámky, soubory i útržky žijí pohromadě na nekonečné klidné ploše.',
+    scarecrowCaption:
+      'Spuštěné plátno Scarecrow se dvěma poznámkami, importovaným PNG obrázkem a vykreslenou stránkou PDF vedle sebe.',
     scarecrowHref: 'https://github.com/JakubRasken/Scarecrow',
     tactTitle: 'Tact',
     tactMeta: 'REACT · HONO · CLOUDFLARE D1 + R2',
     tactDesc:
       'Lehká osobní Kanban nástěnka běžící z jednoho Cloudflare Workeru — drag-and-drop řazení, štítky, checklisty, přílohy v R2 a přístup přes Cloudflare Access.',
+    tactCaption:
+      'Spuštěná nástěnka Tact během přesunu: přetažení karty se štítkem z To Do do In Progress se zobrazením původní pozice.',
     tactHref: 'https://github.com/JakubRasken/tact',
-    logojamTitle: 'LOGOJAM.',
-    logojamMeta: 'TYPESCRIPT · SUPABASE · REALTIME',
-    logojamDesc:
-      'Real-time platforma pro časově omezené logo sprinty, kde designéři tvoří, soutěží a dávají si živou zpětnou vazbu.',
-    logojamHref: 'https://github.com/JakubRasken/LOGOJAM.',
-    blockitTitle: 'openblockit',
-    blockitMeta: 'KOTLIN · ANDROID · WIDGETY',
-    blockitDesc:
-      'Minimalistický Android blocker aplikací a focus widget bez zbytečného balastu a předplatných.',
-    blockitHref: 'https://github.com/JakubRasken/openblockit',
     ctaLine1: 'MÁTE NÁPAD?',
     ctaBlurb:
       'POTŘEBUJETE VLASTNÍ AI NÁSTROJ, AGENTNÍ WORKFLOW NEBO SILNÝ WEBOVÝ PRODUKT OD NÁPADU DO PROVOZU?',

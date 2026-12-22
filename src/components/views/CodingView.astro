@@ -3,15 +3,13 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PillButton from '../PillButton.astro';
 import PdfTranslatorVisual from '../coding/PdfTranslatorVisual.astro';
-import ScarecrowVisual from '../coding/ScarecrowVisual.astro';
-import TactVisual from '../coding/TactVisual.astro';
-import LogojamVisual from '../coding/LogojamVisual.astro';
-import OpenblockitVisual from '../coding/OpenblockitVisual.astro';
 import { UI, localizePath, type Lang } from '../../data/i18n';
 import { CODING_COPY } from '../../data/coding';
 
 import imgIkarosSim from '../../assets/images/coding/real-ikaros-simulator.png';
 import imgGypriWeb from '../../assets/images/coding/real-gypri-web.png';
+import imgScarecrow from '../../assets/images/coding/real-scarecrow-canvas.png';
+import imgTact from '../../assets/images/coding/real-tact-mid-drag.png';
 
 export interface Props {
   lang?: Lang;
@@ -209,7 +207,7 @@ const c = CODING_COPY[lang];
     </section>
 
     <!-- ============================================================
-         CHAPTER 03 — CREATIVE APPS (STAGGERED EDITORIAL QUARTET)
+         CHAPTER 03 — CREATIVE APPS (REAL RUNNING APP CAPTURES)
          ============================================================ -->
     <section class="band-apps">
       <div class="apps-head">
@@ -222,15 +220,26 @@ const c = CODING_COPY[lang];
 
       <div class="apps-scatter">
         <article class="app-card app-card--scarecrow">
-          <a
-            href={c.scarecrowHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="art-frame art-frame--app media-frame"
-            aria-label={c.scarecrowTitle}
-          >
-            <ScarecrowVisual />
-          </a>
+          <figure class="capture-figure">
+            <a
+              href={c.scarecrowHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="art-frame art-frame--app media-frame media-zoom"
+              aria-label={c.scarecrowTitle}
+            >
+              <Picture
+                src={imgScarecrow}
+                alt="Screenshot of the running Scarecrow app showing two note blocks, an imported PNG cover, and a rendered PDF on its infinite canvas"
+                formats={['avif', 'webp']}
+                widths={[480, 800, 1280]}
+                sizes="(max-width: 740px) 100vw, 50vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption class="capture-caption">{c.scarecrowCaption}</figcaption>
+          </figure>
           <div class="app-meta">
             <span class="scatter-tag">{c.scarecrowMeta}</span>
             <h3 class="scatter-title">{c.scarecrowTitle}</h3>
@@ -240,56 +249,31 @@ const c = CODING_COPY[lang];
         </article>
 
         <article class="app-card app-card--tact">
-          <a
-            href={c.tactHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="art-frame art-frame--app media-frame"
-            aria-label={c.tactTitle}
-          >
-            <TactVisual />
-          </a>
+          <figure class="capture-figure">
+            <a
+              href={c.tactHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="art-frame art-frame--app media-frame media-zoom"
+              aria-label={c.tactTitle}
+            >
+              <Picture
+                src={imgTact}
+                alt="Screenshot of the running Tact Kanban board mid-drag, moving a labeled card from To Do into In Progress"
+                formats={['avif', 'webp']}
+                widths={[480, 800, 1280]}
+                sizes="(max-width: 740px) 100vw, 50vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption class="capture-caption">{c.tactCaption}</figcaption>
+          </figure>
           <div class="app-meta">
             <span class="scatter-tag">{c.tactMeta}</span>
             <h3 class="scatter-title">{c.tactTitle}</h3>
             <p class="scatter-desc">{c.tactDesc}</p>
             <PillButton href={c.tactHref} label={c.githubLabel} variant="link" external />
-          </div>
-        </article>
-
-        <article class="app-card app-card--logojam">
-          <a
-            href={c.logojamHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="art-frame art-frame--app media-frame"
-            aria-label={c.logojamTitle}
-          >
-            <LogojamVisual />
-          </a>
-          <div class="app-meta">
-            <span class="scatter-tag">{c.logojamMeta}</span>
-            <h3 class="scatter-title">{c.logojamTitle}</h3>
-            <p class="scatter-desc">{c.logojamDesc}</p>
-            <PillButton href={c.logojamHref} label={c.githubLabel} variant="link" external />
-          </div>
-        </article>
-
-        <article class="app-card app-card--blockit">
-          <a
-            href={c.blockitHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="art-frame art-frame--app media-frame"
-            aria-label={c.blockitTitle}
-          >
-            <OpenblockitVisual />
-          </a>
-          <div class="app-meta">
-            <span class="scatter-tag">{c.blockitMeta}</span>
-            <h3 class="scatter-title">{c.blockitTitle}</h3>
-            <p class="scatter-desc">{c.blockitDesc}</p>
-            <PillButton href={c.blockitHref} label={c.githubLabel} variant="link" external />
           </div>
         </article>
       </div>
@@ -392,7 +376,7 @@ const c = CODING_COPY[lang];
   }
 
   .art-frame--app {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
   }
 
   /* ============================================================
@@ -763,15 +747,6 @@ const c = CODING_COPY[lang];
     margin-top: clamp(28px, 4.2cqw, 52px);
   }
 
-  .app-card--logojam {
-    grid-column: 1 / 7;
-  }
-
-  .app-card--blockit {
-    grid-column: 7 / 13;
-    margin-top: clamp(24px, 3.4cqw, 42px);
-  }
-
   /* ============================================================
      CHAPTER 04 — SPLIT CLOSING CTA
      ============================================================ */
@@ -904,16 +879,6 @@ const c = CODING_COPY[lang];
       grid-column: 2;
       margin-top: 32px;
     }
-
-    .app-card--logojam {
-      grid-column: 1;
-      margin-top: 0;
-    }
-
-    .app-card--blockit {
-      grid-column: 2;
-      margin-top: 32px;
-    }
   }
 
   /* Mobile portrait (<= 580px): preserve stepped asymmetric rhythm & centerpiece banner sandwich */
@@ -983,26 +948,13 @@ const c = CODING_COPY[lang];
 
     .app-card--scarecrow {
       grid-column: 1;
-      width: 92%;
+      width: 100%;
     }
 
     .app-card--tact {
       grid-column: 1;
-      width: 92%;
-      margin-left: auto;
-      margin-top: 0;
-    }
-
-    .app-card--logojam {
-      grid-column: 1;
-      width: 92%;
-      margin-top: 0;
-    }
-
-    .app-card--blockit {
-      grid-column: 1;
-      width: 92%;
-      margin-left: auto;
+      width: 100%;
+      margin-left: 0;
       margin-top: 0;
     }
   }
