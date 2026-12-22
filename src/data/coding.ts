@@ -5,6 +5,7 @@ export interface CodingCopy {
   heroLine2: string;
   heroBlurb: string;
   islandTitle: string;
+  islandMeta: string;
   islandDesc: string;
   islandHref: string;
   cmdkiteTitle: string;
@@ -70,7 +71,9 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     heroBlurb:
       "I DON'T WAIT FOR OFF-THE-SHELF TOOLS. I BUILD CUSTOM DESKTOP INTERFACES, NATIVE HUD MONITORS, AND MCP SERVERS AROUND CODING AGENTS.",
     islandTitle: 'cmdc-island',
-    islandDesc: 'Native macOS Swift Dynamic Island pill tracking live Command Code agent sessions.',
+    islandMeta: 'SWIFT · MACOS 14 · NOTCH PANEL',
+    islandDesc:
+      'Native macOS Dynamic Island pill tracking live Command Code sessions (idle, Working…, Needs you) with an expanded hover card and click-to-focus terminal tab.',
     islandHref: 'https://github.com/JakubRasken/cmdc-island',
     cmdkiteTitle: 'cmdkite',
     cmdkiteMeta: 'ELECTRON · SOLIDJS · NODE SSE',
@@ -158,7 +161,9 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     heroBlurb:
       'NEČEKÁM NA HOTOVÁ ŘEŠENÍ. STAVÍM VLASTNÍ DESKTOPOVÁ ROZHRANÍ, NATIVNÍ HUD MONITORY A MCP SERVERY KOLEM CODING AGENTŮ.',
     islandTitle: 'cmdc-island',
-    islandDesc: 'Nativní macOS Swift Dynamic Island pill sledující živé Command Code session.',
+    islandMeta: 'SWIFT · MACOS 14 · NOTCH PANEL',
+    islandDesc:
+      'Nativní macOS Dynamic Island pilulka sledující živé Command Code session (nečinná, Working…, Needs you) s rozbalovací kartou a přepnutím přímo do tabu terminálu.',
     islandHref: 'https://github.com/JakubRasken/cmdc-island',
     cmdkiteTitle: 'cmdkite',
     cmdkiteMeta: 'ELECTRON · SOLIDJS · NODE SSE',

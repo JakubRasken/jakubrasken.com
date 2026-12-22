@@ -1,0 +1,82 @@
+---
+/**
+ * Shared muted loop video component for real screen recordings:
+ * - Always muted, playsinline, loop, preload="none" (lazy-loaded below the fold)
+ * - Autoplays only while intersecting the viewport; pauses immediately off-screen
+ * - Under prefers-reduced-motion: reduce, stays paused on the static poster frame
+ */
+export interface Props {
+  srcWebm?: string;
+  srcMp4?: string;
+  poster: string;
+  alt: string;
+  aspectRatio?: string;
+}
+
+const { srcWebm, srcMp4, poster, alt, aspectRatio = '16 / 10' } = Astro.props;
+---
+
+<div class="loop-video media-frame" style={`aspect-ratio: ${aspectRatio};`}>
+  <video
+    class="loop-video__el"
+    data-loop-video
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster={poster}
+    aria-label={alt}
+  >
+    {srcWebm && <source data-src={srcWebm} type="video/webm" />}
+    {srcMp4 && <source data-src={srcMp4} type="video/mp4" />}
+  </video>
+</div>
+
+<style>
+  .loop-video {
+    position: relative;
+    width: 100%;
+    background-color: #121212;
+    border: 1px solid #2a2a2a;
+  }
+
+  .loop-video__el {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videos = document.querySelectorAll<HTMLVideoElement>('[data-loop-video]');
+
+  if (!reducedMotion && videos.length > 0) {
+    const hydrateSources = (video: HTMLVideoElement) => {
+      if (video.dataset.hydrated === '1') return;
+      video.querySelectorAll<HTMLSourceElement>('source[data-src]').forEach((s) => {
+        s.src = s.dataset.src || '';
+      });
+      video.dataset.hydrated = '1';
+      video.load();
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
+          if (entry.isIntersecting) {
+            hydrateSources(video);
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+
+    videos.forEach((v) => io.observe(v));
+  }
+</script>

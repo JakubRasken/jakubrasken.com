@@ -2,9 +2,6 @@
 import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PillButton from '../PillButton.astro';
-import CmdcIslandVisual from '../coding/CmdcIslandVisual.astro';
-import CmdkiteVisual from '../coding/CmdkiteVisual.astro';
-import McpServersVisual from '../coding/McpServersVisual.astro';
 import PdfTranslatorVisual from '../coding/PdfTranslatorVisual.astro';
 import PixelGridCardVisual from '../coding/PixelGridCardVisual.astro';
 import ScarecrowVisual from '../coding/ScarecrowVisual.astro';
@@ -29,7 +26,11 @@ const c = CODING_COPY[lang];
 <BaseLayout lang={lang} title={t.coding.pageTitle} description={t.siteDescription}>
   <div class="coding container">
     <!-- ============================================================
-         CHAPTER 01 — AI-FIRST [INLINE 3D TILE] / DEV TOOLING
+         CHAPTER 01 — AI-FIRST / DEV TOOLING
+         Text-only until real macOS desktop captures are supplied:
+         - cmdc-island: pending real macOS notch loop (WebM/MP4 + poster) via LoopVideo.astro
+         - cmdkite: pending real Electron desktop window screenshot
+         - MCP Servers: headless JSON-RPC CLI tools (text-only)
          ============================================================ -->
     <section class="band-tooling">
       <div class="tooling-head">
@@ -38,18 +39,6 @@ const c = CODING_COPY[lang];
             <span class="band-index">01</span>
             <span>{c.heroLine1}</span>
           </h1>
-
-          <!-- Real product-state visual: cmdc-island -->
-          <a
-            href={c.islandHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="tile-inline media-frame"
-            aria-label={`${c.islandTitle} — ${c.islandDesc}`}
-          >
-            <CmdcIslandVisual title={c.islandTitle} />
-          </a>
-
           <p class="kicker-blurb tooling-head__blurb">{c.heroBlurb}</p>
         </div>
 
@@ -58,63 +47,52 @@ const c = CODING_COPY[lang];
         </div>
       </div>
 
-      <!-- Asymmetric Scattered Cluster -->
-      <div class="tooling-scatter">
-        <!-- Left offset: cmdkite -->
-        <article class="scatter-card scatter-card--cmdkite">
-          <a
-            href={c.cmdkiteHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="art-frame media-frame"
-            aria-label={c.cmdkiteTitle}
-          >
-            <CmdkiteVisual />
-          </a>
+      <div class="tooling-grid">
+        <!-- cmdc-island (ready for LoopVideo capture once supplied from macOS desktop) -->
+        <article class="tool-card">
+          <span class="scatter-tag">{c.islandMeta}</span>
+          <h2 class="scatter-title">{c.islandTitle}</h2>
+          <p class="scatter-desc">{c.islandDesc}</p>
+          <div class="tool-card__foot">
+            <PillButton href={c.islandHref} label={c.githubLabel} variant="link" external />
+          </div>
+        </article>
 
-          <div class="scatter-meta">
-            <span class="scatter-tag">{c.cmdkiteMeta}</span>
-            <h2 class="scatter-title">{c.cmdkiteTitle}</h2>
-            <p class="scatter-desc">{c.cmdkiteDesc}</p>
+        <!-- cmdkite (text-only until real Electron desktop screenshot is captured) -->
+        <article class="tool-card">
+          <span class="scatter-tag">{c.cmdkiteMeta}</span>
+          <h2 class="scatter-title">{c.cmdkiteTitle}</h2>
+          <p class="scatter-desc">{c.cmdkiteDesc}</p>
+          <div class="tool-card__foot">
             <PillButton href={c.cmdkiteHref} label={c.githubLabel} variant="link" external />
           </div>
         </article>
 
-        <!-- Center-right staggered: MCP Servers -->
-        <article class="scatter-card scatter-card--mcp">
-          <a
-            href={c.mcpHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="art-frame media-frame"
-            aria-label={c.mcpTitle}
-          >
-            <McpServersVisual />
-          </a>
-
-          <div class="scatter-meta">
-            <span class="scatter-tag">{c.mcpMeta}</span>
-            <h2 class="scatter-title">{c.mcpTitle}</h2>
-            <p class="scatter-desc">{c.mcpDesc}</p>
+        <!-- MCP Servers (headless JSON-RPC servers + companion repos) -->
+        <article class="tool-card">
+          <span class="scatter-tag">{c.mcpMeta}</span>
+          <h2 class="scatter-title">{c.mcpTitle}</h2>
+          <p class="scatter-desc">{c.mcpDesc}</p>
+          <div class="tool-card__foot">
             <PillButton href={c.mcpHref} label={c.githubLabel} variant="link" external />
+          </div>
 
-            <div class="companions">
-              <span class="companions__label">{c.companionsLabel}</span>
-              <div class="companions__row">
-                {
-                  c.companions.map((item) => (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="companion-chip"
-                    >
-                      <span class="companion-chip__name">{item.name} ↗</span>
-                      <span class="companion-chip__note">{item.note}</span>
-                    </a>
-                  ))
-                }
-              </div>
+          <div class="companions">
+            <span class="companions__label">{c.companionsLabel}</span>
+            <div class="companions__row">
+              {
+                c.companions.map((item) => (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="companion-chip"
+                  >
+                    <span class="companion-chip__name">{item.name} ↗</span>
+                    <span class="companion-chip__note">{item.note}</span>
+                  </a>
+                ))
+              }
             </div>
           </div>
         </article>
@@ -416,7 +394,7 @@ const c = CODING_COPY[lang];
   }
 
   /* ============================================================
-     CHAPTER 01 — AI-FIRST [INLINE 3D TILE] / DEV TOOLING
+     CHAPTER 01 — AI-FIRST / DEV TOOLING
      ============================================================ */
   .band-tooling {
     container-type: inline-size;
@@ -432,10 +410,11 @@ const c = CODING_COPY[lang];
   }
 
   .tooling-head__row1 {
-    display: grid;
-    grid-template-columns: auto minmax(260px, 28cqw) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(14px, 2.2cqw, 32px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px 32px;
   }
 
   .tooling-head__row2 {
@@ -462,48 +441,27 @@ const c = CODING_COPY[lang];
   }
 
   .tooling-head__blurb {
-    max-width: 310px;
-    justify-self: end;
+    max-width: 360px;
+    padding-bottom: 6px;
   }
 
-  /* Inline product-state tile */
-  .tile-inline {
-    position: relative;
-    display: block;
-    width: 100%;
-    border: 1px solid #2a2a2a;
-    background-color: #0c0c0c;
-    transition: border-color 0.28s ease;
-  }
-
-  .tile-inline:hover,
-  .tile-inline:focus-visible {
-    border-color: var(--color-accent);
-  }
-
-  /* Asymmetric Scattered Cluster */
-  .tooling-scatter {
+  /* Clean 3-column typographic row for Chapter 01 tools */
+  .tooling-grid {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 32px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 2.4vw, 32px);
     align-items: start;
   }
 
-  .scatter-card--cmdkite {
-    grid-column: 1 / 7;
-    display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: 22px;
-    align-items: start;
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    padding-top: 20px;
+    border-top: 1px solid #2b2b2b;
   }
 
-  .scatter-card--mcp {
-    grid-column: 7 / 13;
-    margin-top: 48px;
-    display: grid;
-    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    gap: 22px;
-    align-items: start;
+  .tool-card__foot {
+    margin-top: 2px;
   }
 
   /* Companion repos */
@@ -842,22 +800,10 @@ const c = CODING_COPY[lang];
      RESPONSIVE BREAKPOINTS — PRESERVE EDITORIAL POSTER ENERGY
      ============================================================ */
 
-  /* Compact desktop & portrait desktop (<= 1120px): keep staggered multi-col clusters */
-  @media (max-width: 1120px) {
-    .tooling-scatter {
+  @media (max-width: 960px) {
+    .tooling-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(20px, 3vw, 32px);
-    }
-
-    .scatter-card--cmdkite,
-    .scatter-card--mcp {
-      grid-column: auto;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    .scatter-card--mcp {
-      margin-top: clamp(36px, 5.5vw, 64px);
+      gap: 28px 24px;
     }
   }
 
@@ -913,30 +859,11 @@ const c = CODING_COPY[lang];
     }
   }
 
-  @media (max-width: 980px) {
-    .tooling-head__row1 {
-      grid-template-columns: auto minmax(260px, 1fr);
-      gap: 16px 20px;
-    }
-
-    .tooling-head__blurb {
-      grid-column: 1 / -1;
-      justify-self: start;
-      max-width: 480px;
-    }
-  }
-
-  /* Narrow tablet (<= 740px): staggered 2-col Creative Apps + compact inline tooling header */
+  /* Narrow tablet (<= 740px): staggered 2-col Creative Apps */
   @media (max-width: 740px) {
-    .tooling-head__row1 {
+    .tooling-grid {
       grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .tooling-head__blurb {
-      grid-column: 1 / -1;
-      justify-self: start;
-      max-width: 440px;
+      gap: 28px;
     }
 
     .apps-scatter {
@@ -971,21 +898,6 @@ const c = CODING_COPY[lang];
       padding-top: 84px;
       padding-bottom: 60px;
       gap: 68px;
-    }
-
-    .tooling-scatter {
-      grid-template-columns: 1fr;
-      gap: 36px;
-    }
-
-    .scatter-card--cmdkite {
-      width: 92%;
-    }
-
-    .scatter-card--mcp {
-      width: 92%;
-      margin-left: auto;
-      margin-top: 0;
     }
 
     .systems-stage {
@@ -1073,7 +985,6 @@ const c = CODING_COPY[lang];
 
   @media (prefers-reduced-motion: reduce) {
     .art-frame,
-    .tile-inline,
     .sys-photo--real :global(img),
     .companion-chip {
       transition: none;
