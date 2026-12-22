@@ -5,14 +5,15 @@ import PillButton from '../PillButton.astro';
 import CmdcIslandVisual from '../coding/CmdcIslandVisual.astro';
 import PdfTranslatorVisual from '../coding/PdfTranslatorVisual.astro';
 import PixelGridCardVisual from '../coding/PixelGridCardVisual.astro';
+import ScarecrowVisual from '../coding/ScarecrowVisual.astro';
+import TactVisual from '../coding/TactVisual.astro';
+import LogojamVisual from '../coding/LogojamVisual.astro';
+import OpenblockitVisual from '../coding/OpenblockitVisual.astro';
 import { UI, localizePath, type Lang } from '../../data/i18n';
 import { CODING_COPY } from '../../data/coding';
 
 import imgCmdkite from '../../assets/images/coding/02-cmdkite.jpg';
 import imgMcp from '../../assets/images/coding/03-mcp.jpg';
-import imgScarecrow from '../../assets/images/coding/06-scarecrow.jpg';
-import imgLogojam from '../../assets/images/coding/07-logojam.jpg';
-import imgBlockit from '../../assets/images/coding/08-blockit.jpg';
 import imgIkarosWeb from '../../assets/images/coding/real-ikaros-web.png';
 import imgGypriWeb from '../../assets/images/coding/real-gypri-web.png';
 
@@ -244,7 +245,7 @@ const c = CODING_COPY[lang];
     </section>
 
     <!-- ============================================================
-         CHAPTER 03 — CREATIVE APPS (SCATTERED EDITORIAL TRIO)
+         CHAPTER 03 — CREATIVE APPS (STAGGERED EDITORIAL QUARTET)
          ============================================================ -->
     <section class="band-apps">
       <div class="apps-head">
@@ -261,18 +262,10 @@ const c = CODING_COPY[lang];
             href={c.scarecrowHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="art-frame art-frame--app media-frame media-zoom"
+            class="art-frame art-frame--app media-frame"
             aria-label={c.scarecrowTitle}
           >
-            <Picture
-              src={imgScarecrow}
-              alt="Spatial architectural 3D still life of floating ceramic tiles, glass planes, and glowing orange cubes representing Scarecrow"
-              formats={['avif', 'webp']}
-              widths={[400, 720, 1024]}
-              sizes="(max-width: 809px) 100vw, 420px"
-              loading="lazy"
-              decoding="async"
-            />
+            <ScarecrowVisual />
           </a>
           <div class="app-meta">
             <span class="scatter-tag">{c.scarecrowMeta}</span>
@@ -282,23 +275,33 @@ const c = CODING_COPY[lang];
           </div>
         </article>
 
+        <article class="app-card app-card--tact">
+          <a
+            href={c.tactHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="art-frame art-frame--app media-frame"
+            aria-label={c.tactTitle}
+          >
+            <TactVisual />
+          </a>
+          <div class="app-meta">
+            <span class="scatter-tag">{c.tactMeta}</span>
+            <h3 class="scatter-title">{c.tactTitle}</h3>
+            <p class="scatter-desc">{c.tactDesc}</p>
+            <PillButton href={c.tactHref} label={c.githubLabel} variant="link" external />
+          </div>
+        </article>
+
         <article class="app-card app-card--logojam">
           <a
             href={c.logojamHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="art-frame art-frame--app media-frame media-zoom"
+            class="art-frame art-frame--app media-frame"
             aria-label={c.logojamTitle}
           >
-            <Picture
-              src={imgLogojam}
-              alt="Bauhaus 3D sculpture of obsidian cylinder, bone-white sphere, and glowing orange prism representing LOGOJAM."
-              formats={['avif', 'webp']}
-              widths={[400, 720, 1024]}
-              sizes="(max-width: 809px) 100vw, 420px"
-              loading="lazy"
-              decoding="async"
-            />
+            <LogojamVisual />
           </a>
           <div class="app-meta">
             <span class="scatter-tag">{c.logojamMeta}</span>
@@ -313,18 +316,10 @@ const c = CODING_COPY[lang];
             href={c.blockitHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="art-frame art-frame--app media-frame media-zoom"
+            class="art-frame art-frame--app media-frame"
             aria-label={c.blockitTitle}
           >
-            <Picture
-              src={imgBlockit}
-              alt="Brutalist matte-obsidian chamfered cube shield with glowing orange bar representing openblockit"
-              formats={['avif', 'webp']}
-              widths={[400, 720, 1024]}
-              sizes="(max-width: 809px) 100vw, 420px"
-              loading="lazy"
-              decoding="async"
-            />
+            <OpenblockitVisual />
           </a>
           <div class="app-meta">
             <span class="scatter-tag">{c.blockitMeta}</span>
@@ -783,7 +778,7 @@ const c = CODING_COPY[lang];
   .apps-scatter {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: clamp(16px, 2.2cqw, 28px);
+    gap: clamp(28px, 3.2cqw, 44px) clamp(20px, 2.6cqw, 36px);
     align-items: start;
   }
 
@@ -794,17 +789,21 @@ const c = CODING_COPY[lang];
   }
 
   .app-card--scarecrow {
-    grid-column: 1 / 5;
+    grid-column: 1 / 7;
+  }
+
+  .app-card--tact {
+    grid-column: 7 / 13;
+    margin-top: clamp(28px, 4.2cqw, 52px);
   }
 
   .app-card--logojam {
-    grid-column: 5 / 9;
-    margin-top: clamp(24px, 4.4cqw, 56px);
+    grid-column: 1 / 7;
   }
 
   .app-card--blockit {
-    grid-column: 9 / 13;
-    margin-top: clamp(8px, 1.4cqw, 16px);
+    grid-column: 7 / 13;
+    margin-top: clamp(24px, 3.4cqw, 42px);
   }
 
   /* ============================================================
@@ -958,7 +957,7 @@ const c = CODING_COPY[lang];
 
     .apps-scatter {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px 18px;
+      gap: 28px 18px;
     }
 
     .app-card--scarecrow {
@@ -966,16 +965,19 @@ const c = CODING_COPY[lang];
       margin-top: 0;
     }
 
-    .app-card--logojam {
+    .app-card--tact {
       grid-column: 2;
-      margin-top: 36px;
+      margin-top: 32px;
+    }
+
+    .app-card--logojam {
+      grid-column: 1;
+      margin-top: 0;
     }
 
     .app-card--blockit {
-      grid-column: 1 / -1;
-      width: 68%;
-      margin-inline: auto;
-      margin-top: 8px;
+      grid-column: 2;
+      margin-top: 32px;
     }
   }
 
@@ -1064,17 +1066,23 @@ const c = CODING_COPY[lang];
       width: 92%;
     }
 
-    .app-card--logojam {
+    .app-card--tact {
       grid-column: 1;
       width: 92%;
       margin-left: auto;
       margin-top: 0;
     }
 
+    .app-card--logojam {
+      grid-column: 1;
+      width: 92%;
+      margin-top: 0;
+    }
+
     .app-card--blockit {
       grid-column: 1;
       width: 92%;
-      margin-inline: 0;
+      margin-left: auto;
       margin-top: 0;
     }
   }

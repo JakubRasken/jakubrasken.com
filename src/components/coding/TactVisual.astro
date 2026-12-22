@@ -1,0 +1,221 @@
+---
+---
+
+<div class="tact-board" aria-hidden="true">
+  <div class="tact-topbar">
+    <span class="tact-topbar__brand">TACT</span>
+    <span class="tact-topbar__meta">D1 · R2 · WORKER</span>
+  </div>
+
+  <div class="tact-cols">
+    <!-- Column 1: Backlog -->
+    <div class="tact-col">
+      <div class="tact-col__head">
+        <span>TO DO</span>
+        <span class="tact-col__count">2</span>
+      </div>
+      <div class="tact-card">
+        <span class="tact-pill tact-pill--muted">API</span>
+        <span class="tact-card__title">D1 fractional rank</span>
+        <span class="tact-card__foot">2/3</span>
+      </div>
+      <div class="tact-card">
+        <span class="tact-card__title">R2 attachment sync</span>
+        <span class="tact-card__foot">1 file</span>
+      </div>
+    </div>
+
+    <!-- Column 2: In Progress (with mid-drag orange card + target slot) -->
+    <div class="tact-col tact-col--active">
+      <div class="tact-col__head">
+        <span>IN PROGRESS</span>
+        <span class="tact-col__count tact-col__count--accent">2</span>
+      </div>
+      <div class="tact-card tact-card--dragging">
+        <span class="tact-pill tact-pill--accent">DRAGGING</span>
+        <span class="tact-card__title">Board touch &amp; Alt-key drag</span>
+        <span class="tact-card__foot">3/4 · Due Thu</span>
+      </div>
+      <div class="tact-drop-slot"></div>
+    </div>
+
+    <!-- Column 3: Done -->
+    <div class="tact-col">
+      <div class="tact-col__head">
+        <span>DONE</span>
+        <span class="tact-col__count">2</span>
+      </div>
+      <div class="tact-card tact-card--done">
+        <span class="tact-pill tact-pill--cream">AUTH</span>
+        <span class="tact-card__title">CF Access JWT guard</span>
+      </div>
+      <div class="tact-card tact-card--done">
+        <span class="tact-card__title">Board search &amp; share</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .tact-board {
+    width: 100%;
+    height: 100%;
+    padding: 12px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: #101010;
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+
+  .tact-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #242424;
+  }
+
+  .tact-topbar__brand {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: var(--color-text);
+  }
+
+  .tact-topbar__meta {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-muted);
+  }
+
+  .tact-cols {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    align-items: start;
+  }
+
+  .tact-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 7px;
+    border-radius: 5px;
+    background-color: #161616;
+    border: 1px solid #242424;
+    height: 100%;
+  }
+
+  .tact-col--active {
+    border-color: rgba(255, 80, 0, 0.28);
+  }
+
+  .tact-col__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    color: var(--color-muted);
+    padding-bottom: 2px;
+  }
+
+  .tact-col__count {
+    font-variant-numeric: tabular-nums;
+    color: #777;
+  }
+
+  .tact-col__count--accent {
+    color: var(--color-accent);
+  }
+
+  .tact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 7px;
+    border-radius: 4px;
+    background-color: #1e1e1e;
+    border: 1px solid #2d2d2d;
+  }
+
+  .tact-card--done {
+    opacity: 0.68;
+  }
+
+  .tact-card--dragging {
+    position: relative;
+    z-index: 3;
+    background-color: #1b1410;
+    border: 1.5px solid var(--color-accent);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65);
+    transform: rotate(-2.5deg) translateY(-2px);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :global(.art-frame:hover) .tact-card--dragging {
+    transform: rotate(-1deg) translateY(-5px);
+  }
+
+  .tact-drop-slot {
+    height: 36px;
+    border-radius: 4px;
+    border: 1px dashed rgba(255, 80, 0, 0.55);
+    background-color: rgba(255, 80, 0, 0.06);
+  }
+
+  .tact-pill {
+    width: fit-content;
+    padding: 1.5px 5px;
+    border-radius: 2px;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .tact-pill--muted {
+    background-color: #2b2b2b;
+    color: #cccccc;
+  }
+
+  .tact-pill--accent {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  .tact-pill--cream {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .tact-card__title {
+    font-size: 10.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-text);
+  }
+
+  .tact-card__foot {
+    font-size: 9px;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tact-card--dragging {
+      transition: none;
+    }
+
+    :global(.art-frame:hover) .tact-card--dragging {
+      transform: rotate(-2.5deg) translateY(-2px);
+    }
+  }
+</style>

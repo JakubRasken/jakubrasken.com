@@ -44,6 +44,10 @@ export interface CodingCopy {
   scarecrowMeta: string;
   scarecrowDesc: string;
   scarecrowHref: string;
+  tactTitle: string;
+  tactMeta: string;
+  tactDesc: string;
+  tactHref: string;
   logojamTitle: string;
   logojamMeta: string;
   logojamDesc: string;
@@ -126,6 +130,11 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     scarecrowDesc:
       'Local-first spatial creative workspace where PDFs, notes, files, and fragments live together on a calm infinite canvas.',
     scarecrowHref: 'https://github.com/JakubRasken/Scarecrow',
+    tactTitle: 'Tact',
+    tactMeta: 'REACT · HONO · CLOUDFLARE D1 + R2',
+    tactDesc:
+      'Lightweight personal Kanban board served from a single Cloudflare Worker — fractional drag-and-drop ordering, labels, checklists, R2 attachments, and Access auth.',
+    tactHref: 'https://github.com/JakubRasken/tact',
     logojamTitle: 'LOGOJAM.',
     logojamMeta: 'TYPESCRIPT · SUPABASE · REALTIME',
     logojamDesc:
@@ -209,6 +218,11 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     scarecrowDesc:
       'Local-first kreativní canvas, kde PDF, poznámky, soubory i útržky žijí pohromadě na nekonečné klidné ploše.',
     scarecrowHref: 'https://github.com/JakubRasken/Scarecrow',
+    tactTitle: 'Tact',
+    tactMeta: 'REACT · HONO · CLOUDFLARE D1 + R2',
+    tactDesc:
+      'Lehká osobní Kanban nástěnka běžící z jednoho Cloudflare Workeru — drag-and-drop řazení, štítky, checklisty, přílohy v R2 a přístup přes Cloudflare Access.',
+    tactHref: 'https://github.com/JakubRasken/tact',
     logojamTitle: 'LOGOJAM.',
     logojamMeta: 'TYPESCRIPT · SUPABASE · REALTIME',
     logojamDesc:
