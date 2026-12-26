@@ -207,7 +207,7 @@ const c = CODING_COPY[lang];
     </section>
 
     <!-- ============================================================
-         CHAPTER 03 — CREATIVE APPS (REAL RUNNING APP CAPTURES)
+         CHAPTER 03 — CREATIVE APPS (TACT, SCARECROW, SPOTZERO)
          ============================================================ -->
     <section class="band-apps">
       <div class="apps-head">
@@ -219,6 +219,35 @@ const c = CODING_COPY[lang];
       </div>
 
       <div class="apps-scatter">
+        <article class="app-card app-card--tact">
+          <figure class="capture-figure">
+            <a
+              href={c.tactHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="art-frame art-frame--app media-frame media-zoom"
+              aria-label={c.tactTitle}
+            >
+              <Picture
+                src={imgTact}
+                alt="Screenshot of the running Tact Kanban board mid-drag, moving a labeled card from To Do into In Progress"
+                formats={['avif', 'webp']}
+                widths={[480, 800, 1280]}
+                sizes="(max-width: 740px) 100vw, 50vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption class="capture-caption">{c.tactCaption}</figcaption>
+          </figure>
+          <div class="app-meta">
+            <span class="scatter-tag">{c.tactMeta}</span>
+            <h3 class="scatter-title">{c.tactTitle}</h3>
+            <p class="scatter-desc">{c.tactDesc}</p>
+            <PillButton href={c.tactHref} label={c.githubLabel} variant="link" external />
+          </div>
+        </article>
+
         <article class="app-card app-card--scarecrow">
           <figure class="capture-figure">
             <a
@@ -248,32 +277,18 @@ const c = CODING_COPY[lang];
           </div>
         </article>
 
-        <article class="app-card app-card--tact">
-          <figure class="capture-figure">
-            <a
-              href={c.tactHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="art-frame art-frame--app media-frame media-zoom"
-              aria-label={c.tactTitle}
-            >
-              <Picture
-                src={imgTact}
-                alt="Screenshot of the running Tact Kanban board mid-drag, moving a labeled card from To Do into In Progress"
-                formats={['avif', 'webp']}
-                widths={[480, 800, 1280]}
-                sizes="(max-width: 740px) 100vw, 50vw"
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-            <figcaption class="capture-caption">{c.tactCaption}</figcaption>
-          </figure>
+        <!-- SpotZero (text-only until real macOS menu bar popover capture is supplied) -->
+        <article class="app-card app-card--spotzero app-card--text-only">
+          <!--
+            Pending real capture slot (mount LoopVideo.astro or <Picture> here once supplied):
+            - Loop: /media/spotzero.webm + /media/spotzero.mp4 (~4-6s muted, 1280x800 or 960x600)
+            - Poster / Still: /media/spotzero-poster.png (macOS menu bar track readout + open SpotZero popover showing playback controls, 6-playlist quick picker, and volume slider)
+          -->
           <div class="app-meta">
-            <span class="scatter-tag">{c.tactMeta}</span>
-            <h3 class="scatter-title">{c.tactTitle}</h3>
-            <p class="scatter-desc">{c.tactDesc}</p>
-            <PillButton href={c.tactHref} label={c.githubLabel} variant="link" external />
+            <span class="scatter-tag">{c.spotzeroMeta}</span>
+            <h3 class="scatter-title">{c.spotzeroTitle}</h3>
+            <p class="scatter-desc">{c.spotzeroDesc}</p>
+            <PillButton href={c.spotzeroHref} label={c.githubLabel} variant="link" external />
           </div>
         </article>
       </div>
@@ -738,13 +753,25 @@ const c = CODING_COPY[lang];
     gap: 18px;
   }
 
-  .app-card--scarecrow {
+  .app-card--tact {
     grid-column: 1 / 7;
   }
 
-  .app-card--tact {
+  .app-card--scarecrow {
     grid-column: 7 / 13;
     margin-top: clamp(28px, 4.2cqw, 52px);
+  }
+
+  .app-card--spotzero {
+    grid-column: 1 / 7;
+  }
+
+  .app-card--text-only {
+    padding: 24px;
+    border-radius: var(--radius);
+    background-color: #171717;
+    border: 1px solid #262626;
+    align-self: start;
   }
 
   /* ============================================================
@@ -870,14 +897,19 @@ const c = CODING_COPY[lang];
       gap: 28px 18px;
     }
 
-    .app-card--scarecrow {
+    .app-card--tact {
       grid-column: 1;
       margin-top: 0;
     }
 
-    .app-card--tact {
+    .app-card--scarecrow {
       grid-column: 2;
       margin-top: 32px;
+    }
+
+    .app-card--spotzero {
+      grid-column: 1 / -1;
+      margin-top: 0;
     }
   }
 
@@ -946,15 +978,22 @@ const c = CODING_COPY[lang];
       gap: 36px;
     }
 
-    .app-card--scarecrow {
-      grid-column: 1;
-      width: 100%;
-    }
-
     .app-card--tact {
       grid-column: 1;
       width: 100%;
       margin-left: 0;
+      margin-top: 0;
+    }
+
+    .app-card--scarecrow {
+      grid-column: 1;
+      width: 100%;
+      margin-top: 0;
+    }
+
+    .app-card--spotzero {
+      grid-column: 1;
+      width: 100%;
       margin-top: 0;
     }
   }

@@ -224,7 +224,7 @@ export const UI: Record<Lang, UIStrings> = {
     },
     stats: [
       { value: '05', label: 'Design Works' },
-      { value: '09', label: 'Code Builds' },
+      { value: '10', label: 'Code Builds' },
       { value: '05+', label: 'Years' },
     ],
     coding: {
@@ -493,7 +493,7 @@ export const UI: Record<Lang, UIStrings> = {
     },
     stats: [
       { value: '05', label: 'Designů' },
-      { value: '09', label: 'Kódových projektů' },
+      { value: '10', label: 'Kódových projektů' },
       { value: '05+', label: 'Let' },
     ],
     coding: {

@@ -54,6 +54,10 @@ export interface CodingCopy {
   tactDesc: string;
   tactCaption: string;
   tactHref: string;
+  spotzeroTitle: string;
+  spotzeroMeta: string;
+  spotzeroDesc: string;
+  spotzeroHref: string;
   ctaLine1: string;
   ctaBlurb: string;
   ctaButton: string;
@@ -130,7 +134,7 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     pdfHref: 'https://github.com/JakubRasken/pdf-translator',
     appsHeading: 'CREATIVE APPS',
     appsBlurb:
-      'LOCAL-FIRST CANVAS WORKSPACES AND PERSONAL PRODUCTIVITY TOOLS BUILT FROM FIRST SKETCH TO WORKING SOFTWARE.',
+      'LOCAL-FIRST WORKSPACES, PERSONAL KANBAN BOARDS, AND NATIVE MACOS UTILITIES BUILT FROM FIRST SKETCH TO WORKING SOFTWARE.',
     scarecrowTitle: 'Scarecrow',
     scarecrowMeta: 'TAURI 2 · REACT · TS · SQLITE',
     scarecrowDesc:
@@ -145,6 +149,11 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     tactCaption:
       'Running Tact board mid-drag: moving a labeled card from To Do into In Progress with its ghost slot left behind.',
     tactHref: 'https://github.com/JakubRasken/tact',
+    spotzeroTitle: 'SpotZero',
+    spotzeroMeta: 'SWIFT · APPKIT · MACOS MENU BAR',
+    spotzeroDesc:
+      'Lightweight macOS menu bar Spotify app — event-driven playback control, 6-playlist quick picker, and Spotify-only volume slider at 0% idle CPU.',
+    spotzeroHref: 'https://github.com/JakubRasken/spotzero',
     ctaLine1: 'HAVE AN IDEA?',
     ctaBlurb:
       'LOOKING FOR CUSTOM AI TOOLING, AN AGENT WORKFLOW, OR A SHARP PRODUCT BUILT END-TO-END?',
@@ -220,7 +229,7 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     pdfHref: 'https://github.com/JakubRasken/pdf-translator',
     appsHeading: 'KREATIVNÍ APPKY',
     appsBlurb:
-      'LOCAL-FIRST KREATIVNÍ PLÁTNA A OSOBNÍ NÁSTROJE POSTAVENÉ OD PRVNÍHO NÁVRHU AŽ PO FUNKČNÍ APLIKACI.',
+      'LOCAL-FIRST PLÁTNA, OSOBNÍ KANBAN NÁSTĚNKY A NATIVNÍ MACOS UTILITY POSTAVENÉ OD PRVNÍHO NÁVRHU AŽ PO FUNKČNÍ SOFTWARE.',
     scarecrowTitle: 'Scarecrow',
     scarecrowMeta: 'TAURI 2 · REACT · TS · SQLITE',
     scarecrowDesc:
@@ -235,6 +244,11 @@ export const CODING_COPY: Record<Lang, CodingCopy> = {
     tactCaption:
       'Spuštěná nástěnka Tact během přesunu: přetažení karty se štítkem z To Do do In Progress se zobrazením původní pozice.',
     tactHref: 'https://github.com/JakubRasken/tact',
+    spotzeroTitle: 'SpotZero',
+    spotzeroMeta: 'SWIFT · APPKIT · MACOS MENU BAR',
+    spotzeroDesc:
+      'Lehká macOS menu bar aplikace pro Spotify — ovládání přehrávání, rychlý výběr 6 playlistů a vlastní ovládání hlasitosti Spotify s 0 % CPU v klidu.',
+    spotzeroHref: 'https://github.com/JakubRasken/spotzero',
     ctaLine1: 'MÁTE NÁPAD?',
     ctaBlurb:
       'POTŘEBUJETE VLASTNÍ AI NÁSTROJ, AGENTNÍ WORKFLOW NEBO SILNÝ WEBOVÝ PRODUKT OD NÁPADU DO PROVOZU?',

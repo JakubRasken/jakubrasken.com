@@ -24,7 +24,7 @@ export const SITE = {
 
 export const STATS = [
   { value: '05', label: 'Design Works' },
-  { value: '09', label: 'Code Builds' },
+  { value: '10', label: 'Code Builds' },
   { value: '05+', label: 'Years' },
 ];
 
