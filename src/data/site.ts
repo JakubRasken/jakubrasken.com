@@ -14,7 +14,7 @@ export const SITE = {
     'Building bold logos, brand identities, and AI-first software — from first sketch to production. Independent designer & developer based in Brno.',
   url: 'https://jakubrasken.com',
   ogImage: '/og-image.png',
-  email: 'jakub.rasken@gmail.com',
+  email: 'hi@jakubrasken.com',
   phone: '+420 607 490 785',
   linkedin: 'https://www.linkedin.com/in/jakub-raska',
   github: 'https://github.com/JakubRasken',
@@ -99,8 +99,6 @@ export const ARCHIVE_ITEMS: ArchiveItem[] = [
 ];
 
 export const ABOUT = {
-  periodStart: '2007',
-  periodEnd: 'Present',
   portrait,
   portraitAlt: 'Jakub "Rasken" Raška portrait',
   bio: "Interfaces designer, Creative Director at Company.co (16'—present). Co-founder of 1988, a hardware art focused company.",

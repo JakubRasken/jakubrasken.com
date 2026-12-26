@@ -129,7 +129,6 @@ export interface UIStrings {
   about: {
     pageTitle: string;
     statusLocation: string;
-    periodLabel: string;
     availability: string;
     heroLine1: string;
     heroAccent: string;
@@ -246,13 +245,12 @@ export const UI: Record<Lang, UIStrings> = {
     about: {
       pageTitle: 'About — Jakub "Rasken" Raška',
       statusLocation: 'BRNO / KOPŘIVNICE, CZECHIA',
-      periodLabel: '2007 — PRESENT',
       availability: 'REMOTE & HYBRID',
       heroLine1: 'DESIGNING IDENTITIES.',
       heroAccent: 'AI-FIRST',
       heroLine2: 'ENGINEERING.',
       portraitCaption: 'JAKUB "RASKEN" RAŠKA',
-      portraitSub: 'Computer Science · FI MUNI · Born 31. 3. 2007',
+      portraitSub: 'Computer Science · FI MUNI',
       manifesto:
         'Programming & Application Development student at FI MUNI combining AI-first engineering with a sharp eye for UI, web, and logo design. Instead of waiting for off-the-shelf solutions, I build custom tooling around coding agents, automate complex workflows, and ship products from first sketch all the way into production.',
       getInTouch: 'Get in Touch',
@@ -516,13 +514,12 @@ export const UI: Record<Lang, UIStrings> = {
     about: {
       pageTitle: 'O mně — Jakub "Rasken" Raška',
       statusLocation: 'BRNO / KOPŘIVNICE',
-      periodLabel: '2007 — SOUČASNOST',
       availability: 'REMOTE & HYBRID',
       heroLine1: 'TVOŘÍM IDENTITY.',
       heroAccent: 'AI-FIRST',
       heroLine2: 'VÝVOJ.',
       portraitCaption: 'JAKUB "RASKEN" RAŠKA',
-      portraitSub: 'Programování a vývoj aplikací · FI MUNI · nar. 31. 3. 2007',
+      portraitSub: 'Programování a vývoj aplikací · FI MUNI',
       manifesto:
         'Student Programování a vývoje aplikací na FI MUNI, který propojuje AI-first vývoj se silným citem pro UI, web & logo design. Místo čekání na hotová řešení stavím vlastní nástroje kolem coding agentů, automatizuji složité workflow a dotahuji produkty od nápadu až do reálného provozu.',
       getInTouch: 'Napište mi',
