@@ -105,6 +105,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
                   {project.cover && (
                     <Picture
                       src={project.cover.src}
+                      lang="en"
                       alt={project.cover.alt}
                       formats={['avif', 'webp']}
                       widths={[480, 800, 1200, 1600]}
@@ -149,6 +150,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
                   <div class="archive__media media-frame media-zoom">
                     <Picture
                       src={item.image}
+                      lang="en"
                       alt={item.alt}
                       formats={['avif', 'webp']}
                       width={fallbackWidth(item.image, 640)}
@@ -171,6 +173,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
                   <div class="archive__media media-frame">
                     <Picture
                       src={item.image}
+                      lang="en"
                       alt={item.alt}
                       formats={['avif', 'webp']}
                       width={fallbackWidth(item.image, 640)}
@@ -402,7 +405,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     line-height: 1.35;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-text);
+    color: var(--color-bg);
   }
 
   .recent__grid {
@@ -438,7 +441,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-text);
+    color: var(--color-bg);
   }
 
   .recent-card__media {
@@ -459,12 +462,6 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
   .recent-card__media:focus-visible :global(img) {
     filter: grayscale(0%);
     transform: scale(1.03);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .recent-card__media :global(img) {
-      transition: none;
-    }
   }
 
   @media (max-width: 1080px) {
@@ -652,6 +649,19 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
     .archive__grid {
       grid-template-columns: 1fr;
       gap: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .recent-card__media :global(img) {
+      transition: none;
+    }
+
+    .recent-card__media:hover :global(img),
+    .recent-card__media:focus-visible :global(img),
+    .archive__link:hover .archive__arrow,
+    .archive__link:focus-visible .archive__arrow {
+      transform: none;
     }
   }
 </style>
