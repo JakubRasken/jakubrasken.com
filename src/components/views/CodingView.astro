@@ -20,7 +20,7 @@ const t = UI[lang];
 const c = CODING_COPY[lang];
 ---
 
-<BaseLayout lang={lang} title={t.coding.pageTitle} description={t.siteDescription}>
+<BaseLayout lang={lang} title={t.coding.pageTitle} description={t.coding.pageDescription}>
   <div class="coding container">
     <!-- ============================================================
          CHAPTER 01 — AI-FIRST / DEV TOOLING
@@ -32,7 +32,7 @@ const c = CODING_COPY[lang];
     <section class="band-tooling">
       <div class="tooling-head">
         <div class="tooling-head__row1">
-          <h1 class="tooling-head__word tooling-head__word--first">
+          <h1 aria-label={`${c.heroLine1} ${c.heroLine2}`} class="tooling-head__word tooling-head__word--first">
             <span class="band-index">01</span>
             <span>{c.heroLine1}</span>
           </h1>
@@ -40,7 +40,7 @@ const c = CODING_COPY[lang];
         </div>
 
         <div class="tooling-head__row2">
-          <span class="tooling-head__word tooling-head__word--second">{c.heroLine2}</span>
+          <span aria-hidden="true" class="tooling-head__word tooling-head__word--second">{c.heroLine2}</span>
         </div>
       </div>
 
@@ -102,6 +102,12 @@ const c = CODING_COPY[lang];
          ============================================================ -->
     <section class="band-systems">
       <div class="systems-stage">
+        <!-- Monumental Center Anchor Headline -->
+        <div class="systems-banner">
+          <span class="band-index">02</span>
+          <h2 class="systems-banner__title">{c.systemsHeading}</h2>
+        </div>
+
         <p class="kicker-blurb systems-note systems-note--tl">{c.systemsNoteLeft}</p>
 
         <!-- Real live screenshot: ikaroscansat.cz/simulator.html -->
@@ -165,12 +171,6 @@ const c = CODING_COPY[lang];
             <PillButton href={c.gypriHref} label={c.githubLabel} variant="link" external />
           </div>
         </article>
-
-        <!-- Monumental Center Anchor Headline -->
-        <div class="systems-banner">
-          <span class="band-index">02</span>
-          <h2 class="systems-banner__title">{c.systemsHeading}</h2>
-        </div>
 
         <!-- openairdrop (text-only until real macOS AirDrop picker loop + poster still are supplied) -->
         <article class="sys-tile sys-tile--airdrop sys-tile--text-only">

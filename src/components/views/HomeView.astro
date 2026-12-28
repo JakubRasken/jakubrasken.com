@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import { fallbackWidth } from '../../utils/fallbackWidth';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DotGrid from '../DotGrid.astro';
 import PillButton from '../PillButton.astro';
@@ -150,6 +151,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
                       src={item.image}
                       alt={item.alt}
                       formats={['avif', 'webp']}
+                      width={fallbackWidth(item.image, 640)}
                       widths={[360, 640, 960]}
                       sizes="(max-width: 540px) 100vw, (max-width: 940px) 50vw, 33vw"
                       loading="lazy"
@@ -171,6 +173,7 @@ const homeProjects = PROJECTS.filter((p) => p.featuredOnHome || p.featuredOnMobi
                       src={item.image}
                       alt={item.alt}
                       formats={['avif', 'webp']}
+                      width={fallbackWidth(item.image, 640)}
                       widths={[360, 640, 960]}
                       sizes="(max-width: 540px) 100vw, (max-width: 940px) 50vw, 33vw"
                       loading="lazy"

@@ -73,7 +73,7 @@ const structuredData = {
     <meta name="description" content={description} />
     <meta name="author" content='Jakub "Rasken" Raška (JakubRasken)' />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={canonicalURL} />
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     {
       !noindex && (
@@ -133,10 +133,12 @@ const structuredData = {
     <meta property="og:site_name" content='Jakub "Rasken" Raška' />
     <meta property="og:locale" content={lang === 'cz' ? 'cs_CZ' : 'en_US'} />
     <meta property="og:locale:alternate" content={lang === 'cz' ? 'en_US' : 'cs_CZ'} />
-    <meta property="og:url" content={canonicalURL} />
+    {!noindex && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1895" />
+    <meta property="og:image:height" content="878" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
