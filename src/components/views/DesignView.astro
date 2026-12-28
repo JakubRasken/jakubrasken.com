@@ -41,6 +41,7 @@ const sortedProjects = [...PROJECTS].sort((a, b) => Number(b.year) - Number(a.ye
                 {project.cover ? (
                   <Picture
                     src={project.cover.src}
+                    lang="en"
                     alt={project.cover.alt}
                     formats={['avif', 'webp']}
                     width={fallbackWidth(project.cover.src, 768)}

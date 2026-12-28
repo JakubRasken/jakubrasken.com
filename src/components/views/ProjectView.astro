@@ -55,6 +55,7 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
           <div class="case-row-two__left media-frame" style={coverLqip}>
             <Picture
               src={project.cover.src}
+              lang="en"
               alt={project.cover.alt}
               formats={['avif', 'webp']}
               width={fallbackWidth(project.cover.src, 1200)}
@@ -68,6 +69,7 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
           <div class="case-row-two__right media-frame" style={topRightLqip}>
             <Picture
               src={project.topRight.src}
+              lang="en"
               alt={project.topRight.alt}
               formats={['avif', 'webp']}
               width={fallbackWidth(project.topRight.src, 720)}
@@ -94,6 +96,7 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
         <div class="case-full media-frame" style={fullWidthLqip}>
           <Picture
             src={project.fullWidth.src}
+            lang="en"
             alt={project.fullWidth.alt}
             formats={['avif', 'webp']}
             width={fallbackWidth(project.fullWidth.src, 1440)}
@@ -113,6 +116,7 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
           <div class="case-row-two__left media-frame" style={bottomLeftLqip}>
             <Picture
               src={project.bottomRow[0].src}
+              lang="en"
               alt={project.bottomRow[0].alt}
               formats={['avif', 'webp']}
               width={fallbackWidth(project.bottomRow[0].src, 1200)}
@@ -125,6 +129,7 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
           <div class="case-row-two__right media-frame" style={bottomRightLqip}>
             <Picture
               src={project.bottomRow[1].src}
+              lang="en"
               alt={project.bottomRow[1].alt}
               formats={['avif', 'webp']}
               width={fallbackWidth(project.bottomRow[1].src, 800)}

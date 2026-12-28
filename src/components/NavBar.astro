@@ -74,6 +74,7 @@ const czHref = getAlternatePath(Astro.url.pathname, 'cz');
   class="menu-drawer"
   aria-label={t.nav.primaryNav}
   aria-hidden="true"
+  inert
   data-menu-drawer
 >
   <div class="menu-drawer__top">
@@ -174,13 +175,13 @@ const czHref = getAlternatePath(Astro.url.pathname, 'cz');
     --nav-pill-fg: var(--color-text);
   }
 
-  .navbar.is-hidden {
+  .navbar.is-hidden:not(:focus-within) {
     transform: translateY(-76px);
     opacity: 0;
   }
 
-  .navbar.is-hidden .navbar__logo,
-  .navbar.is-hidden .navbar__actions {
+  .navbar.is-hidden:not(:focus-within) .navbar__logo,
+  .navbar.is-hidden:not(:focus-within) .navbar__actions {
     pointer-events: none;
   }
 
@@ -344,6 +345,8 @@ const czHref = getAlternatePath(Astro.url.pathname, 'cz');
     right: 0;
     z-index: 100;
     width: min(385px, 100vw);
+    max-height: 100dvh;
+    overflow-y: auto;
     background-color: var(--color-accent);
     color: var(--color-bg);
     border-bottom-left-radius: var(--radius);
@@ -547,12 +550,16 @@ const czHref = getAlternatePath(Astro.url.pathname, 'cz');
   const backdrop = document.querySelector<HTMLElement>('[data-menu-backdrop]');
   const links = document.querySelectorAll<HTMLAnchorElement>('[data-menu-link]');
 
+  const background = document.querySelectorAll<HTMLElement>('body > header, body > main, body > footer');
   let menuOpen = false;
 
   function setMenuOpen(open: boolean) {
     if (!drawer || !toggle || !backdrop) return;
     menuOpen = open;
     drawer.classList.toggle('is-open', open);
+    background.forEach((element) => { element.inert = open; });
+    if (!open) toggle.focus({ preventScroll: true });
+    drawer.inert = !open;
     drawer.setAttribute('aria-hidden', String(!open));
     toggle.setAttribute('aria-expanded', String(open));
     if (open) {
@@ -576,7 +583,6 @@ const czHref = getAlternatePath(Astro.url.pathname, 'cz');
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && menuOpen) {
       setMenuOpen(false);
-      toggle?.focus();
     }
   });
 

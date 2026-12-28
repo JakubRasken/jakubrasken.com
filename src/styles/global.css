@@ -155,3 +155,10 @@ a:hover .media-zoom img,
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
+
+[data-nav-surface="orange"] :focus-visible,
+.menu-drawer :focus-visible,
+.is-on-orange:focus-visible,
+.is-on-orange :focus-visible {
+  outline-color: var(--color-bg);
+}
