@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import { fallbackWidth } from '../../utils/fallbackWidth';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PreFooter from '../PreFooter.astro';
 import { getProjectCopy, type Project } from '../../data/projects';
@@ -25,7 +26,7 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
   ]);
 ---
 
-<BaseLayout lang={lang} title={project.pageTitle} description={t.siteDescription}>
+<BaseLayout lang={lang} title={project.pageTitle} description={copy.pageDescription}>
   <article class="case-study container">
     <!-- Header -->
     <header class="case-header">
@@ -56,8 +57,9 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
               src={project.cover.src}
               alt={project.cover.alt}
               formats={['avif', 'webp']}
+              width={fallbackWidth(project.cover.src, 1200)}
               widths={[480, 800, 1200, 1600]}
-              sizes="(max-width: 809px) 100vw, 57vw"
+              sizes="(max-width: 580px) 100vw, 57vw"
               loading="eager"
               fetchpriority="high"
               decoding="async"
@@ -68,8 +70,9 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
               src={project.topRight.src}
               alt={project.topRight.alt}
               formats={['avif', 'webp']}
+              width={fallbackWidth(project.topRight.src, 720)}
               widths={[400, 720, 1080]}
-              sizes="(max-width: 809px) 100vw, 42vw"
+              sizes="(max-width: 580px) 100vw, 42vw"
               loading="eager"
               fetchpriority="high"
               decoding="async"
@@ -93,6 +96,7 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
             src={project.fullWidth.src}
             alt={project.fullWidth.alt}
             formats={['avif', 'webp']}
+            width={fallbackWidth(project.fullWidth.src, 1440)}
             widths={[640, 1024, 1440, 1920]}
             sizes="100vw"
             loading="lazy"
@@ -111,8 +115,9 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
               src={project.bottomRow[0].src}
               alt={project.bottomRow[0].alt}
               formats={['avif', 'webp']}
+              width={fallbackWidth(project.bottomRow[0].src, 1200)}
               widths={[480, 800, 1200, 1600]}
-              sizes="(max-width: 809px) 100vw, 57vw"
+              sizes="(max-width: 580px) 100vw, 57vw"
               loading="lazy"
               decoding="async"
             />
@@ -122,8 +127,9 @@ const [coverLqip, topRightLqip, fullWidthLqip, bottomLeftLqip, bottomRightLqip] 
               src={project.bottomRow[1].src}
               alt={project.bottomRow[1].alt}
               formats={['avif', 'webp']}
+              width={fallbackWidth(project.bottomRow[1].src, 800)}
               widths={[480, 800, 1200]}
-              sizes="(max-width: 809px) 100vw, 42vw"
+              sizes="(max-width: 580px) 100vw, 42vw"
               loading="lazy"
               decoding="async"
             />

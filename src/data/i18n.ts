@@ -113,10 +113,12 @@ export interface UIStrings {
   stats: Array<{ value: string; label: string }>;
   coding: {
     pageTitle: string;
+    pageDescription: string;
     heading: string;
   };
   design: {
     pageTitle: string;
+    pageDescription: string;
     heading: string;
     seeProject: string;
     seeProjectAria: (title: string) => string;
@@ -128,6 +130,7 @@ export interface UIStrings {
   };
   about: {
     pageTitle: string;
+    pageDescription: string;
     statusLocation: string;
     availability: string;
     heroLine1: string;
@@ -157,6 +160,7 @@ export interface UIStrings {
   };
   form: {
     pageTitle: string;
+    pageDescription: string;
     heading: string;
     nameLabel: string;
     namePlaceholder: string;
@@ -229,10 +233,12 @@ export const UI: Record<Lang, UIStrings> = {
     ],
     coding: {
       pageTitle: 'Coding & Engineering — Jakub "Rasken" Raška',
+      pageDescription: 'Explore Jakub Raška’s developer tools, engineering projects and apps, including the IKAROS CanSat simulator, Tact and SpotZero.',
       heading: 'CODING',
     },
     design: {
       pageTitle: 'Logo & Brand Design — Jakub "Rasken" Raška',
+      pageDescription: 'Browse logos, visual identities and editorial design by Jakub Raška, from the ADAMAX mark to the custom typeface for Geschieden.',
       heading: 'DESIGN',
       seeProject: 'See Project',
       seeProjectAria: (title) => `See ${title} project`,
@@ -244,6 +250,7 @@ export const UI: Record<Lang, UIStrings> = {
     },
     about: {
       pageTitle: 'About — Jakub "Rasken" Raška',
+      pageDescription: 'Meet Jakub Raška, a logo designer and developer based in Brno. Explore his experience, skills, education and interests outside work.',
       statusLocation: 'BRNO / KOPŘIVNICE, CZECHIA',
       availability: 'REMOTE & HYBRID',
       heroLine1: 'DESIGNING IDENTITIES.',
@@ -428,6 +435,7 @@ export const UI: Record<Lang, UIStrings> = {
     },
     form: {
       pageTitle: 'Work With Me — Jakub "Rasken" Raška',
+      pageDescription: 'Contact Jakub Raška about a design or development project. Share your idea and contact details using the project form.',
       heading: 'WORK WITH ME',
       nameLabel: 'Name',
       namePlaceholder: 'Your name',
@@ -498,10 +506,12 @@ export const UI: Record<Lang, UIStrings> = {
     ],
     coding: {
       pageTitle: 'Vývoj & Kód — Jakub "Rasken" Raška',
+      pageDescription: 'Prohlédněte si vývojářské nástroje a aplikace Jakuba Rašky včetně simulátoru IKAROS CanSat a aplikací Tact a SpotZero.',
       heading: 'KÓDOVÁNÍ',
     },
     design: {
       pageTitle: 'Logo & Brand Design — Jakub "Rasken" Raška',
+      pageDescription: 'Prohlédněte si loga, vizuální identity a editorial design od Jakuba Rašky, od značky ADAMAX po vlastní písmo pro Geschieden.',
       heading: 'DESIGN',
       seeProject: 'Zobrazit projekt',
       seeProjectAria: (title) => `Zobrazit projekt ${title}`,
@@ -513,6 +523,7 @@ export const UI: Record<Lang, UIStrings> = {
     },
     about: {
       pageTitle: 'O mně — Jakub "Rasken" Raška',
+      pageDescription: 'Seznamte se s Jakubem Raškou, designérem a vývojářem z Brna. Podívejte se na jeho zkušenosti, dovednosti, vzdělání a zájmy.',
       statusLocation: 'BRNO / KOPŘIVNICE',
       availability: 'REMOTE & HYBRID',
       heroLine1: 'TVOŘÍM IDENTITY.',
@@ -697,6 +708,7 @@ export const UI: Record<Lang, UIStrings> = {
     },
     form: {
       pageTitle: 'Spolupráce — Jakub "Rasken" Raška',
+      pageDescription: 'Máte zájem o spolupráci s Jakubem Raškou na designu nebo vývoji? Popište svůj projekt a zanechte na sebe kontakt.',
       heading: 'SPOLUPRÁCE',
       nameLabel: 'Jméno',
       namePlaceholder: 'Vaše jméno',

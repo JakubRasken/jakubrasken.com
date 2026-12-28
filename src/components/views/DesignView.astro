@@ -1,5 +1,6 @@
 ---
 import { Picture } from 'astro:assets';
+import { fallbackWidth } from '../../utils/fallbackWidth';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PillButton from '../PillButton.astro';
 import { PROJECTS, getProjectCopy } from '../../data/projects';
@@ -14,7 +15,7 @@ const t = UI[lang];
 const sortedProjects = [...PROJECTS].sort((a, b) => Number(b.year) - Number(a.year));
 ---
 
-<BaseLayout lang={lang} title={t.design.pageTitle} description={t.siteDescription}>
+<BaseLayout lang={lang} title={t.design.pageTitle} description={t.design.pageDescription}>
   <section class="works container">
     <h1 class="works__heading display-h1">{t.design.heading}</h1>
 
@@ -42,6 +43,7 @@ const sortedProjects = [...PROJECTS].sort((a, b) => Number(b.year) - Number(a.ye
                     src={project.cover.src}
                     alt={project.cover.alt}
                     formats={['avif', 'webp']}
+                    width={fallbackWidth(project.cover.src, 768)}
                     widths={[480, 768, 1200]}
                     sizes={
                       isFeaturedRow

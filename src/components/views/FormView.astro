@@ -13,7 +13,7 @@ const { lang = 'en' } = Astro.props;
 const t = UI[lang];
 ---
 
-<BaseLayout lang={lang} title={t.form.pageTitle} description={t.siteDescription} showFooter={false}>
+<BaseLayout lang={lang} title={t.form.pageTitle} description={t.form.pageDescription} showFooter={false}>
   <section class="form-page">
     <DotGrid vignette />
 

@@ -37,6 +37,7 @@ export interface ProjectImage {
 export interface ProjectCopy {
   category: string;
   services: string;
+  pageDescription: string;
   intro: string;
   info: string;
 }
@@ -48,6 +49,7 @@ export interface Project {
   category: string;
   year: string;
   services: string;
+  pageDescription: string;
   intro: string;
   info: string;
   cz: ProjectCopy;
@@ -65,6 +67,7 @@ export function getProjectCopy(project: Project, lang: Lang): ProjectCopy {
   return {
     category: project.category,
     services: project.services,
+    pageDescription: project.pageDescription,
     intro: project.intro,
     info: project.info,
   };
@@ -78,12 +81,14 @@ export const PROJECTS: Project[] = [
     category: 'Brand Identity',
     year: '2026',
     services: 'Brand Identity / Logo Design',
+    pageDescription: 'The ADAMAX logo hides all six letters of the name in a geometric mark built from triangles and 30° angles.',
     intro:
       'A bold logo and complete brand identity system designed to give ADAMAX an unmistakable visual presence from day one.',
     info: 'For ADAMAX, I built an abstract geometric mark from triangles and 30° angles that subtly conceals every letter of A\u2011D\u2011A\u2011M\u2011A\u2011X while evoking both a mountain peak (ambition) and a forward arrow (progress). Avoiding an overly glossy look, the identity pairs Cosmic Octo Bold for the wordmark with Commissioner for editorial typography and a high-contrast deep navy and electric mint palette.',
     cz: {
       category: 'Vizuální identita',
       services: 'Vizuální identita / Tvorba loga',
+      pageDescription: 'Logo ADAMAX ukrývá všech šest písmen názvu v geometrické značce složené z trojúhelníků a úhlů 30°.',
       intro:
         'Výrazné logo a kompletní vizuální identita navržená tak, aby značka ADAMAX od prvního dne bez problému vyčnívala.',
       info: 'Pro ADAMAX jsem vytvořil abstraktní geometrickou značku postavenou na trojúhelnících a 30° úhlech, ve které jsou skryta všechna písmena A\u2011D\u2011A\u2011M\u2011A\u2011X a která zároveň připomíná horu (cíl) i šipku vpřed (pokrok). Identita se záměrně vyhýbá „plastic“ vzhledu a kombinuje písmo Cosmic Octo Bold s písmem Commissioner a kontrastní paletou tmavě modré a mátové.',
@@ -111,12 +116,14 @@ export const PROJECTS: Project[] = [
     category: 'Brand Identity',
     year: '2026',
     services: 'Brand Identity / Logo Design',
+    pageDescription: 'Explore the logo and visual identity for Gypri Dílna, a school workshop, with examples of the branding in print.',
     intro:
       'This project involved developing a thoughtful and engaging branding to move the workshop to its new chapter.',
     info: 'For the Gypri Dílna branding project, I took a holistic approach to exhibition curation and art direction. By carefully selecting and arranging the artworks, we aimed to create a balanced and immersive environment.',
     cz: {
       category: 'Vizuální identita',
       services: 'Vizuální identita / Tvorba loga',
+      pageDescription: 'Logo a vizuální identita školní dílny Gypri Dílna s ukázkami použití značky na tiskovinách.',
       intro:
         'Součástí projektu byla tvorba promyšleného a výrazného brandingu, který posouvá školní dílnu do nové kapitoly.',
       info: 'K brandingu Gypri Dílny jsem přistoupil komplexně — od loga přes tiskoviny až po vizuální jazyk digitálních rozhraní. Výsledkem je ucelená, moderní a okamžitě rozpoznatelná identita.',
@@ -138,12 +145,14 @@ export const PROJECTS: Project[] = [
     category: 'Logo Design',
     year: '2024',
     services: 'Logo Design',
+    pageDescription: 'See how the IKAROS CanSat team uses its logo on team shirts and in the field.',
     intro:
       "For this project, I've worked closely with the team to deliver a creative solution that aligned with their vision.",
     info: 'In this logo design project, we explored a range of concepts to capture the essence of the brand. The goal was to create a versatile and modern identity that would resonate with them while maintaining a consistent look across various applications such as those cool t-shirts.',
     cz: {
       category: 'Tvorba loga',
       services: 'Tvorba loga',
+      pageDescription: 'Podívejte se, jak tým IKAROS CanSat používá své logo na týmových tričkách i v terénu.',
       intro:
         'Na tomto projektu jsem úzce spolupracoval s celým týmem, abychom vytvořili kreativní řešení přesně podle jejich vize.',
       info: 'Při návrhu loga jsme prozkoumali řadu konceptů, abychom vystihli podstatu celého projektu. Cílem bylo vytvořit moderní a univerzální identitu, která tým reprezentuje a skvěle funguje napříč různými aplikacemi — včetně týmových triček.',
@@ -165,12 +174,14 @@ export const PROJECTS: Project[] = [
     category: 'Brand Identity',
     year: '2023',
     services: 'Brand Identity / Motion',
+    pageDescription: 'A visual identity concept for H23, a fictional Web3 agency, combining clean lines, monochrome graphics and orange accents.',
     intro:
       "H23 emerges in the digital realm as a cutting-edge Web3 agency, characterized by its minimalist, modern, and high-tech ethos. This fictional branding project encapsulates H23's mission to revolutionize the Web3 space with innovative solutions, sleek designs, and futuristic technology.",
     info: "The H23 project was embarked upon to establish a distinctive brand presence in the burgeoning Web3 industry. With a focus on blockchain technology, cryptocurrency, and NFTs, H23 positions itself as a leader in delivering next-generation digital experiences. The brand identity mirrors the agency's forward-thinking approach, incorporating clean lines, a monochromatic color scheme, and high-tech imagery to convey sophistication and innovation.",
     cz: {
       category: 'Vizuální identita',
       services: 'Vizuální identita / Motion',
+      pageDescription: 'Návrh vizuální identity fiktivní Web3 agentury H23 spojuje čisté linie, monochromatickou grafiku a oranžové detaily.',
       intro:
         'H23 vstupuje do digitálního světa jako minimalistická, moderní a technologicky pokroková Web3 agentura. Tento konceptuální branding vystihuje její zaměření na čistý design a budoucnost technologií.',
       info: 'Cílem projektu H23 bylo vytvořit výraznou vizuální identitu pro moderní Web3 prostředí. Identita odráží progresivní přístup agentury prostřednictvím čistých linií, kontrastní monochromatické palety s oranžovým akcentem a precizních digitálních detailů.',
@@ -192,12 +203,14 @@ export const PROJECTS: Project[] = [
     category: 'Editorial Design',
     year: '2021',
     services: 'Editorial Design / Type Design',
+    pageDescription: 'Explore the editorial design of Geschieden and the custom typeface created for the publication.',
     intro:
       'In this project, we aimed to blend visual aesthetics with clear, impactful communication.',
     info: 'Geschieden was a project centered on editorial design, paired with custom typeface creation. The challenge was to design a cohesive reading experience while pushing the boundaries of typographic expression. Each design decision was made to support the content while delivering a bold, contemporary look. The result was an editorial piece that seamlessly integrated form and function, showcasing the power of type in conveying the narrative’s tone and message.',
     cz: {
       category: 'Editorial design',
       services: 'Editorial design / Typografie',
+      pageDescription: 'Prohlédněte si grafickou úpravu publikace Geschieden a písmo vytvořené přímo pro ni.',
       intro:
         'V tomto projektu jsme propojili silnou vizuální estetiku s jasnou a působivou komunikací.',
       info: 'Geschieden se zaměřil na redakční design v kombinaci s tvorbou vlastního písma. Výzvou bylo vytvořit ucelený čtenářský zážitek a zároveň posunout hranice typografického výrazu. Každé rozhodnutí podporuje obsah a podtrhuje současný, odvážný vizuální charakter publikace.',
